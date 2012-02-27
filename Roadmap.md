@@ -5,13 +5,13 @@ Items marked as **DONE** are changes since the last official release (XRegExp 1.
 * **DONE.** Fine tuning: Continue to prevent running twice, but don't throw an error when it occurs.
 * **DONE.** Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
 * **DONE.** Compatibility: Move backward compatibility layer to a separate file.
+* **DONE.** Fine tuning: The `apply` and `call` methods run `test` rather than `exec`.
 * New feature: Don't override native methods by default. Add a new function called `XRegExp.extendNatives` (other possible names are `overrideNatives` or `fixNatives`) for people who still want to do this.
 * New feature: Move the fixed natives to `XRegExp.split`, `XRegExp.replace`, `XRegExp.match`, `XRegExp.exec`, and `XRegExp.test`.
 * Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`.
 * New feature: Add `pos` and `anchored` arguments to `XRegExp.test` (as with `XRegExp.exec`).
 * Fine tuning: Make `XRegExp` a subclass of `RegExp`.
 * Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype`. Only regexes created with `new XRegExp(...)` will have these methods.
-* Fine tuning: Make the `apply` and `call` methods call `XRegExp.test` rather than `XRegExp.exec`.
 * Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`.
 * Fine tuning: Make `XRegExp(regexp)`, `XRegExp.globalize`, and possibly the internal `clone` function use the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't reparse the source).
 * Tests: Update tests to account for 2.0 changes.
