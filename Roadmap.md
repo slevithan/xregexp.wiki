@@ -1,6 +1,7 @@
 ## XRegExp 2.0 planned changes
 
 * **DONE.** Fine tuning: Continue to prevent running twice, but don't throw an error when it occurs.
+* **DONE.** Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
 * New feature: Don't override native methods by default. Add a new function called `XRegExp.extendNatives` (other possible names are `overrideNatives` or `fixNatives`) for people who still want to do this.
 * New feature: Move the fixed natives to `XRegExp.split`, `XRegExp.replace`, `XRegExp.match`, `XRegExp.exec`, and `XRegExp.test`.
 * Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`.
@@ -10,13 +11,12 @@
 * Fine tuning: Make the `apply` and `call` methods call `XRegExp.test` rather than `XRegExp.exec`.
 * Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`.
 * Fine tuning: Make `XRegExp(regexp)`, `XRegExp.globalize`, and possibly the internal `clone` function use the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't reparse the source).
-* Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
-* Tests: Update tests to support all changes.
-* Backcompat: Update the compatibility file, to make upgrading painless for existing users.
+* Tests: Update tests to account for all changes.
+* Compatibility: Update `backcompat.js`, to make upgrading seamless for existing users.
 
 ### More XRegExp ideas
 
-Following are ideas for changes to future versions of XRegExp. I'm putting these out here for feedback, etc., but they have not yet been decided on.
+Following are ideas for changes to future versions of XRegExp. I'm listing these here for feedback, etc., but they have not yet been decided on.
 
 * Fine tuning: Rename `XRegExp.iterate` as `XRegExp.forEach`.
 * New feature: Add CommonJS support.
@@ -28,15 +28,17 @@ Following are ideas for changes to future versions of XRegExp. I'm putting these
 * New feature: Allow names to optionally be provided with tokens added via `XRegExp.addToken`, so you can check whether a particular token is active (unnamed tokens can be listed as `token-1`, `token-2`, etc.; conflicting names added as `tokenname-2`, etc.).
 * Fine tuning: Replace the optional arguments for `XRegExp.addToken` (`scope`, `trigger`, maybe `name`) with an optional, third `options` object argument.
 * Fine tuning: Add a new `addFlag` function (either internal or public as `XRegExp.addFlag`), remove `this.hasFlag` from `XRegExp.addToken` context, and re-engineer things to track any custom flags added in tokens, to allow throwing errors on unknown flags. This would also allow running flag handlers first (probably a good idea) and testing for flags before running their search patterns.
-* New feature: Add a new addon called, e.g., xregexp-moretokens.js or xregexp-kitchensink.js, that adds support for a large-ish collection of features from other regex flavors (see [API/#addToken](http://xregexp.com/api/#addToken) and [API/token examples](http://xregexp.com/api/token_examples/) for starters/ideas).
+* New feature: Add a new addon called, e.g., xregexp-moretokens.js or xregexp-kitchensink.js, that adds support for a large-ish collection of features from other regex flavors (see [API/#addToken](http://xregexp.com/api/#addToken) and [API/token_examples](http://xregexp.com/api/token_examples/) for starters/ideas).
+* Fine tuning: Consider possible benefits of using ES5 writable/enumerable/configurable controls.
 
-## XRegExp Unicode base 1.0 planned changes
+## XRegExp Unicode Base 1.0 planned changes
 
+* **DONE.** Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
 * New feature: Add scripted range inversion to allow negated Unicode tokens in character classes.
 
-### More XRegExp Unicode addon ideas
+### More XRegExp Unicode Base ideas
 
-Following are ideas for changes to future versions of XRegExp's Unicode addon. I'm putting these out here for feedback, etc., but they have not yet been decided on.
+Following are ideas for changes to future versions of XRegExp's Unicode Base addon. I'm listing these here for feedback, etc., but they have not yet been decided on.
 
 * New feature: Add support for Unicode astral characters, using surrogate pairs.
 
@@ -71,11 +73,14 @@ function (range) {
 
 ## XRegExp Match Recursive 0.1.2 planned changes
 
+* **DONE.** Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
 * Fine tuning: Replace `XRegExp.copyAsGlobal` with `XRegExp.globalize`.
 
 ## XRegExp tests and docs planned changes
 
-* Tests: Add more unit tests. Many parts of the library don't yet have tests (marked in tests.html with `// TODO: Add tests`).
-* Tests: Split test modules into separate js files.
+* Tests: Add more XRegExp unit tests. Some aspects don't yet have tests (marked in `tests.js` with `// TODO: Add tests`).
+* Tests: Split XRegExp test modules into separate `.js` files.
+* Tests: Add Unicode Base addon unit tests.
+* Tests: Add Match Recursive addon unit tests.
 * Docs: Update and complete documentation on xregexp.com.
 * Docs: Add a changelog for the Unicode addon, going back to at least version 0.2.1.
