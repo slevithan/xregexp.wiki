@@ -1,3 +1,5 @@
+Items marked as **DONE** are changes since the last official release (XRegExp 1.5.1 and XRegExp Unicode Base 0.6) and are available via the latest revision in [branch:master](http://git.io/xregexp).
+
 ## XRegExp 2.0 planned changes
 
 * **DONE.** Fine tuning: Continue to prevent running twice, but don't throw an error when it occurs.
