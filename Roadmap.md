@@ -15,12 +15,12 @@ Items marked as **DONE** are changes since the last official release (XRegExp 1.
         this.push(match.slice(1));
     }, []);
 ```
-* Fine tuning: Improve and standardize inline comments. Choose/use format for auto-generated docs.
+* Fine tuning: Improve and standardize inline comments, allowing auto-generated API docs.
 
 ## XRegExp 2.0 planned changes
 
-* New feature: Don't override native methods by default. Add a new function called `XRegExp.extendNatives` (other possible names are `overrideNatives` or `fixNatives`) for people who still want to do this.
-* New feature: Move the code for fixed/extended natives to `XRegExp.split`, `XRegExp.replace`, `XRegExp.exec` (merge with `XRegExp.execAt`), and `XRegExp.test`. The code for `RegExp.prototype.match` will be made internally accessible only (unless you run `XRegExp.extendNatives`). There will be no `XRegExp.match` (see [rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)), but rather `XRegExp.matchAll`.
+* New feature: Don't override native methods by default. Add a new method called `XRegExp.extendNatives` (other possible names are `overrideNatives` or `fixNatives`) for people who still want to do this.
+* New feature: Move the code for fixed/extended natives to the new methods `XRegExp.split`, `XRegExp.replace`, `XRegExp.exec` (merge with `XRegExp.execAt`), and `XRegExp.test`. There will be no `XRegExp.match` (see [rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)), but rather `XRegExp.matchAll`. The fixed/extended version of `RegExp.prototype.match` will no longer be accessible unless you run `XRegExp.extendNatives`.
 * Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec` (this means that if you run `XRegExp.extendNatives`, `RegExp.prototype.exec` gets bonus `pos` and `anchored` arguments).
 * New feature: Add `XRegExp.matchAll` (same as `match` with `/g` except it returns an empty array if no match is found, and of course doesn't require `/g`).
 * New feature: Add `pos` and `anchored` arguments to `XRegExp.test` (as with `XRegExp.exec`) (`XRegExp.extendNatives` will extend this to `RegExp.prototype.test`).
@@ -36,15 +36,15 @@ I'm listing these here for feedback, etc., but I haven't yet decided whether the
 * Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`.
 * Fine tuning: Rename `XRegExp.iterate` as `XRegExp.forEach`.
 * New feature: Store native methods at `XRegExp.natives` (e.g., `XRegExp.natives.split`), which would still be available after running `XRegExp.extendNatives`.
-* New feature: Add a function that generates regexes for numeric ranges.
+* New feature: Add a method that generates regexes for numeric ranges.
 * Fine tuning: Throw a more descriptive error when `XRegExp.matchChain` is passed an empty chain array.
 * Fine tuning: Make `_xregexp` properties originate from `XRegExp.prototype`.
 * New feature: Allow names to optionally be provided with tokens added via `XRegExp.addToken`, so you can check whether a particular token is active (unnamed tokens can be listed as `token-1`, `token-2`, etc.; conflicting names added as `tokenname-2`, etc.).
 * Fine tuning: Replace the optional arguments for `XRegExp.addToken` (`scope`, `trigger`, maybe `name`) with an optional, third `options` object argument.
 * Fine tuning: Add a new internal `addFlag` function, remove `this.hasFlag` from `XRegExp.addToken` context, and re-engineer things to track any custom flags added in tokens, to allow throwing errors on unknown flags. This would also allow running flag handlers first (probably a good idea) and testing for flags before running their search patterns.
 * Fine tuning: Consider the possible benefits of using ES5 writable/enumerable/configurable controls.
-* New feature: Add `XRegExp.search`.
-* New feature: Add support for flag `y` (`sticky`) in all XRegExp functions, for browsers that don't support it natively. This might be a bad idea since it could not be applied to non-extended native methods (not to mention the added complexity).
+* New feature: Add `XRegExp.search` (following `String.prototype.search`).
+* New feature: Add manual support for flag `y` (`sticky`) in all XRegExp methods, for browsers that don't support it natively. This might be a bad idea since, unlike other nonnative XRegExp flags, it wouldn't automatically work with nonextended native methods (not to mention the added complexity).
 
 ## XRegExp Unicode Base 1.0 planned changes
 
@@ -87,7 +87,7 @@ function (range) {
 	* Remove: `return scope === XRegExp.OUTSIDE_CLASS ? "[" + (negated ? "^" : "") + unicode[item] + "]" : unicode[item];`
 	* Add: `return scope === XRegExp.INSIDE_CLASS ? unicode[inv + item] : "[" + inv + unicode[item] + "]";`
 
-## XRegExp Match Recursive 0.1.2 planned changes
+## XRegExp Match Recursive 0.2 planned changes
 
 * **DONE.** Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
 * Fine tuning: Switch to using `XRegExp.exec` rather than relying on extended native methods (pending changes in XRegExp 2.0).
