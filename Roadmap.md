@@ -8,13 +8,14 @@ Items marked as **DONE** are changes since the last official release (XRegExp 1.
 * New feature: Add `package.json` and npm support.
 * Fine tuning: Add `{` and `}` to `flagClip`, to reserve `{..}` for use with possible future multicharacter flags.
 * Fine tuning: Make `XRegExp(regexp)`, `XRegExp.copyAsGlobal`, and possibly the internal `clone` function use the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't reparse the source).
-* Fine tuning: Make `XRegExp.iterate` return `context` if it is provided, making sugar like this possible:
+* New feature: Make `XRegExp.iterate` return `context` if it is provided. That would allow, e.g.:
 ```js
     // get array of backreference-only arrays
     result = XRegExp.iterate(str, regex, function (match) {
         this.push(match.slice(1));
     }, []);
 ```
+* Fine tuning: Improve and standardize inline comments. Choose/use format for auto-generated docs.
 
 ## XRegExp 2.0 planned changes
 
