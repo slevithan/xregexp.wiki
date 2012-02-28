@@ -1,11 +1,15 @@
-Items marked as **DONE** are changes since the last official release (XRegExp 1.5.1 and XRegExp Unicode Base 0.6) and are available via the latest revision in [branch:master](http://git.io/xregexp).
+Items marked as **DONE** are changes since the last official release (XRegExp 1.5.1), and are available via the [HEAD revision](http://git.io/xregexp).
 
-## XRegExp 2.0 planned changes
-
+## XRegExp 1.5.2 planned changes
 * **DONE.** Fine tuning: Continue to prevent running twice, but don't throw an error when it occurs.
 * **DONE.** Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
 * **DONE.** Compatibility: Move backward compatibility layer to a separate file.
-* **DONE.** Fine tuning: The `apply` and `call` methods run `test` rather than `exec`.
+* **DONE.** Fine tuning: Make the `apply` and `call` methods run `test` rather than `exec`.
+* Fine tuning: Make `XRegExp(regexp)`, `XRegExp.copyAsGlobal`, and possibly the internal `clone` function use the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't reparse the source).
+* Fine tuning: Add `{` and `}` to `flagClip`, to reserve `{..}` for use with possible future multicharacter flags.
+
+## XRegExp 2.0 planned changes
+
 * New feature: Don't override native methods by default. Add a new function called `XRegExp.extendNatives` (other possible names are `overrideNatives` or `fixNatives`) for people who still want to do this.
 * New feature: Move the fixed natives to `XRegExp.split`, `XRegExp.replace`, `XRegExp.match`, `XRegExp.exec`, and `XRegExp.test`.
 * Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`.
@@ -13,7 +17,6 @@ Items marked as **DONE** are changes since the last official release (XRegExp 1.
 * Fine tuning: Make `XRegExp` a subclass of `RegExp`.
 * Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype`. Only regexes created with `new XRegExp(...)` will have these methods.
 * Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`.
-* Fine tuning: Make `XRegExp(regexp)`, `XRegExp.globalize`, and possibly the internal `clone` function use the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't reparse the source).
 * Tests: Update tests to account for 2.0 changes.
 * Compatibility: Update `backcompat.js` for 2.0 changes, to make upgrading seamless for existing users.
 
@@ -26,7 +29,6 @@ Following are ideas for changes to future versions of XRegExp. I'm listing these
 * New feature: Store native methods at `XRegExp.natives` (e.g., `XRegExp.natives.split`), which would still be available after running `XRegExp.extendNatives`.
 * New feature: Add a function that generates regexes for numeric ranges.
 * Fine tuning: Throw a more descriptive error when `XRegExp.matchChain` is passed an empty chain array.
-* Fine tuning: Add `{` and `}` to `flagClip`, to reserve `{..}` for use with possible future multicharacter flags.
 * Fine tuning: Move `_xregexp` properties to come from `XRegExp.prototype`.
 * New feature: Allow names to optionally be provided with tokens added via `XRegExp.addToken`, so you can check whether a particular token is active (unnamed tokens can be listed as `token-1`, `token-2`, etc.; conflicting names added as `tokenname-2`, etc.).
 * Fine tuning: Replace the optional arguments for `XRegExp.addToken` (`scope`, `trigger`, maybe `name`) with an optional, third `options` object argument.
