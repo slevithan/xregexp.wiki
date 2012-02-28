@@ -3,45 +3,47 @@ Items marked as **DONE** are changes since the last official release (XRegExp 1.
 ## XRegExp 1.6.0 planned changes
 * **DONE.** Fine tuning: Continue to prevent running twice, but don't throw an error when it occurs.
 * **DONE.** Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
-* **DONE.** Compatibility: Move backward compatibility layer to a separate file.
+* **DONE.** Compatibility: Move the backward compatibility layer to a separate file.
 * **DONE.** Fine tuning: Make the `apply` and `call` methods run `test` rather than `exec`.
 * New feature: Add `package.json` and npm support.
 * Fine tuning: Add `{` and `}` to `flagClip`, to reserve `{..}` for use with possible future multicharacter flags.
 * Fine tuning: Make `XRegExp(regexp)`, `XRegExp.copyAsGlobal`, and possibly the internal `clone` function use the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't reparse the source).
 * Fine tuning: Make `XRegExp.iterate` return `context` if it is provided, making sugar like this possible:
 ```js
-    var matches = XRegExp.iterate(str, regex, function (match) {
-        this.push(match);
+    // get array of backreference-only arrays
+    result = XRegExp.iterate(str, regex, function (match) {
+        this.push(match.slice(1));
     }, []);
 ```
 
 ## XRegExp 2.0 planned changes
 
 * New feature: Don't override native methods by default. Add a new function called `XRegExp.extendNatives` (other possible names are `overrideNatives` or `fixNatives`) for people who still want to do this.
-* New feature: Move the fixed natives to `XRegExp.split`, `XRegExp.replace`, `XRegExp.match`, `XRegExp.exec`, and `XRegExp.test`.
-* Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`.
-* New feature: Add `pos` and `anchored` arguments to `XRegExp.test` (as with `XRegExp.exec`).
-* Fine tuning: Make `XRegExp` a subclass of `RegExp`.
+* New feature: Move the code for fixed/extended natives to `XRegExp.split`, `XRegExp.replace`, `XRegExp.exec` (merge with `XRegExp.execAt`), and `XRegExp.test`. The code for `RegExp.prototype.match` will be made internally accessible only (unless you run `XRegExp.extendNatives`). There will be no `XRegExp.match` (see [rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)), but rather `XRegExp.matchAll`.
+* Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec` (this means that if you run `XRegExp.extendNatives`, `RegExp.prototype.exec` gets bonus `pos` and `anchored` arguments).
+* New feature: `XRegExp.matchAll` (same as `match` with `/g` except it returns an empty array if no match is found).
+* New feature: Add `pos` and `anchored` arguments to `XRegExp.test` (as with `XRegExp.exec`) (`XRegExp.extendNatives` will extend this to `RegExp.prototype.test`).
+* Fine tuning: Make `XRegExp` a proper subclass of `RegExp`.
 * Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype`. Only regexes created with `new XRegExp(...)` will have these methods.
-* Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`.
 * Tests: Update tests to account for 2.0 changes.
 * Compatibility: Update `backcompat.js` for 2.0 changes, to make upgrading seamless for existing users.
 
 ### More XRegExp ideas
 
-Following are ideas for changes to future versions of XRegExp. I'm listing these here for feedback, etc., but I have not yet decided whether they should be included in any version.
+I'm listing these here for feedback, etc., but I haven't yet decided whether these are good ideas:
 
+* Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`.
 * Fine tuning: Rename `XRegExp.iterate` as `XRegExp.forEach`.
-* New feature: Add CommonJS support.
 * New feature: Store native methods at `XRegExp.natives` (e.g., `XRegExp.natives.split`), which would still be available after running `XRegExp.extendNatives`.
 * New feature: Add a function that generates regexes for numeric ranges.
 * Fine tuning: Throw a more descriptive error when `XRegExp.matchChain` is passed an empty chain array.
-* Fine tuning: Move `_xregexp` properties to come from `XRegExp.prototype`.
+* Fine tuning: Make `_xregexp` properties originate from `XRegExp.prototype`.
 * New feature: Allow names to optionally be provided with tokens added via `XRegExp.addToken`, so you can check whether a particular token is active (unnamed tokens can be listed as `token-1`, `token-2`, etc.; conflicting names added as `tokenname-2`, etc.).
 * Fine tuning: Replace the optional arguments for `XRegExp.addToken` (`scope`, `trigger`, maybe `name`) with an optional, third `options` object argument.
-* Fine tuning: Add a new `addFlag` function (either internal or public as `XRegExp.addFlag`), remove `this.hasFlag` from `XRegExp.addToken` context, and re-engineer things to track any custom flags added in tokens, to allow throwing errors on unknown flags. This would also allow running flag handlers first (probably a good idea) and testing for flags before running their search patterns.
-* New feature: Add a new addon called, e.g., xregexp-moretokens.js or xregexp-kitchensink.js, that adds support for a large-ish collection of features from other regex flavors (see [API/#addToken](http://xregexp.com/api/#addToken) and [API/token_examples](http://xregexp.com/api/token_examples/) for starters/ideas).
-* Fine tuning: Consider possible benefits of using ES5 writable/enumerable/configurable controls.
+* Fine tuning: Add a new internal `addFlag` function, remove `this.hasFlag` from `XRegExp.addToken` context, and re-engineer things to track any custom flags added in tokens, to allow throwing errors on unknown flags. This would also allow running flag handlers first (probably a good idea) and testing for flags before running their search patterns.
+* Fine tuning: Consider the possible benefits of using ES5 writable/enumerable/configurable controls.
+* New feature: Add `XRegExp.search`.
+* New feature: Add support for flag `y` (`sticky`) in all XRegExp functions, for browsers that don't support it natively. This might be a bad idea since it could not be applied to non-extended native methods (not to mention the added complexity).
 
 ## XRegExp Unicode Base 1.0 planned changes
 
@@ -50,7 +52,7 @@ Following are ideas for changes to future versions of XRegExp. I'm listing these
 
 ### More XRegExp Unicode Base ideas
 
-Following are ideas for changes to future versions of XRegExp's Unicode Base addon. I'm listing these here for feedback, etc., but I have not yet decided whether they should be included in any version.
+Not yet sure whether this is a good idea:
 
 * New feature: Add support for Unicode astral characters, using surrogate pairs.
 
@@ -86,7 +88,8 @@ function (range) {
 ## XRegExp Match Recursive 0.1.2 planned changes
 
 * **DONE.** Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
-* Fine tuning: Replace `XRegExp.copyAsGlobal` with `XRegExp.globalize`.
+* Fine tuning: Switch to using `XRegExp.exec` rather than relying on extended native methods (pending changes in XRegExp 2.0).
+* Fine tuning: Replace `XRegExp.copyAsGlobal` with `XRegExp.globalize` (assuming this change is made in XRegExp 2.0).
 
 ## XRegExp tests and docs planned changes
 
@@ -96,3 +99,9 @@ function (range) {
 * Tests: Add Match Recursive addon unit tests.
 * Docs: Update and complete documentation on [xregexp.com](http://xregexp.com/).
 * Docs: Add a changelog for the Unicode Base addon, going back to at least version 0.2.1.
+
+## Miscellaneous
+
+Not yet sure whether this is a good idea:
+
+* Create a new addon called, e.g., `xregexp-moretokens.js`, `xregexp-tokenexamples.js`, or `xregexp-kitchensink.js`, that adds support for a large-ish collection of features from other regex flavors (see [API/#addToken](http://xregexp.com/api/#addToken) and [API/token_examples/](http://xregexp.com/api/token_examples/) for starters/ideas).
