@@ -21,7 +21,7 @@ Items marked as **DONE** are changes since the last official release (XRegExp 1.
 * New feature: Don't override native methods by default. Add a new function called `XRegExp.extendNatives` (other possible names are `overrideNatives` or `fixNatives`) for people who still want to do this.
 * New feature: Move the code for fixed/extended natives to `XRegExp.split`, `XRegExp.replace`, `XRegExp.exec` (merge with `XRegExp.execAt`), and `XRegExp.test`. The code for `RegExp.prototype.match` will be made internally accessible only (unless you run `XRegExp.extendNatives`). There will be no `XRegExp.match` (see [rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)), but rather `XRegExp.matchAll`.
 * Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec` (this means that if you run `XRegExp.extendNatives`, `RegExp.prototype.exec` gets bonus `pos` and `anchored` arguments).
-* New feature: `XRegExp.matchAll` (same as `match` with `/g` except it returns an empty array if no match is found).
+* New feature: Add `XRegExp.matchAll` (same as `match` with `/g` except it returns an empty array if no match is found, and of course doesn't require `/g`).
 * New feature: Add `pos` and `anchored` arguments to `XRegExp.test` (as with `XRegExp.exec`) (`XRegExp.extendNatives` will extend this to `RegExp.prototype.test`).
 * Fine tuning: Make `XRegExp` a proper subclass of `RegExp`.
 * Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype`. Only regexes created with `new XRegExp(...)` will have these methods.
