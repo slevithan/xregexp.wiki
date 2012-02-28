@@ -1,6 +1,6 @@
-Items marked as **DONE** are changes since the last official release (XRegExp 1.5.1), and are available via the [HEAD revision](http://git.io/xregexp).
+Items marked as **DONE** are changes since the last official release ([XRegExp 1.5.1](http://xregexp.com/xregexp.js)), and are available via the [HEAD revision](http://git.io/xregexp).
 
-## XRegExp 1.6.0 planned changes
+## XRegExp 1.6 planned changes
 * **DONE.** Fine tuning: Continue to prevent running twice, but don't throw an error when it occurs.
 * **DONE.** Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
 * **DONE.** Compatibility: Move the backward compatibility layer to a separate file.
