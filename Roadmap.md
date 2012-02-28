@@ -1,12 +1,19 @@
 Items marked as **DONE** are changes since the last official release (XRegExp 1.5.1), and are available via the [HEAD revision](http://git.io/xregexp).
 
-## XRegExp 1.5.2 planned changes
+## XRegExp 1.6.0 planned changes
 * **DONE.** Fine tuning: Continue to prevent running twice, but don't throw an error when it occurs.
 * **DONE.** Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
 * **DONE.** Compatibility: Move backward compatibility layer to a separate file.
 * **DONE.** Fine tuning: Make the `apply` and `call` methods run `test` rather than `exec`.
-* Fine tuning: Make `XRegExp(regexp)`, `XRegExp.copyAsGlobal`, and possibly the internal `clone` function use the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't reparse the source).
+* New feature: Add `package.json` and npm support.
 * Fine tuning: Add `{` and `}` to `flagClip`, to reserve `{..}` for use with possible future multicharacter flags.
+* Fine tuning: Make `XRegExp(regexp)`, `XRegExp.copyAsGlobal`, and possibly the internal `clone` function use the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't reparse the source).
+* Fine tuning: Make `XRegExp.iterate` return `context` if it is provided, making sugar like this possible:
+```js
+    var matches = XRegExp.iterate(str, regex, function (match) {
+        this.push(match);
+    }, []);
+```
 
 ## XRegExp 2.0 planned changes
 
