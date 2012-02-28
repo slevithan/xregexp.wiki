@@ -28,9 +28,9 @@ Items marked as **DONE** are changes since the last official release (XRegExp 1.
 * Tests: Update tests to account for 2.0 changes.
 * Compatibility: Update `backcompat.js` for 2.0 changes, to make upgrading seamless for existing users.
 
-### More XRegExp ideas
+### Questionable XRegExp ideas
 
-I'm listing these here for feedback, etc., but I haven't yet decided whether these are good ideas:
+I'm listing these here for feedback, etc., but I haven't yet decided whether they are good ideas:
 
 * Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`.
 * Fine tuning: Rename `XRegExp.iterate` as `XRegExp.forEach`.
@@ -50,11 +50,12 @@ I'm listing these here for feedback, etc., but I haven't yet decided whether the
 * **DONE.** Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
 * New feature: Add scripted range inversion to allow negated Unicode tokens in character classes.
 
-### More XRegExp Unicode Base ideas
+### Questionable XRegExp Unicode Base ideas
 
-Not yet sure whether this is a good idea:
+Not yet sure whether these are good ideas:
 
 * New feature: Add support for Unicode astral characters, using surrogate pairs.
+* New feature: Add flag `u`, that when passed to the `XRegExp` constructor, causes `\d`, `\D`, `\w`, and `\W` to use Unicode-based interpretations of *digit* and *word character*. This might be a bad idea since `\b` and `\B` can't be translated in a Unicode-aware way without native lookbehind support. Note that `\s`, `\S`, `.`, `^`, and `$` already use Unicode-based interpretations of *whitespace* and *newline*.
 
 ### Implementation strategy for negated Unicode tokens in character classes
 
