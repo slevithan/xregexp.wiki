@@ -33,7 +33,6 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * Fine tuning: Make `XRegExp` a proper subclass of `RegExp`.
 * Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype`. Only regexes created with `new XRegExp(..)` will have these methods. `backcompat.js` will add them back to `RegExp.prototype`.
 * Fine tuning: Move the deprecated aliases `XRegExp.copyAsGlobal`, `XRegExp.iterate`, and `XRegExp.execAt` to `backcompat.js`.
-* Tests: Update tests to account for 2.0 changes.
 
 ### Questionable XRegExp ideas
 
