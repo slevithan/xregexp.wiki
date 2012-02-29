@@ -45,6 +45,7 @@ I'm listing these here for feedback, etc., but I haven't yet decided whether the
 * Fine tuning: Consider the possible benefits of using ES5 writable/enumerable/configurable controls.
 * New feature: Add `XRegExp.search` (following `String.prototype.search`).
 * New feature: Add manual support for flag `y` (`sticky`) in all XRegExp methods, for browsers that don't support it natively. This might be a bad idea since, unlike other nonnative XRegExp flags, it wouldn't automatically work with nonextended native methods (not to mention the added complexity).
+* New feature: Add support for *leading* positive and negative lookbehind. This is probably a bad idea since, unlike other nonnative XRegExp syntax (excluding named capture), it wouldn't automatically work with nonextended native methods, it would require significant added complexity (partly due to the necessity of recursively matching the lookbehind pattern's parentheses with support for nested groups), it wouldn't support backreferences to captures withing lookahead, and it would likely create confusion since it would only support lookbehind that appears at the very beginning and/or end of a pattern.
 
 ## XRegExp Unicode Base 1.0 planned changes
 
