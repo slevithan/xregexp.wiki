@@ -98,9 +98,9 @@ function (range) {
 
 ## XRegExp Match Recursive 0.2 planned changes
 
-* **DONE.** New feature: Allow flag `m` when using `escapeChar` (currently throws a descriptive error).
+* **DONE.** New feature: Allow flag `m` when using `escapeChar` (previous versions throw a descriptive error).
 * **DONE.** Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
-* **DONE.** Fine tuning: Use `XRegExp.exec` rather than relying on extended native methods and `lastIndex`.
+* **DONE.** Fine tuning: Use `XRegExp.exec` with `pos` and `anchored`, rather than relying on the fixed/extended `RegExp.prototype.exec`, `lastIndex`, and string slicing.
 * **DONE.** Fine tuning: Use `XRegExp.globalize` rather than the deprecated `XRegExp.copyAsGlobal` alias.
 * **DONE.** Fine tuning: Remove the (never officially supported) ability to provide delimiters as regex objects.
 
@@ -111,7 +111,8 @@ function (range) {
 * Tests: Add Unicode Base addon unit tests.
 * Tests: Add Match Recursive addon unit tests.
 * Docs: Update documentation on [xregexp.com](http://xregexp.com/).
-* Docs: Add a changelog for the Unicode Base addon, going back to at least version 0.2.1.
+* Docs: Add a changelog for the Unicode Base addon, going back to at least v0.2.1.
+* Docs: Add a changelog for the Match Recursive addon, going back to at least v0.1.1.
 
 ## Miscellaneous
 
