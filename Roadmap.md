@@ -5,20 +5,21 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
 * **DONE.** Compatibility: Move the backward compatibility layer to a separate file.
 * **DONE.** Fine tuning: Make the `apply` and `call` methods run `test` rather than `exec`.
-* New feature: Add `package.json` and npm support.
-* Fine tuning: Add `{` and `}` to `flagClip`, to reserve `{..}` for use with possible future multicharacter flags.
-* Fine tuning: Make `XRegExp(regexp)`, `XRegExp.copyAsGlobal`, and possibly the internal `clone` function use the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't reparse the source).
-* New feature: Make `XRegExp.iterate` return `context` if it is provided. That would allow, e.g.:
+* **DONE.** Fine tuning: Allow `XRegExp()`, equivalent to `XRegExp("")` (following `RegExp`).
+* **DONE.** Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`. Keep `copyAsGlobal` as a deprecated alias.
+* **DONE.** Fine tuning: Rename `XRegExp.iterate` as `XRegExp.forEach`. Keep `iterate` as a deprecated alias.
+* **DONE.** Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`. Keep `execAt` as a deprecated alias.
+* **DONE.** New feature: Make `XRegExp.iterate` return `context`. That will allow, e.g.:
 ```js
     // get array of backreference-only arrays
     result = XRegExp.iterate(str, regex, function (match) {
         this.push(match.slice(1));
     }, []);
 ```
+* New feature: Add `package.json` and npm support.
+* Fine tuning: Make `XRegExp(regexp)`, `XRegExp.globalize`, and possibly the internal `clone` function use the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't reparse the source).
+* Fine tuning: Where possible, use `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
 * Fine tuning: Improve and standardize inline comments, allowing auto-generated API docs.
-* Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`. Keep `copyAsGlobal` as a deprecated alias.
-* Fine tuning: Rename `XRegExp.iterate` as `XRegExp.forEach`. Keep `iterate` as a deprecated alias.
-* Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`. Keep `execAt` as a deprecated alias.
 
 ## XRegExp 2.0 planned changes
 
@@ -42,11 +43,15 @@ I'm listing these here for feedback, etc., but I haven't yet decided whether the
 * New feature: Add a method that generates regexes for numeric ranges.
 * Fine tuning: Throw a more descriptive error when `XRegExp.matchChain` is passed an empty chain array.
 * Fine tuning: Make `_xregexp` properties originate from `XRegExp.prototype`.
+* Fine tuning: Don't allow flags `{` and `}`, to reserve `{..}` for use with possible future multicharacter flags. (Implementation: In `XRegExp`, make `flags = flags ? flags.replace(/[{}]/g, "") : ""`.)
+* Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as Firefox does for `RegExp`. (This will require special handling in the internal `clone` function when a flag in `additionalFlags` is part of a regex's native flags.)
 * New feature: Allow names to optionally be provided with tokens added via `XRegExp.addToken`, so you can check whether a particular token is active (unnamed tokens can be listed as `token-1`, `token-2`, etc.; conflicting names added as `tokenname-2`, etc.).
 * Fine tuning: Replace the optional arguments for `XRegExp.addToken` (`scope`, `trigger`, maybe `name`) with an optional, third `options` object argument.
 * Fine tuning: Add a new internal `addFlag` function, remove `this.hasFlag` from `XRegExp.addToken` context, and re-engineer things to track any custom flags added in tokens, to allow throwing errors on unknown flags. This would also allow running flag handlers first (probably a good idea) and testing for flags before running their search patterns.
 * Fine tuning: Consider the possible benefits of using ES5 writable/enumerable/configurable controls.
 * New feature: Add `XRegExp.search` (following `String.prototype.search`).
+* New feature: Add a method to combine multiple regexes. This would basically OR them together (`|`) while accurately rewriting backreferences. For simplicity, backreference positions could be tracked at regex compile time within `_xregexp` (in which case, regexes not compiled by `XRegExp` would either have to have their source recompiled as an `XRegExp` pattern or throw an error stating that only `XRegExp`s can be merged). A new set of flags would have to be provided at merge time.
+    * For XRegExp's Match Recursive addon, this would allow supporting backreferences within delimiter patterns when using `escapeChar`.
 * <del>New feature: Add manual support for flag `y` (`sticky`) in all XRegExp methods, for browsers that don't support it natively. This might be a bad idea since, unlike other nonnative XRegExp flags, it wouldn't automatically work with nonextended native methods (not to mention the added complexity).</del>
 * <del>New feature: Add support for *leading* positive and negative lookbehind ([rough implementation strategy](http://blog.stevenlevithan.com/archives/mimic-lookbehind-javascript)). This is probably a bad idea since, unlike other nonnative XRegExp syntax (excluding named capture), it wouldn't automatically work with nonextended native methods, it would require significant added complexity (partly due to the necessity of recursively matching the lookbehind pattern's parentheses with support for nested groups), it wouldn't support backreferences to captures within lookahead, and it would likely create confusion since it would only support lookbehind that appears at the very beginning and/or end of a pattern.</del>
 
@@ -93,9 +98,11 @@ function (range) {
 
 ## XRegExp Match Recursive 0.2 planned changes
 
+* **DONE.** New feature: Allow flag `m` when using `escapeChar` (currently throws a descriptive error).
 * **DONE.** Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
-* Fine tuning: Use `XRegExp.exec` rather than relying on extended native methods.
-* Fine tuning: Use `XRegExp.globalize` rather than the deprecated `XRegExp.copyAsGlobal` alias.
+* **DONE.** Fine tuning: Use `XRegExp.exec` rather than relying on extended native methods and `lastIndex`.
+* **DONE.** Fine tuning: Use `XRegExp.globalize` rather than the deprecated `XRegExp.copyAsGlobal` alias.
+* **DONE.** Fine tuning: Remove the (never officially supported) ability to provide delimiters as regex objects.
 
 ## XRegExp tests and docs planned changes
 
