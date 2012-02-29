@@ -9,10 +9,10 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`. Keep `copyAsGlobal` as a deprecated alias.
 * **DONE.** Fine tuning: Rename `XRegExp.iterate` as `XRegExp.forEach`. Keep `iterate` as a deprecated alias.
 * **DONE.** Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`. Keep `execAt` as a deprecated alias.
-* **DONE.** New feature: Make `XRegExp.iterate` return `context`. That will allow, e.g.:
+* **DONE.** New feature: Make `XRegExp.forEach` return `context`. That will allow, e.g.:
 ```js
     // get array of backreference-only arrays
-    result = XRegExp.iterate(str, regex, function (match) {
+    result = XRegExp.forEach(str, regex, function (match) {
         this.push(match.slice(1));
     }, []);
 ```
@@ -44,7 +44,7 @@ I'm listing these here for feedback, etc., but I haven't yet decided whether the
 * Fine tuning: Throw a more descriptive error when `XRegExp.matchChain` is passed an empty chain array.
 * Fine tuning: Make `_xregexp` properties originate from `XRegExp.prototype`.
 * Fine tuning: Don't allow flags `{` and `}`, to reserve `{..}` for use with possible future multicharacter flags. (Implementation: In `XRegExp`, make `flags = flags ? flags.replace(/[{}]/g, "") : ""`.)
-* Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as Firefox does for `RegExp`. (This would require special handling in the internal `clone` function when a flag in `additionalFlags` is part of a regex's native flags.)
+* Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as Firefox v3+ (?) does for `RegExp`. (This would require special handling in the internal `clone` function when a flag in `additionalFlags` is part of a regex's native flags.)
 * New feature: Allow names to optionally be provided with tokens added via `XRegExp.addToken`, so you can check whether a particular token is active (unnamed tokens can be listed as `token-1`, `token-2`, etc.; conflicting names added as `tokenname-2`, etc.).
 * Fine tuning: Replace the optional arguments for `XRegExp.addToken` (`scope`, `trigger`, maybe `name`) with an optional, third `options` object argument.
 * Fine tuning: Add a new internal `addFlag` function, remove `this.hasFlag` from `XRegExp.addToken` context, and re-engineer things to track any custom flags added in tokens, to allow throwing errors on unknown flags. This would also allow running flag handlers first (probably a good idea) and testing for flags before running their search patterns.
