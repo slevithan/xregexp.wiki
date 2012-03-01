@@ -3,7 +3,7 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 ## XRegExp 1.6 planned changes
 * **DONE.** Fine tuning: Continue to prevent running twice, but don't throw an error when it occurs.
 * **DONE.** Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
-* **DONE.** Compatibility: Move the backward compatibility layer to a separate file.
+* **DONE.** Fine tuning: Move the backward compatibility layer to a separate file.
 * **DONE.** Fine tuning: Make the `apply` and `call` methods run `test` rather than `exec`.
 * **DONE.** Fine tuning: Allow `XRegExp()`, equivalent to `XRegExp("")` (following `RegExp`).
 * **DONE.** Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`. Keep `copyAsGlobal` as a deprecated alias.
@@ -23,12 +23,12 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 
 ## XRegExp 2.0 planned changes
 
-* New feature: Don't override native methods by default. Add a new method called `XRegExp.extendNatives` (other possible names are `overrideNatives` or `fixNatives`) for people who still want to do this. `backcompat.js` will run `XRegExp.extendNatives` automatically.
+* New feature: Don't override native methods by default. Add a new method called `XRegExp.extendNatives` (other possible names are `overrideNatives`, `fixNatives`, or `install('native-extensions')`) for people who still want to do this. `backcompat.js` will run `XRegExp.extendNatives` automatically.
 * New feature: Move the code for fixed/extended natives to the new methods `XRegExp.split`, `XRegExp.replace`, `XRegExp.test`, and `XRegExp.exec` (merge with existing `XRegExp.exec`).
     * There will be no `XRegExp.match` ([rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)), but rather `XRegExp.matchAll` (see below). The fixed/extended version of `RegExp.prototype.match` will no longer be accessible unless you run `XRegExp.extendNatives`.
-    * If you run `XRegExp.extendNatives`, `RegExp.prototype.exec` will get bonus `pos` and `anchored` arguments previously only available through `XRegExp.exec`.
-    * Mirroring `XRegExp.exec`, the new `XRegExp.test` will include `pos` and `anchored` arguments, and ignore `lastIndex` for its own handling. If you run `XRegExp.extendNatives`, `RegExp.prototype.test` will get bonus `pos` and `anchored` arguments.
-    * After running `XRegExp.extendNatives`, `RegExp.prototype.exec` and `RegExp.prototype.test` will continue to use `lastIndex` for their own handling per the ES spec, unlike the more transparent and user friendly `XRegExp.exec` and `XRegExp.test`.
+    * If you run `XRegExp.extendNatives`, `RegExp.prototype.exec` will not get `XRegExp.exec`'s `pos` and `anchored` arguments.
+    * Mirroring `XRegExp.exec`, the new `XRegExp.test` will include `pos` and `anchored` arguments, and ignore `lastIndex` for its own handling. If you run `XRegExp.extendNatives`, `RegExp.prototype.test` will not get `XRegExp.test`'s `pos` and `anchored` arguments.
+    * After running `XRegExp.extendNatives`, `RegExp.prototype.exec` and `RegExp.prototype.test` will continue to use `lastIndex` for their own handling per the ES spec, unlike the explicitly controlled (less "magical") `XRegExp.exec` and `XRegExp.test`.
 * New feature: Add `XRegExp.matchAll` (same as `match` with `/g` except it returns an empty array if no match is found, and of course doesn't require `/g`).
 * Fine tuning: Make `XRegExp` a proper subclass of `RegExp`.
 * Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype`. Only regexes created with `new XRegExp(..)` will have these methods. `backcompat.js` will add them back to `RegExp.prototype`.
@@ -118,4 +118,5 @@ function (range) {
 
 Not yet sure whether this is a good idea:
 
-* Create a new addon called, e.g., `xregexp-moretokens.js`, `xregexp-tokenexamples.js`, or `xregexp-kitchensink.js`, that adds support for a collection of features from other regex flavors (see [API/#addToken](http://xregexp.com/api/#addToken) and [API/token_examples/](http://xregexp.com/api/token_examples/) for starters/ideas).
+* Addon: Create a new addon called, e.g., `xregexp-moretokens.js`, `xregexp-tokenexamples.js`, or `xregexp-kitchensink.js`, that adds support for a collection of features from other regex flavors (see [API/#addToken](http://xregexp.com/api/#addToken) and [API/token_examples/](http://xregexp.com/api/token_examples/) for starters/ideas).
+
