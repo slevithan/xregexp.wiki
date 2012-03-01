@@ -48,6 +48,7 @@ I'm listing these here for feedback, etc., but I haven't yet decided whether the
 * Fine tuning: Replace the optional arguments for `XRegExp.addToken` (`scope`, `trigger`, maybe `name`) with an optional, third `options` object argument.
 * Fine tuning: Add a new internal `addFlag` function, remove `this.hasFlag` from `XRegExp.addToken` context, and re-engineer things to track any custom flags added in tokens, to allow throwing errors on unknown flags. This would also allow running flag handlers first (probably a good idea) and testing for flags before running their search patterns.
 * Fine tuning: Consider the possible benefits of using ES5 writable/enumerable/configurable controls.
+* New feature: Add a `sticky` argument to `XRegExp.forEach` (following `XRegExp.exec`).
 * New feature: Add `XRegExp.search` (following `String.prototype.search`).
 * New feature: Add a method to combine multiple regexes. This would basically OR them together (`|`) while accurately rewriting backreferences. For simplicity, backreference positions could be tracked at regex compile time within `_xregexp` (in which case, regexes not compiled by `XRegExp` would either have to have their source recompiled as an `XRegExp` pattern or throw an error stating that only `XRegExp`s can be merged). A new set of flags would have to be provided at merge time.
     * For XRegExp's Match Recursive addon, this would allow supporting backreferences within delimiter patterns when using `escapeChar`.
