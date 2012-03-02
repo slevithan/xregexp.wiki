@@ -11,22 +11,20 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`. Keep `execAt` as a deprecated alias.
 * **DONE.** Fine tuning: Make `XRegExp.forEach` return `context` (allows simplified usage).
 * **DONE.** Fine tuning: Make `XRegExp(regexp)` and `XRegExp.globalize` copy regexes using the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't look for special tokens or add special properties).
-* **DONE.** New feature: Add `XRegExp.replace` (includes `replaceAll` argument that overrides `/g`) (preparing for v2.0).
-* New feature: Add `XRegExp.test` (includes `pos` and `anchored` arguments and doesn't use `lastIndex`, following `XRegExp.exec`) (preparing for v2.0).
-* New feature: Add `XRegExp.split` (preparing for v2.0).
+* **DONE.** New feature: Add function `XRegExp.replace` (includes a `replaceAll` argument that overrides `/g` and works with nonregex searches).
+* **DONE.** New feature: Add function `XRegExp.install` (does nothing, for now, but allows you to write future-proof code) _(preparing for v2.0)_.
+* New feature: Add function `XRegExp.test` (includes `pos` and `anchored` arguments and doesn't use `lastIndex`, following `XRegExp.exec`).
+* New feature: Add function `XRegExp.matchAll` (same as `String.prototype.match` with `/g` except it returns an empty array if no match is found, and of course doesn't require `/g`). There will be no `XRegExp.match` ([rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)).
+* New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split` _(preparing for v2.0)_.
 * New feature: Add `package.json` and npm support.
 * Under the hood: Standardize inline comments, allowing auto-generated API docs.
 * Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
 
 ## XRegExp 2.0 planned changes
 
-* New feature: Don't override native methods by default. Add a new method called `XRegExp.extendNatives` (other possible names are `overrideNatives`, `fixNatives`, or `install('native-extensions')`) for people who still want to do this. `backcompat.js` will run `XRegExp.extendNatives` automatically.
-    * There will be no `XRegExp.match` ([rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)), but rather `XRegExp.matchAll` (see below). The fixed/extended version of `RegExp.prototype.match` will no longer be accessible unless you run `XRegExp.extendNatives`.
-    * After running `XRegExp.extendNatives`, `RegExp.prototype.exec`/`test` will not get `pos` and `anchored` arguments like `XRegExp.exec`/`test` have. `RegExp.prototype.exec`/`test` will also continue to use `lastIndex` for their own handling per the ES spec, unlike the explicitly controlled (less "magical") `XRegExp.exec`/`test`.
-    * After running `XRegExp.extendNatives`, `String.prototype.replace` will not get a `replaceAll` argument like `XRegExp.replace` has.
-* New feature: Add `XRegExp.matchAll` (same as `match` with `/g` except it returns an empty array if no match is found, and of course doesn't require `/g`).
+* Major change: Don't override native methods by default. Update `XRegExp.install('natives')` to apply this for people who still want fixed/extended native methods. `backcompat.js` will run `XRegExp.install('natives methods')` automatically.
 * Fine tuning: Make `XRegExp` a proper subclass of `RegExp`.
-* Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype`. Only regexes created with `new XRegExp(..)` will have these methods. `backcompat.js` will add them back to `RegExp.prototype`.
+* Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype` (i.e., only regexes created with `new XRegExp(..)` will have these methods). `backcompat.js` will add them back to `RegExp.prototype` via `XRegExp.install('methods')`.
 * Fine tuning: Move the deprecated aliases `XRegExp.copyAsGlobal`, `XRegExp.iterate`, and `XRegExp.execAt` to `backcompat.js`.
 
 ### Questionable XRegExp ideas
@@ -34,7 +32,7 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 I'm listing these here for feedback, etc., but I haven't yet decided whether they are good ideas:
 
 * New feature: Store native methods at `XRegExp.natives` (e.g., `XRegExp.natives.split`), which would still be available after running `XRegExp.extendNatives`.
-* New feature: Add a method that generates regexes for numeric ranges.
+* New feature: Add a function that generates regexes for numeric ranges.
 * Fine tuning: Throw a more descriptive error when `XRegExp.matchChain` is passed an empty chain array.
 * Fine tuning: Make `_xregexp` properties originate from `XRegExp.prototype`.
 * Fine tuning: Don't allow flags `{` and `}`, to reserve `{..}` for use with possible future multicharacter flags. (Implementation: In `XRegExp`, make `flags = flags ? flags.replace(/[{}]/g, "") : ""`.)
@@ -43,11 +41,11 @@ I'm listing these here for feedback, etc., but I haven't yet decided whether the
 * Fine tuning: Replace the optional arguments for `XRegExp.addToken` (`scope`, `trigger`, maybe `name`) with an optional, third `options` object argument.
 * Fine tuning: Add a new internal `addFlag` function, remove `this.hasFlag` from `XRegExp.addToken` context, and re-engineer things to track any custom flags added in tokens, to allow throwing errors on unknown flags. This would also allow running flag handlers first (probably a good idea) and testing for flags before running their search patterns.
 * Fine tuning: Consider the possible benefits of using ES5 writable/enumerable/configurable controls.
-* New feature: Add a `sticky` argument to `XRegExp.forEach` (following `XRegExp.exec`).
+* New feature: Add a `sticky` argument (and maybe `pos`, too) to `XRegExp.forEach` (following `XRegExp.exec`).
 * New feature: Add `XRegExp.search` (following `String.prototype.search`).
-* New feature: Add a method to combine multiple regexes. This would basically OR them together (`|`) while accurately rewriting backreferences. For simplicity, backreference positions could be tracked at regex compile time within `_xregexp` (in which case, regexes not compiled by `XRegExp` would either have to have their source recompiled as an `XRegExp` pattern or throw an error stating that only `XRegExp`s can be merged). A new set of flags would have to be provided at merge time.
+* New feature: Add a function to combine multiple regexes. This would basically OR them together (`|`) while accurately rewriting backreferences. For simplicity, backreference positions could be tracked at regex compile time within `_xregexp` (in which case, regexes not compiled by `XRegExp` would either have to have their source recompiled as an `XRegExp` pattern or throw an error stating that only `XRegExp`s can be merged). A new set of flags would have to be provided at merge time.
     * For XRegExp's Match Recursive addon, this would allow supporting backreferences within delimiter patterns when using `escapeChar`.
-* <del>New feature: Add manual support for flag `y` (`sticky`) in all XRegExp methods, for browsers that don't support it natively. This might be a bad idea since, unlike other nonnative XRegExp flags, it wouldn't automatically work with nonextended native methods (not to mention the added complexity).</del>
+* <del>New feature: Add manual support for flag `y` (`sticky`) in all XRegExp functions, for browsers that don't support it natively. This might be a bad idea since, unlike other nonnative XRegExp flags, it wouldn't automatically work with nonextended native methods (not to mention the added complexity).</del>
 * <del>New feature: Add support for *leading* positive and negative lookbehind ([rough implementation strategy](http://blog.stevenlevithan.com/archives/mimic-lookbehind-javascript)). This is probably a bad idea since, unlike other nonnative XRegExp syntax (excluding named capture), it wouldn't automatically work with nonextended native methods, it would require significant added complexity (partly due to the necessity of recursively matching the lookbehind pattern's parentheses with support for nested groups), it wouldn't support backreferences to captures within lookahead, and it would likely create confusion since it would only support lookbehind that appears at the very beginning and/or end of a pattern.</del>
 
 ## XRegExp Unicode Base 1.0 planned changes
