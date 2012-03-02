@@ -11,19 +11,19 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`. Keep `execAt` as a deprecated alias.
 * **DONE.** Fine tuning: Make `XRegExp.forEach` return `context` (allows simplified usage).
 * **DONE.** Fine tuning: Make `XRegExp(regexp)` and `XRegExp.globalize` copy regexes using the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't look for special tokens or add special properties).
-* New feature: Add `XRegExp.replace`, and deprecate the use of alias `RegExp.prototype.replace` for its browser fixes and named/delimited backreferences (preparing for v2.0).
-* New feature: Add `XRegExp.split`, and deprecate the use of alias `String.prototype.split` for its browser fixes (preparing for v2.0).
-* New feature: Add `XRegExp.test` (with `pos` and `anchored` arguments, and not using `lastIndex` for its own handling, like `XRegExp.exec`), and deprecate the use of `RegExp.prototype.test` for its browser fixes (preparing for v2.0).
+* **DONE.** New feature: Add `XRegExp.replace` (includes `replaceAll` argument that overrides `/g`) (preparing for v2.0).
+* New feature: Add `XRegExp.test` (includes `pos` and `anchored` arguments and doesn't use `lastIndex`, following `XRegExp.exec`) (preparing for v2.0).
+* New feature: Add `XRegExp.split` (preparing for v2.0).
 * New feature: Add `package.json` and npm support.
 * Under the hood: Standardize inline comments, allowing auto-generated API docs.
-* Under the hood: Where possible, use `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
+* Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
 
 ## XRegExp 2.0 planned changes
 
 * New feature: Don't override native methods by default. Add a new method called `XRegExp.extendNatives` (other possible names are `overrideNatives`, `fixNatives`, or `install('native-extensions')`) for people who still want to do this. `backcompat.js` will run `XRegExp.extendNatives` automatically.
     * There will be no `XRegExp.match` ([rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)), but rather `XRegExp.matchAll` (see below). The fixed/extended version of `RegExp.prototype.match` will no longer be accessible unless you run `XRegExp.extendNatives`.
-    * After running `XRegExp.extendNatives`, `RegExp.prototype.exec` and `RegExp.prototype.test` will not get `pos` and `anchored` arguments like `XRegExp.exec` and `XRegExp.test` do.
-    * After running `XRegExp.extendNatives`, `RegExp.prototype.exec` and `RegExp.prototype.test` will continue to use `lastIndex` for their own handling per the ES spec, unlike the explicitly controlled (less "magical") `XRegExp.exec` and `XRegExp.test`.
+    * After running `XRegExp.extendNatives`, `RegExp.prototype.exec`/`test` will not get `pos` and `anchored` arguments like `XRegExp.exec`/`test` have. `RegExp.prototype.exec`/`test` will also continue to use `lastIndex` for their own handling per the ES spec, unlike the explicitly controlled (less "magical") `XRegExp.exec`/`test`.
+    * After running `XRegExp.extendNatives`, `String.prototype.replace` will not get a `replaceAll` argument like `XRegExp.replace` has.
 * New feature: Add `XRegExp.matchAll` (same as `match` with `/g` except it returns an empty array if no match is found, and of course doesn't require `/g`).
 * Fine tuning: Make `XRegExp` a proper subclass of `RegExp`.
 * Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype`. Only regexes created with `new XRegExp(..)` will have these methods. `backcompat.js` will add them back to `RegExp.prototype`.
