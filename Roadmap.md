@@ -13,8 +13,8 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** Fine tuning: Make `XRegExp(regexp)` and `XRegExp.globalize` copy regexes using the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't look for special tokens or add special properties).
 * **DONE.** New feature: Add function `XRegExp.replace` (includes a `replaceAll` argument that overrides `/g` and works with nonregex searches).
 * New feature: Add function `XRegExp.install` with options `'natives'` (override native regex methods with fixed/extended versions) and `'methods'` (add `call`/`apply` methods to `RegExp.prototype`). Allows you to selectively add this functionality on demand. XRegExp will automatically call `XRegExp.install('natives methods')` for backward compatibility (until v2.0).
-* New feature: Add function `XRegExp.uninstall` with options `'natives'`, `'methods'`, and `'extensions'` (`extensions` is uninstallable only). Keep `XRegExp.freezeTokens` as a deprecated alias of `XRegExp.uninstall('extensions')`.
-* New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split` _(preparing for v2.0)_.
+* New feature: Add function `XRegExp.uninstall` with options `'natives'`, `'methods'`, and `'extensibility'` (`extensibility` is uninstallable only). Keep `XRegExp.freezeTokens` as a deprecated alias of `XRegExp.uninstall('extensibility')`.
+* New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split`.
 * New feature: Add `package.json` and npm support.
 * Under the hood: Standardize inline comments, allowing auto-generated API docs.
 * Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
