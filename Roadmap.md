@@ -12,9 +12,8 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** Fine tuning: Make `XRegExp.forEach` return `context` (allows simplified usage).
 * **DONE.** Fine tuning: Make `XRegExp(regexp)` and `XRegExp.globalize` copy regexes using the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't look for special tokens or add special properties).
 * **DONE.** New feature: Add function `XRegExp.replace` (includes a `replaceAll` argument that overrides `/g` and works with nonregex searches).
-* **DONE.** New feature: Add function `XRegExp.install` (does nothing, for now, but allows you to write future-proof code) _(preparing for v2.0)_.
-* New feature: Add function `XRegExp.test` (includes `pos` and `anchored` arguments and doesn't use `lastIndex`, following `XRegExp.exec`).
-* New feature: Add function `XRegExp.matchAll` (same as `String.prototype.match` with `/g` except it returns an empty array if no match is found, and of course doesn't require `/g`). There will be no `XRegExp.match` ([rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)).
+* New feature: Add function `XRegExp.install` with options `'natives'` (override native regex methods with fixed/extended versions) and `'methods'` (add `call`/`apply` methods to `RegExp.prototype`). Allows you to selectively add this functionality on demand. XRegExp will automatically call `XRegExp.install('natives methods')` for backward compatibility (until v2.0).
+* New feature: Add function `XRegExp.uninstall` with options `'natives'`, `'methods'`, and `'extensions'` (`extensions` is uninstallable only). Keep `XRegExp.freezeTokens` as a deprecated alias of `XRegExp.uninstall('extensions')`.
 * New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split` _(preparing for v2.0)_.
 * New feature: Add `package.json` and npm support.
 * Under the hood: Standardize inline comments, allowing auto-generated API docs.
@@ -22,10 +21,12 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 
 ## XRegExp 2.0 planned changes
 
-* Major change: Don't override native methods by default. Update `XRegExp.install('natives')` to apply this for people who still want fixed/extended native methods. `backcompat.js` will run `XRegExp.install('natives methods')` automatically.
+* Major change: Don't automatically run `XRegExp.install('natives methods')`. `backcompat.js` will be updated to run it.
 * Fine tuning: Make `XRegExp` a proper subclass of `RegExp`.
-* Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype` (i.e., only regexes created with `new XRegExp(..)` will have these methods). `backcompat.js` will add them back to `RegExp.prototype` via `XRegExp.install('methods')`.
-* Fine tuning: Move the deprecated aliases `XRegExp.copyAsGlobal`, `XRegExp.iterate`, and `XRegExp.execAt` to `backcompat.js`.
+* Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype`. `XRegExp.install('methods')` will copy them to `RegExp.prototype` (`backcompat.js` will run this automatically). `XRegExp.install`/`uninstall` with argument `'methods'` will not affect `XRegExp.prototype`, only `RegExp.prototype`.
+* New feature: Add function `XRegExp.test` (includes `pos` and `anchored` arguments and doesn't use `lastIndex`, following `XRegExp.exec`).
+* New feature: Add function `XRegExp.matchAll` (same as `String.prototype.match` with `/g` except it returns an empty array if no match is found, and of course doesn't require `/g`). There will be no `XRegExp.match` ([rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)).
+* Fine tuning: Move the deprecated aliases `XRegExp.copyAsGlobal`, `XRegExp.iterate`, `XRegExp.execAt`, and `XRegExp.freezeTokens` to `backcompat.js`.
 
 ### Questionable XRegExp ideas
 
@@ -51,6 +52,7 @@ I'm listing these here for feedback, etc., but I haven't yet decided whether the
 ## XRegExp Unicode Base 1.0 planned changes
 
 * **DONE.** Fine tuning: Use ECMAScript 5 strict mode (`"use strict"`).
+* **DONE.** New feature: Add Unicode category aliases (e.g., `\p{Letter}` for `\p{L}`, and `\p{UppercaseLetter}` for `\p{Lu}`).
 * New feature: Add scripted range inversion to allow negated Unicode tokens in character classes.
 
 ### Questionable XRegExp Unicode Base ideas
