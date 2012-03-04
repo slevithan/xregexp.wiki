@@ -12,8 +12,8 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** Fine tuning: Make `XRegExp.forEach` return `context` (allows simplified usage).
 * **DONE.** Fine tuning: Make `XRegExp(regexp)` and `XRegExp.globalize` copy regexes using the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't look for special tokens or add special properties).
 * **DONE.** New feature: Add function `XRegExp.replace` (includes a `replaceAll` argument that overrides `/g` and works with nonregex searches).
-* New feature: Add function `XRegExp.install` with options `'natives'` (override native regex methods with fixed/extended versions) and `'methods'` (add `call`/`apply` methods to `RegExp.prototype`). Allows you to selectively add this functionality on demand. XRegExp will automatically call `XRegExp.install('natives methods')` for backward compatibility (until v2.0.0).
-* New feature: Add function `XRegExp.uninstall` with options `'natives'`, `'methods'`, and `'extensibility'` (uninstallation of `extensibility` is permanent). Keep `XRegExp.freezeTokens` as a deprecated alias of `XRegExp.uninstall('extensibility')`.
+* New feature: Add function `XRegExp.install` with options `'natives'` (override native regex methods with fixed/extended versions), `'methods'` (add `call`/`apply` methods to `RegExp.prototype`), and `'extensibility'` (enable `XRegExp.addToken`). Allows you to selectively add these features on demand. XRegExp will automatically call `XRegExp.install('natives methods extensibility')` for backward compatibility (until v2.0.0).
+* New feature: Add function `XRegExp.uninstall` with options `'natives'`, `'methods'`, and `'extensibility'`. Uninstallation of `extensibility` is permanent. Keep `XRegExp.freezeTokens` as a deprecated alias of `XRegExp.uninstall('extensibility')`.
 * New feature: Add a way of checking whether extensibility has been uninstalled. This will allow XRegExp addons to throw more descriptive errors or provide other fallback handling.
 * New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split`.
 * New feature: Add `package.json` and npm support.
@@ -22,7 +22,7 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 
 ## XRegExp v2.0.0 planned changes
 
-* Major change: Don't automatically run `XRegExp.install('natives methods')`. `backcompat.js` will be updated to run it.
+* Major change: Don't automatically run `XRegExp.install('natives methods extensibility')`. `backcompat.js` will be updated to run it.
 * Fine tuning: Make `XRegExp` a proper subclass of `RegExp`.
 * Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype`. `XRegExp.install('methods')` will copy them to `RegExp.prototype` (`backcompat.js` will run this automatically). (`XRegExp.install`/`uninstall` with argument `'methods'` will not affect `XRegExp.prototype`, only `RegExp.prototype`.)
 * New feature: Add function `XRegExp.test` (includes `pos` and `anchored` arguments and doesn't use `lastIndex`, following `XRegExp.exec`).
@@ -55,8 +55,9 @@ I'm listing these here for feedback, etc., but I haven't yet decided whether the
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 * **DONE.** New feature: Add Unicode category aliases (e.g., `\p{Letter}` for `\p{L}`, and `\p{Uppercase Letter}` for `\p{Lu}`).
 * New feature: Add scripted range inversion to allow negated Unicode tokens in character classes.
+* Fine tuning: Run `XRegExp.install('extensibility')` before adding new functionality, for compatibility with future XRegExp v2.0.0 (where this will not be run automatically).
 * Fine tuning: Throw a customized error when XRegExp extensibility has been uninstalled before the Unicode Base addon is loaded.
-* New feature: Make `XRegExp.addUnicodePackage` throw an error if XRegExp extensibility has been uninstalled since the Unicode Base plugin was first loaded.
+* Fix: Make `XRegExp.addUnicodePackage` throw an error if XRegExp extensibility has been uninstalled since when the Unicode Base plugin was first loaded.
 
 ### Questionable XRegExp Unicode Base ideas
 
