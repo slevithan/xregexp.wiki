@@ -12,9 +12,10 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** Fine tuning: Make `XRegExp.forEach` return `context` (allows simplified usage).
 * **DONE.** Fine tuning: Make `XRegExp(regexp)` and `XRegExp.globalize` copy regexes using the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't look for special tokens or add special properties).
 * **DONE.** New feature: Add function `XRegExp.replace` (includes a `replaceAll` argument that overrides `/g` and works with nonregex searches).
-* New feature: Add function `XRegExp.install` with options `'natives'` (override native regex methods with fixed/extended versions), `'methods'` (add `call`/`apply` methods to `RegExp.prototype`), and `'extensibility'` (enable `XRegExp.addToken`). Allows you to selectively add these features on demand. XRegExp will automatically call `XRegExp.install('natives methods extensibility')` for backward compatibility (until v2.0.0).
-* New feature: Add function `XRegExp.uninstall` with options `'natives'`, `'methods'`, and `'extensibility'`. Uninstallation of `extensibility` is permanent. Keep `XRegExp.freezeTokens` as a deprecated alias of `XRegExp.uninstall('extensibility')`.
-* New feature: Add property `XRegExp.extensible` as a way of checking whether extensibility has been uninstalled. This will have three states: `null`, `false` (explicitly uninstalled), and `true`. (This will allow XRegExp addons to throw more descriptive errors or provide other fallback handling.)
+* New feature: Add function `XRegExp.install` with options `'natives'` (override native regex methods with fixed/extended versions), `'methods'` (add `call`/`apply` methods to `RegExp.prototype`), and `'extensibility'` (enable `XRegExp.addToken`). Allows you to selectively add these optional features on demand. Use the shorthand `'all'` to install all optional features. XRegExp will automatically call `XRegExp.install('all')` for backward compatibility (until v2.0.0).
+* New feature: Add function `XRegExp.uninstall` with options `'natives'`, `'methods'`, and `'extensibility'`. Use the shorthand `'all'` to uninstall all optional features.
+* New feature: Add function `XRegExp.isInstalled` as a way of checking whether specific optional features are installed.
+* Fine tuning: Deprecate `XRegExp.freezeTokens`. Make it simply run `XRegExp.uninstall('extensibility')`. (If you still want it to be irreversible, you'll need to delete `XRegExp.install` or set it to `null`.)
 * New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split`.
 * New feature: Add `package.json` and npm support.
 * Under the hood: Standardize inline comments, allowing auto-generated API docs.
@@ -22,12 +23,12 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 
 ## XRegExp v2.0.0 planned changes
 
-* Major change: Don't automatically run `XRegExp.install('natives methods extensibility')`. `backcompat.js` will be updated to run it.
+* Major change: Don't automatically run `XRegExp.install('all')`. `backcompat.js` will be updated to run it.
 * Fine tuning: Make `XRegExp` a proper subclass of `RegExp`.
 * Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype`. `XRegExp.install('methods')` will copy them to `RegExp.prototype` (`backcompat.js` will run this automatically). (`XRegExp.install`/`uninstall` with argument `'methods'` will not affect `XRegExp.prototype`, only `RegExp.prototype`.)
 * New feature: Add function `XRegExp.test` (includes `pos` and `anchored` arguments and doesn't use `lastIndex`, following `XRegExp.exec`).
 * New feature: Add function `XRegExp.matchAll` (same as `String.prototype.match` with `/g` except it returns an empty array if no match is found, and of course doesn't require `/g`). There will be no `XRegExp.match` ([rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)).
-* New feature: Add function `XRegExp.search` (following `String.prototype.search`, but with optional `pos` argument and implicitly converting passed non-`RegExp` objects to `XRegExp` rather than `RegExp`).
+* New feature: Add function `XRegExp.search` (following `String.prototype.search`, but with an optional `pos` argument and implicitly converting passed non-`RegExp` objects to `XRegExp` rather than `RegExp`).
 * Fine tuning: Move the deprecated aliases `XRegExp.copyAsGlobal`, `XRegExp.iterate`, `XRegExp.execAt`, and `XRegExp.freezeTokens` to `backcompat.js`.
 
 ### Questionable XRegExp ideas
@@ -53,11 +54,10 @@ I'm listing these here for feedback, etc., but I haven't yet decided whether the
 ## XRegExp Unicode Base v1.0.0 planned changes
 
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
-* **DONE.** New feature: Add Unicode category aliases (e.g., `\p{Letter}` for `\p{L}`, and `\p{Uppercase Letter}` for `\p{Lu}`).
+* **DONE.** New feature: Add support for Unicode token aliases, and use this to add `\p{Letter}` as an alias of `\p{L}`.
+* **DONE.** Fine tuning: If extensibility is not already installed, run `XRegExp.install('extensibility')` before adding new functionality, and then uninstall it again afterward.
+* **DONE.** Fine tuning: Make `XRegExp.addUnicodePackage` throw an error if extensibility is not installed.
 * New feature: Add scripted range inversion to allow negated Unicode tokens in character classes.
-* Fine tuning: Check `XRegExp.extensible` (rather than letting `XRegExp.addToken` throw), and throw a customized error when extensibility has been explicitly uninstalled before the Unicode Base addon is loaded.
-* Fine tuning: If `XRegExp.extensible` is `null` (i.e., extensibility has not been explicitly installed or uninstalled), run `XRegExp.install('extensibility')` before adding new functionality. (This is for compatibility with future XRegExp v2.0.0, which will no longer automatically install extensibility.)
-* Fix: Make the use of `XRegExp.addUnicodePackage` throw an error if extensibility has been uninstalled after the Unicode Base plugin was first loaded.
 
 ### Questionable XRegExp Unicode Base ideas
 
@@ -66,7 +66,7 @@ Not yet sure whether these are good ideas:
 * New feature: Add support for Unicode astral characters, using surrogate pairs.
 * New feature: Add flag `u`, that when passed to the `XRegExp` constructor, causes `\d`, `\D`, `\w`, and `\W` to use Unicode-based interpretations of *digit* and *word character*. This might be a bad idea since `\b` and `\B` can't be translated in a Unicode-aware way without native lookbehind support. Note that `\s`, `\S`, `.`, `^`, and `$` already use Unicode-based interpretations of *whitespace* and *newline*.
 
-### Implementation strategy for negated Unicode tokens in character classes
+### XRegExp Unicode Base implementation strategy for negated Unicode tokens in character classes
 
 Untested/incomplete code changes to make this work:
 
@@ -94,6 +94,13 @@ function (range) {
 	* Remove: `if (negated && scope === XRegExp.INSIDE_CLASS) throw...`
 	* Remove: `return scope === XRegExp.OUTSIDE_CLASS ? '[' + (negated ? '^' : '') + unicode[item] + ']' : unicode[item];`
 	* Add: `return scope === XRegExp.INSIDE_CLASS ? unicode[inv + item] : '[' + inv + unicode[item] + ']';`
+
+## XRegExp Unicode Categories v1.2.0 planned changes
+* **DONE.** Add aliases for all categories (e.g., `\p{Uppercase Letter}` for `\p{Lu}`).
+* **DONE.** Fine tuning: If extensibility is not already installed, run `XRegExp.install('extensibility')` before adding new functionality, and then uninstall it again afterward.
+
+## XRegExp Unicode Scripts/Blocks v1.2.0 planned changes
+* **DONE.** Fine tuning: If extensibility is not already installed, run `XRegExp.install('extensibility')` before adding new functionality, and then uninstall it again afterward.
 
 ## XRegExp Match Recursive v0.2.0 planned changes
 
