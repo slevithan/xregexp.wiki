@@ -59,6 +59,7 @@ I'm listing these here for feedback, etc., but I haven't yet decided whether the
 Not yet sure whether these are good ideas:
 
 * New feature: Add support for Unicode astral characters, using surrogate pairs.
+* Fine tuning: Cache all token/alias ranges on first use, not just inverted ranges.
 * New feature: Add flag `u`, that when passed to the `XRegExp` constructor, causes `\d`, `\D`, `\w`, and `\W` to use Unicode-based interpretations of *digit* and *word character*. This is probably a bad idea since `\b` and `\B` can't be translated in a Unicode-aware way without native lookbehind support. Note that `\s`, `\S`, `.`, `^`, and `$` already use Unicode-based interpretations of *whitespace* and *newline*.
 
 ## XRegExp Unicode Categories/Scripts/Blocks v1.2.0 planned changes
