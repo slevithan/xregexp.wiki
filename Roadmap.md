@@ -18,6 +18,7 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype`. `XRegExp.install('methods')` will copy them to `RegExp.prototype`; `backcompat.js` will run this automatically. (`XRegExp.install`/`uninstall` with argument `'methods'` will not affect `XRegExp.prototype`, only `RegExp.prototype`.)
 * **DONE.** New feature: Add function `XRegExp.replace`. Via the fixed `String.prototype.replace`, this supports named backreferences in replacement strings and functions, and includes various browser fixes compared to the native `replace`. It additionally includes a `replaceAll` argument that overrides `/g` and works with nonregex searches. Available without having to run `XRegExp.install('natives')`.
 * **DONE.** New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split`. Available without having to run `XRegExp.install('natives')`.
+* **DONE.** Fix: XRegExp core functionality is no longer affected by modifying `XRegExp.INSIDE_CLASS` or `XRegExp.OUTSIDE_CLASS`.
 * **DONE.** Distribution: Add `package.json` and NPM support.
 * Under the hood: Standardize inline comments, allowing auto-generated API docs.
 * Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
@@ -33,7 +34,6 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 
 I'm listing these here for feedback, etc., but I haven't yet decided whether they are good ideas:
 
-* New feature: Add an optional `pos` argument to `XRegExp.matchChain`.
 * New feature: Add function `XRegExp.addFlagToken`, and track any added custom flags. This will allow throwing an error when a regex is compiled with an unknown flag. To go with this, remove `XRegExp.addToken`'s (fourth) `trigger` argument (its major use case is checking for custom flags) and maybe `this.hasFlag` from `XRegExp.addToken` context, too. Would also need to account for leading mode modifiers (`'(?imsx)'`), either by baking their handling into the `XRegExp` constructor or by allowing token handlers to modify/augment the list of tokens for the regex currently being built only. It might also make sense to remove `this.setFlag` from `XRegExp.addToken` context, and let leading mode modifier syntax handle any flag (not just `[imsx]+`).
 * Fine tuning: Don't allow flags `{` and `}`, in order to reserve `{..}` for use with possible future multicharacter flags. (Implementation: In `XRegExp`, make `flags = flags === undefined ? '' : nativ.replace.call(flags + '', /[{}]/g, '')`, or add `if (flags.indexOf('{')) throw...`.)
 * Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as modern browsers do for `RegExp`. This would require special handling for `<XRegExp.addToken context>.setFlag` (to prevent `XRegExp('(?i)', 'i')` from throwing) and in the internal `copy` function (to prevent `XRegExp('', 'g').globalize()` from throwing).
@@ -63,7 +63,7 @@ Not yet sure whether these are good ideas:
 * New feature: Add flag `u`, that when passed to the `XRegExp` constructor, causes `\d`, `\D`, `\w`, and `\W` to use Unicode-based interpretations of *digit* and *word character*. This is probably a bad idea since `\b` and `\B` can't be translated in a Unicode-aware way without native lookbehind support. Note that `\s`, `\S`, `.`, `^`, and `$` already use Unicode-based interpretations of *whitespace* and *newline*.
 
 ## XRegExp Unicode Categories/Scripts/Blocks v1.2.0 planned changes
-* **DONE.** New feature: Add aliases for all categories (e.g., `\p{Uppercase Letter}` for `\p{Lu}`).
+* **DONE.** New feature: Add the official aliases for all Unicode categories (e.g., `\p{Uppercase Letter}` for `\p{Lu}`).
 * **DONE.** Under the hood: If extensibility is not already installed, run `XRegExp.install('extensibility')` before adding new functionality, and then uninstall it again afterward.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 
