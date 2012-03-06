@@ -38,7 +38,7 @@ I'm listing these here for feedback, etc., but I haven't yet decided whether the
 * New feature: Let any custom/native flags be added by a leading mode modifier (not just `[imsx]+`).
 * Fine tuning: Disallow flags `{` and `}`, in order to reserve `{..}` for use with possible future multicharacter flags.
 * Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as modern browsers do for `RegExp`. This would require special handling for `<token handler context>.setFlag` (to prevent `XRegExp('(?i)', 'i')` from throwing) and in the internal `copy` function (to prevent `XRegExp('', 'g').globalize()` from throwing).
-* New feature: Allow names to optionally be provided with tokens added via `XRegExp.addToken`/`addFlagToken`, so you could hypothetically check (via some new function, or maybe `XRegExp.isInstalled`) whether a particular token is active (unnamed tokens can be listed as `token-1`, `token-2`, etc.; conflicting names added as `tokenname-2`, etc.).
+* New feature: Add an optional `name` argument to `XRegExp.addToken`/`addFlagToken`, and overload `XRegExp.isInstalled` to allow checking whether a particular token is active (using `XRegExp.isInstalled('token:name')`). List unnamed tokens as `token-1`, `token-2`, etc.; conflicting names as `<name>-2`, etc.
 * New feature: Move XRegExp Unicode Base's range inversion to a private function in XRegExp, and make it available via token handler context, so that custom addons can take advantage of it, too.
 * Fine tuning: Throw a more descriptive error when `XRegExp.matchChain` is passed an empty chain array.
 * Fine tuning: Consider the possible benefits of using ES5 writable/enumerable/configurable controls.
