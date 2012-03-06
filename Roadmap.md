@@ -51,11 +51,11 @@ I'm listing these here for feedback, etc., but I haven't yet decided whether the
 
 ## XRegExp Unicode Base v1.0.0 planned changes
 
+* **DONE.** New feature: Add scripted range inversion to allow negated Unicode tokens in character classes.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 * **DONE.** New feature: Add support for Unicode token aliases, and use this to add `\p{Letter}` as an alias of `\p{L}`.
 * **DONE.** Fine tuning: If extensibility is not already installed, run `XRegExp.install('extensibility')` before adding new functionality, and then uninstall it again afterward.
 * **DONE.** Fine tuning: Make `XRegExp.addUnicodePackage` throw an error if extensibility is not installed.
-* New feature: Add scripted range inversion to allow negated Unicode tokens in character classes.
 
 ### Questionable XRegExp Unicode Base ideas
 
@@ -63,35 +63,6 @@ Not yet sure whether these are good ideas:
 
 * New feature: Add support for Unicode astral characters, using surrogate pairs.
 * New feature: Add flag `u`, that when passed to the `XRegExp` constructor, causes `\d`, `\D`, `\w`, and `\W` to use Unicode-based interpretations of *digit* and *word character*. This might be a bad idea since `\b` and `\B` can't be translated in a Unicode-aware way without native lookbehind support. Note that `\s`, `\S`, `.`, `^`, and `$` already use Unicode-based interpretations of *whitespace* and *newline*.
-
-### Implementation strategy for negated Unicode tokens in character classes
-
-Untested/incomplete code changes to make this work:
-
-* In `XRegExp.addUnicodePackage`:
-	* Remove: `codePoint = /\w{4}/g`
-	* Remove: `unicode[name] = pack[p].replace(codePoint, '\\u$&');`
-	* Add: `unicode[name] = expand(pack[p]); unicode['^' + name] = expand(invert(pack[p]));`
-* Add function `expand`: `function (str) {return str.replace(/\w{4}/g, '\\u$&');}`
-* Add function `invert`:
-```js
-function (range) {
-	var regex = /(\w{4})(?:-(\w{4}))?/, output = [], lastValue = 0, m;
-	while (m = regex.exec(range)) {
-		/* TODO: Add range inversion code here to make this work */
-		lastValue = dec(m[2] || m[1]);
-	}
-	return output.join('');
-}
-```
-* Add function `dec`: `function (hex) {return parseInt(hex, 16);}`
-* Add function `hex`: `function (dec) {return pad(parseInt(dec, 10).toString(16));}`
-* Add function `pad`: `function (str) {while (str.length < 4) str = '0' + str; return str;}`
-* In the Unicode class handler token function:
-	* Add: `var inv = negated ? '^' : '';`
-	* Remove: `if (negated && scope === XRegExp.INSIDE_CLASS) throw...`
-	* Remove: `return scope === XRegExp.OUTSIDE_CLASS ? '[' + (negated ? '^' : '') + unicode[item] + ']' : unicode[item];`
-	* Add: `return scope === XRegExp.INSIDE_CLASS ? unicode[inv + item] : '[' + inv + unicode[item] + ']';`
 
 ## XRegExp Unicode Categories v1.2.0 planned changes
 * **DONE.** Add aliases for all categories (e.g., `\p{Uppercase Letter}` for `\p{Lu}`).
