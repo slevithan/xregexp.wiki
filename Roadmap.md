@@ -1,34 +1,29 @@
 Items marked as **DONE** are changes since the last official release ([XRegExp 1.5.1](http://xregexp.com/xregexp.js)), and are available via the [HEAD revision](http://git.io/xregexp).
 
-## XRegExp v1.6.0 planned changes
+## XRegExp v2.0.0 planned changes
 * **DONE.** Fine tuning: Continue to prevent running twice, but don't throw an error when it occurs.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 * **DONE.** Under the hood: Move the (commented out) backward compatibility layer to a separate file (`backcompat.js`).
 * **DONE.** Fine tuning: Make the `apply` and `call` methods run `test` rather than `exec`.
 * **DONE.** Fine tuning: Allow `XRegExp()`, equivalent to `XRegExp('')` (following `RegExp`).
-* **DONE.** Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`. Keep `copyAsGlobal` as a deprecated alias.
-* **DONE.** Fine tuning: Rename `XRegExp.iterate` as `XRegExp.forEach`. Keep `iterate` as a deprecated alias.
-* **DONE.** Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`. Keep `execAt` as a deprecated alias.
+* **DONE.** Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`. Move the alias `copyAsGlobal` to `backcompat.js`.
+* **DONE.** Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`. Move the alias `execAt` to `backcompat.js`.
+* **DONE.** Fine tuning: Rename `XRegExp.iterate` as `XRegExp.forEach`. Move the alias `iterate` to `backcompat.js`.
 * **DONE.** Fine tuning: Make `XRegExp.forEach` return `context` (allows simplified usage).
 * **DONE.** Fine tuning: Make `XRegExp(regexp)` and `XRegExp.globalize` copy regexes using the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't look for special tokens or add special properties).
 * **DONE.** New feature: Add function `XRegExp.replace` (includes a `replaceAll` argument that overrides `/g` and works with nonregex searches).
-* **DONE.** New feature: Add function `XRegExp.install` with options `'natives'` (override native regex methods with fixed/extended versions), `'methods'` (add `call`/`apply` methods to `RegExp.prototype`), and `'extensibility'` (enable `XRegExp.addToken`). Allows you to selectively add these optional features on demand. Use the shorthand `'all'` to install all optional features. XRegExp will automatically run `XRegExp.install('all')` for backward compatibility (until v2.0.0).
+* **DONE.** New feature: Add function `XRegExp.install` with options `'natives'` (override native regex methods with fixed/extended versions), `'methods'` (add `call`/`apply` methods to `RegExp.prototype`), and `'extensibility'` (enable `XRegExp.addToken`). Allows you to selectively add these optional features on demand. Use the shorthand `'all'` to install all optional features. `XRegExp.install('natives methods extensibility')` will be added to `backcompat.js`.
 * **DONE.** New feature: Add function `XRegExp.isInstalled` as a way of checking whether specific optional features are installed.
 * **DONE.** Fine tuning: Deprecate `XRegExp.freezeTokens`. Make it simply run `XRegExp.uninstall('extensibility')`. (If you still want it to be irreversible, you'll need to delete or overwrite `XRegExp.install`.)
-* **DONE.** Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype`. `XRegExp.install('methods')` will copy them to `RegExp.prototype` (XRegExp will run this automatically until v2.0.0, when it will be moved to `backcompat.js`). (`XRegExp.install`/`uninstall` with argument `'methods'` will not affect `XRegExp.prototype`, only `RegExp.prototype`.)
+* **DONE.** Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype`. `XRegExp.install('methods')` will copy them to `RegExp.prototype`; `backcompat.js` will run this automatically. (`XRegExp.install`/`uninstall` with argument `'methods'` will not affect `XRegExp.prototype`, only `RegExp.prototype`.)
+* **DONE.** New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split`.
+* **DONE.** New feature: Add `package.json` and npm support.
 * New feature: Add function `XRegExp.uninstall` with options `'natives'`, `'methods'`, and `'extensibility'`. Use the shorthand `'all'` to uninstall all optional features.
-* New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split`.
-* New feature: Add `package.json` and npm support.
-* Under the hood: Standardize inline comments, allowing auto-generated API docs.
-* Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
-
-## XRegExp v2.0.0 planned changes
-
-* Major change: Don't automatically install optional features. `backcompat.js` will be updated to do so.
 * New feature: Add function `XRegExp.test` (includes `pos` and `anchored` arguments and doesn't use `lastIndex`, following `XRegExp.exec`).
 * New feature: Add function `XRegExp.matchAll` (same as `String.prototype.match` with `/g` except it returns an empty array if no match is found, and of course doesn't require `/g`). There will be no `XRegExp.match` ([rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)).
 * New feature: Add function `XRegExp.search` (following `String.prototype.search`, but with an optional `pos` argument and implicitly converting passed non-`RegExp` objects to `XRegExp` rather than `RegExp`).
-* Fine tuning: Move the deprecated aliases `XRegExp.copyAsGlobal`, `XRegExp.iterate`, `XRegExp.execAt`, and `XRegExp.freezeTokens` to `backcompat.js`.
+* Under the hood: Standardize inline comments, allowing auto-generated API docs.
+* Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
 
 ### Questionable XRegExp ideas
 
@@ -51,11 +46,11 @@ I'm listing these here for feedback, etc., but I haven't yet decided whether the
 
 ## XRegExp Unicode Base v1.0.0 planned changes
 
-* **DONE.** New feature: Add scripted range inversion to allow negated Unicode tokens in character classes.
-* **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
+* **DONE.** New feature: Add scripted range inversion to allow negated Unicode tokens in character classes. No more restrictions on where Unicode tokens can be used.
 * **DONE.** New feature: Add support for Unicode token aliases, and use this to add `\p{Letter}` as an alias of `\p{L}`.
 * **DONE.** Fine tuning: If extensibility is not already installed, run `XRegExp.install('extensibility')` before adding new functionality, and then uninstall it again afterward.
 * **DONE.** Fine tuning: Make `XRegExp.addUnicodePackage` throw an error if extensibility is not installed.
+* **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 
 ### Questionable XRegExp Unicode Base ideas
 
@@ -67,9 +62,11 @@ Not yet sure whether these are good ideas:
 ## XRegExp Unicode Categories v1.2.0 planned changes
 * **DONE.** Add aliases for all categories (e.g., `\p{Uppercase Letter}` for `\p{Lu}`).
 * **DONE.** Fine tuning: If extensibility is not already installed, run `XRegExp.install('extensibility')` before adding new functionality, and then uninstall it again afterward.
+* **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 
 ## XRegExp Unicode Scripts/Blocks v1.2.0 planned changes
 * **DONE.** Fine tuning: If extensibility is not already installed, run `XRegExp.install('extensibility')` before adding new functionality, and then uninstall it again afterward.
+* **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 
 ## XRegExp Match Recursive v0.2.0 planned changes
 
@@ -85,7 +82,7 @@ Not yet sure whether these are good ideas:
 * Tests: Split XRegExp test modules into separate `.js` files.
 * Tests: Add Unicode Base addon unit tests.
 * Tests: Add Match Recursive addon unit tests.
-* Docs: Update documentation on [xregexp.com](http://xregexp.com/).
+* Docs: Update documentation on [xregexp.com](http://xregexp.com/) for v2.0.0 (pending release).
 * Docs: Add a changelog for the Unicode Base addon, going back to at least v0.2.1.
 * Docs: Add a changelog for the Match Recursive addon, going back to at least v0.1.1.
 
