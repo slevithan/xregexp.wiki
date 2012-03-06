@@ -11,21 +11,24 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** Fine tuning: Rename `XRegExp.iterate` as `XRegExp.forEach`. Move the alias `iterate` to `backcompat.js`.
 * **DONE.** Fine tuning: Make `XRegExp.forEach` return `context` (allows simplified usage).
 * **DONE.** Fine tuning: Make `XRegExp(regexp)` and `XRegExp.globalize` copy regexes using the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't look for special tokens or add special properties).
-* **DONE.** New feature: Add function `XRegExp.replace` (includes a `replaceAll` argument that overrides `/g` and works with nonregex searches).
 * **DONE.** New feature: Add function `XRegExp.install` with options `'natives'` (override native regex methods with fixed/extended versions), `'methods'` (add `call`/`apply` methods to `RegExp.prototype`), and `'extensibility'` (enable `XRegExp.addToken`). Allows you to selectively add these optional features on demand. Use the shorthand `'all'` to install all optional features. `XRegExp.install('natives methods extensibility')` will be added to `backcompat.js`.
 * **DONE.** New feature: Add function `XRegExp.uninstall` with options `'natives'`, `'methods'`, and `'extensibility'`. Use the shorthand `'all'` to uninstall all optional features.
 * **DONE.** New feature: Add function `XRegExp.isInstalled` as a way of checking whether specific optional features are installed.
 * **DONE.** Fine tuning: Move the deprecated `XRegExp.freezeTokens` to `backcompat.js`. Make it run `XRegExp.uninstall('extensibility')`. (If you still want it to be irreversible, you'll need to delete or overwrite `XRegExp.install` afterward.)
 * **DONE.** Fine tuning: Move the `apply` and `call` methods from `RegExp.prototype` to `XRegExp.prototype`. `XRegExp.install('methods')` will copy them to `RegExp.prototype`; `backcompat.js` will run this automatically. (`XRegExp.install`/`uninstall` with argument `'methods'` will not affect `XRegExp.prototype`, only `RegExp.prototype`.)
-* **DONE.** New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split`.
-* **DONE.** New feature: Add `package.json` and npm support.
-* New feature: Add function `XRegExp.test` (includes `pos` and `sticky` arguments and doesn't use `lastIndex`, following `XRegExp.exec`).
-* New feature: Add function `XRegExp.matchAll` (same as `String.prototype.match` with `/g` except it returns an empty array if no match is found, doesn't require `/g`, implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, and includes optional `pos` and `sticky` arguments). There will be no `XRegExp.match` ([rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)).
-* New feature: Add function `XRegExp.search` (following `String.prototype.search`, but with added optional `pos` and `sticky` arguments, and it implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`).
+* **DONE.** New feature: Add function `XRegExp.replace`. Via the fixed `String.prototype.replace`, this supports named backreferences in replacement strings and functions, and includes various browser fixes compared to the native `replace`. It additionally includes a `replaceAll` argument that overrides `/g` and works with nonregex searches. Available without having to run `XRegExp.install('natives')`.
+* **DONE.** New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split`. Available without having to run `XRegExp.install('natives')`.
+* **DONE.** Distribution: Add `package.json` and NPM support.
 * Under the hood: Standardize inline comments, allowing auto-generated API docs.
 * Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
 
-### Questionable XRegExp ideas
+## XRegExp v2.1.0 planned changes
+
+* New feature: Add function `XRegExp.test` (includes `pos` and `sticky` arguments and doesn't use `lastIndex`, following `XRegExp.exec`).
+* New feature: Add function `XRegExp.matchAll` (same as `String.prototype.match` with `/g` except it returns an empty array if no match is found, doesn't require `/g`, implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, and includes optional `pos` and `sticky` arguments). There will be no `XRegExp.match` ([rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)).
+* New feature: Add function `XRegExp.search` (following `String.prototype.search`, but with added optional `pos` and `sticky` arguments, and it implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`).
+
+## Questionable XRegExp ideas
 
 I'm listing these here for feedback, etc., but I haven't yet decided whether they are good ideas:
 
@@ -51,7 +54,7 @@ I'm listing these here for feedback, etc., but I haven't yet decided whether the
 * **DONE.** Under the hood: If extensibility is not already installed, run `XRegExp.install('extensibility')` before adding new functionality, and then uninstall it again afterward.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 
-### Questionable XRegExp Unicode Base ideas
+## Questionable XRegExp Unicode Base ideas
 
 Not yet sure whether these are good ideas:
 
