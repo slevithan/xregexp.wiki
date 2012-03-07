@@ -70,6 +70,7 @@ Not yet sure whether these are good ideas:
 * **DONE.** Under the hood: Use `XRegExp.exec` with `pos` and `sticky`, rather than relying on the fixed/extended `RegExp.prototype.exec`, `lastIndex`, and string slicing.
 * **DONE.** Under the hood: Use `XRegExp.globalize` rather than the deprecated `XRegExp.copyAsGlobal` alias.
 * **DONE.** Fine tuning: Remove the (never officially supported) ability to provide delimiters as regex objects.
+* **DONE.** Fix: Throw a descriptive error if using `escapeChar` and the right delimiter uses backreferences.
 
 ## XRegExp tests and docs planned changes
 
