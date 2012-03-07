@@ -20,6 +20,7 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split`. Available without having to run `XRegExp.install('natives')`.
 * **DONE.** Fix: Core functionality is no longer affected by modifying `XRegExp.INSIDE_CLASS` or `XRegExp.OUTSIDE_CLASS`.
 * **DONE.** Distribution: Add `package.json` and NPM support.
+* New feature: Add support for .NET's "ExplicitCapture" `n` flag (also include support via `(?n)`), which specifies that the only valid captures are explicitly named or numbered groups of the form `(?<name>…)`. This allows unnamed parentheses to act as noncapturing groups without the syntactic clumsiness of `(?:…)`.
 * Under the hood: Standardize inline comments, allowing auto-generated API docs.
 * Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
 
@@ -32,11 +33,11 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 
 ## XRegExp v2.2.0 planned changes
 
-* New feature: Add function `XRegExp.addFlagToken`, and internally track any added custom flags. This will allow throwing an error when a regex is compiled with an unknown flag. To go with this, remove `<token handler context>.hasFlag`/`setFlag` and `XRegExp.addToken`'s (fourth) `trigger` argument (its major use case is checking for custom flags). With `setFlag` gone, leading mode modifier (`'(?imsx)...'`) handling will need to be baked into the `XRegExp` constructor. `XRegExp.addFlagToken` will be handled the same as `XRegExp.addToken` by `XRegExp.install('extensibility')`.
+* New feature: Add function `XRegExp.addFlagToken`, and internally track any added custom flags. This will allow throwing an error when a regex is compiled with an unknown flag. To go with this, remove `<token handler context>.hasFlag`/`setFlag` and `XRegExp.addToken`'s (fourth) `trigger` argument (its major use case is checking for custom flags). With `setFlag` gone, leading mode modifier (`'(?imsx)…'`) handling will need to be baked into the `XRegExp` constructor. `XRegExp.addFlagToken` will be handled the same as `XRegExp.addToken` by `XRegExp.install('extensibility')`.
 * New feature: Let any native/custom flags except `g` or `y` be added using a leading mode modifier, not just `[imsx]+`.
 * Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as modern browsers do for `RegExp`. This will require handling in the internal `copy` function to prevent `XRegExp('', 'g').globalize()` from throwing. (`<token handler context>.setFlag` would also need handling for, e.g., `XRegExp('(?i)', 'i')`, if `setFlag` wasn't scheduled for removal.)
 * New feature: Add an optional `name` argument to `XRegExp.addToken`/`addFlagToken`. Overload `XRegExp.isInstalled` to allow checking whether a particular token is active, using `XRegExp.isInstalled('token:name')`. (No special handling for unnamed tokens or name conflicts.)
-* New feature: Add a function to merge multiple regexes. This will basically `join` them using `|` while accurately rewriting backreferences. Existing flags and leading mode modifiers will be ignored--a new set of flags must be provided at merge time. (Note: This will allow XRegExp Match Recursive to support backreferences in delimiter patterns when using `escapeChar`.)
+* New feature: Add a function to merge multiple regexes. This will basically `join` them using `|` while accurately rewriting backreferences (including `_xregexp.captureNames`). Existing flags and leading mode modifiers will be ignored; a new set of flags must be provided at merge time. (Note: This will allow XRegExp Match Recursive to support backreferences in delimiter patterns when using `escapeChar`.)
 
 ## XRegExp Unicode Base v1.0.0 planned changes
 
@@ -78,9 +79,3 @@ Not yet sure whether these are good ideas:
 * Docs: Update documentation on [xregexp.com](http://xregexp.com/) for v2.0.0 (pending release).
 * Docs: Add a changelog for the Unicode Base addon, going back to at least v0.2.1.
 * Docs: Add a changelog for the Match Recursive addon, going back to at least v0.1.1.
-
-## Miscellaneous
-
-Not yet sure whether this is a good idea:
-
-* Addon: Create a new addon called, e.g., `xregexp-moretokens.js`, `xregexp-tokenexamples.js`, or `xregexp-kitchensink.js`, that adds support for a collection of features from other regex flavors (see [API/#addToken](http://xregexp.com/api/#addToken) and [API/token_examples/](http://xregexp.com/api/token_examples/) for starters/ideas).
