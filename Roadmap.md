@@ -30,16 +30,19 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * New feature: Add function `XRegExp.search` (same as `String.prototype.search` except it includes optional `pos` and `sticky` arguments, and implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`). Available without having to run `XRegExp.install('natives')`.
 * New feature: Round out support for optional `pos` and `sticky` arguments by adding them to `XRegExp.forEach`, `XRegExp.replace`, and `XRegExp.split`. (`XRegExp.exec` already includes them.)
 
+## XRegExp v2.2.0 planned changes
+
+* New feature: Add function `XRegExp.addFlagToken`, and internally track any added custom flags. This will allow throwing an error when a regex is compiled with an unknown flag. To go with this, remove `<token handler context>.hasFlag`/`setFlag` and `XRegExp.addToken`'s (fourth) `trigger` argument (its major use case is checking for custom flags). With `setFlag` gone, leading mode modifier (`'(?imsx)...'`) handling will need to be baked into the `XRegExp` constructor. `XRegExp.addFlagToken` will be handled the same as `XRegExp.addToken` by `XRegExp.install('extensibility')`.
+* New feature: Let any native/custom flags except `g` or `y` be added using a leading mode modifier, not just `[imsx]+`.
+* Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as modern browsers do for `RegExp`. This will require handling in the internal `copy` function to prevent `XRegExp('', 'g').globalize()` from throwing. (`<token handler context>.setFlag` would also need handling for, e.g., `XRegExp('(?i)', 'i')`, if `setFlag` wasn't scheduled for removal.)
+* New feature: Add an optional `name` argument to `XRegExp.addToken`/`addFlagToken`. Overload `XRegExp.isInstalled` to allow checking whether a particular token is active, using `XRegExp.isInstalled('token:name')`. (No special handling for unnamed tokens or name conflicts.)
+* New feature: Add a function to merge multiple regexes. This will basically `join` them using `|` while accurately rewriting backreferences. Existing flags and leading mode modifiers will be ignored--a new set of flags must be provided at merge time. (Note: This will allow XRegExp Match Recursive to support backreferences in delimiter patterns when using `escapeChar`.)
+
 ## Questionable XRegExp ideas
 
-I'm listing these here for feedback, etc., but I haven't yet decided whether they are good ideas:
+Not yet sure whether this is a good idea:
 
-* New feature: Add function `XRegExp.addFlagToken`, and internally track any added custom flags. This would allow throwing an error when a regex is compiled with an unknown flag. To go with this, remove `<token handler context>.hasFlag`/`setFlag` and `XRegExp.addToken`'s (fourth) `trigger` argument (its major use case is checking for custom flags). With `setFlag` gone, leading mode modifier (`'(?imsx)...'`) handling would need to be baked into the `XRegExp` constructor. `XRegExp.addFlagToken` would be handled the same as `XRegExp.addToken` by `XRegExp.install('extensibility')`.
-* New feature: Let any native/custom flags except `g` or `y` be added using a leading mode modifier, not just `[imsx]+`.
-* Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as modern browsers do for `RegExp`. This would require special handling for `<token handler context>.setFlag` (if it's not removed; to prevent `XRegExp('(?i)', 'i')` from throwing) and in the internal `copy` function (to prevent `XRegExp('', 'g').globalize()` from throwing).
-* New feature: Add an optional `name` argument to `XRegExp.addToken`/`addFlagToken`. Overload `XRegExp.isInstalled` to allow checking whether a particular token is active, using `XRegExp.isInstalled('token:name')`. (No special handling for unnamed tokens or name conflicts.)
 * New feature: Move XRegExp Unicode Base's range inversion to a private function in XRegExp and make it available via token handler context, so that other addons can take advantage of it, too.
-* New feature: Add a function to merge multiple regexes. This would basically `join` them using `|` while accurately rewriting backreferences. A new set of flags would have to be provided at merge time, and leading mode modifiers would not be supported.
 
 ## XRegExp Unicode Base v1.0.0 planned changes
 
@@ -56,7 +59,7 @@ Not yet sure whether these are good ideas:
 
 * New feature: Add support for Unicode astral characters, using surrogate pairs.
 * Fine tuning: Build and cache all token/alias ranges on first use, not just inverted ranges.
-* Fine tuning: If the character preceding or following a Unicode token is contextually a range-creating hyphen in a character class, throw a `SyntaxError`. The check would require the addition of `pattern`/`pos` or `leftContext`/`rightContext` properties (based on the dynamic rather than original pattern) on token handler context.
+* Fine tuning: If the character preceding or following a Unicode token is contextually a range-creating hyphen in a character class, throw a `SyntaxError`. The check would require the addition of `pattern`/`pos` or `leftContext`/`rightContext` properties (based on the dynamic rather than original pattern) to token handler context.
 
 ## XRegExp Unicode Categories/Scripts/Blocks v1.2.0 planned changes
 * **DONE.** New feature: Add the official aliases for all Unicode categories (e.g., `\p{Uppercase Letter}` for `\p{Lu}`).
