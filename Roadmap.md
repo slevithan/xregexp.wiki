@@ -56,7 +56,8 @@ I'm listing these here for feedback, etc., but I haven't yet decided whether the
 Not yet sure whether these are good ideas:
 
 * New feature: Add support for Unicode astral characters, using surrogate pairs.
-* Fine tuning: Cache all token/alias ranges on first use, not just inverted ranges.
+* Fine tuning: Build and cache all token/alias ranges on first use, not just inverted ranges.
+* Fine tuning: If the character preceding or following a Unicode token is contextually a range-creating hyphen in a character class, throw a `SyntaxError`. The check would require the addition of `pattern`/`pos` or `leftContext`/`rightContext` properties (based on the dynamic rather than original pattern) on token handler context.
 
 ## XRegExp Unicode Categories/Scripts/Blocks v1.2.0 planned changes
 * **DONE.** New feature: Add the official aliases for all Unicode categories (e.g., `\p{Uppercase Letter}` for `\p{Lu}`).
