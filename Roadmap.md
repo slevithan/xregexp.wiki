@@ -48,13 +48,13 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 * **DONE.** Tools: Add Unicode category and script range generators, to allow more easily updating when new versions of Unicode are released.
 
-## Questionable XRegExp Unicode Base ideas
+### Questionable XRegExp Unicode Base ideas
 
 Not yet sure whether these are good ideas:
 
 * New feature: Add support for Unicode astral characters, using surrogate pairs.
 * Fine tuning: Build and cache all token/alias ranges on first use, not just inverted ranges.
-* Fine tuning: If the character preceding or following a Unicode token is contextually a range-creating hyphen in a character class, throw a `SyntaxError`. The check would require the addition of `pattern`/`pos` or `leftContext`/`rightContext` properties (based on the dynamic rather than original pattern) to token handler context.
+* Fine tuning: If the character preceding or following a Unicode token is contextually a range-creating hyphen in a character class, throw a `SyntaxError`. The check would require XRegExp to add `pattern`/`pos` or `leftContext`/`rightContext` properties (based on the dynamic rather than original pattern) to token handler context.
 
 ## XRegExp Unicode Categories/Scripts/Blocks v1.2.0 planned changes
 * **DONE.** New feature: Add the official aliases for all Unicode categories (e.g., `\p{Uppercase Letter}` for `\p{Lu}`).
@@ -72,10 +72,14 @@ Not yet sure whether these are good ideas:
 
 ## XRegExp tests and docs planned changes
 
-* Tests: Add more XRegExp unit tests. Some aspects don't yet have tests (marked in `tests.js` with `// TODO: Add tests`).
+* Tests: Complete the XRegExp unit test suite. Some aspects don't yet have tests (marked in `tests.js` with `// TODO: Add tests`).
 * Tests: Split XRegExp test modules into separate `.js` files.
-* Tests: Add Unicode Base addon unit tests.
-* Tests: Add Match Recursive addon unit tests.
+* Tests: Add XRegExp Unicode Base unit tests.
+* Tests: Add XRegExp Match Recursive unit tests.
 * Docs: Update documentation on [xregexp.com](http://xregexp.com/) for v2.0.0 (pending release).
-* Docs: Add a changelog for the Unicode Base addon, going back to at least v0.2.1.
-* Docs: Add a changelog for the Match Recursive addon, going back to at least v0.1.1.
+* Docs: Add a changelog for XRegExp Unicode Base, going back to at least v0.2.1.
+* Docs: Add a changelog for XRegExp Match Recursive, going back to at least v0.1.1.
+
+## Got a great idea?
+
+Open a [new issue](https://github.com/slevithan/XRegExp/issues/new), [tweet me](http://twitter.com/slevithan), or [email me](mailto:steves_list@hotmail.com).
