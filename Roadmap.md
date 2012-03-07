@@ -38,12 +38,6 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * New feature: Add an optional `name` argument to `XRegExp.addToken`/`addFlagToken`. Overload `XRegExp.isInstalled` to allow checking whether a particular token is active, using `XRegExp.isInstalled('token:name')`. (No special handling for unnamed tokens or name conflicts.)
 * New feature: Add a function to merge multiple regexes. This will basically `join` them using `|` while accurately rewriting backreferences. Existing flags and leading mode modifiers will be ignored--a new set of flags must be provided at merge time. (Note: This will allow XRegExp Match Recursive to support backreferences in delimiter patterns when using `escapeChar`.)
 
-## Questionable XRegExp ideas
-
-Not yet sure whether this is a good idea:
-
-* New feature: Move XRegExp Unicode Base's range inversion to a private function in XRegExp and make it available via token handler context, so that other addons can take advantage of it, too.
-
 ## XRegExp Unicode Base v1.0.0 planned changes
 
 * **DONE.** New feature: Add scripted range inversion to allow negated Unicode tokens in character classes. There are no longer any restrictions on where Unicode tokens can be used.
