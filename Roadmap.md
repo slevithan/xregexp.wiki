@@ -1,6 +1,7 @@
 Items marked as **DONE** are changes since the last official release ([XRegExp 1.5.1](http://xregexp.com/xregexp.js)), and are available via the [HEAD revision](http://git.io/xregexp).
 
 ## XRegExp v2.0.0 planned changes
+* **DONE.** New feature: Add support for .NET's "ExplicitCapture" `n` flag (also include support via `(?n)`), which specifies that the only valid captures are explicitly named or numbered groups of the form `(?<name>…)`. This allows unnamed parentheses to act as noncapturing groups without the syntactic clumsiness of `(?:…)`.
 * **DONE.** Fine tuning: Continue to prevent running twice, but don't throw an error when it occurs.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 * **DONE.** Under the hood: Move the (commented out) backward compatibility layer to a separate file (`backcompat.js`).
@@ -20,7 +21,6 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split`. Available without having to run `XRegExp.install('natives')`.
 * **DONE.** Fix: Core functionality is no longer affected by modifying `XRegExp.INSIDE_CLASS` or `XRegExp.OUTSIDE_CLASS`.
 * **DONE.** Distribution: Add `package.json` and NPM support.
-* New feature: Add support for .NET's "ExplicitCapture" `n` flag (also include support via `(?n)`), which specifies that the only valid captures are explicitly named or numbered groups of the form `(?<name>…)`. This allows unnamed parentheses to act as noncapturing groups without the syntactic clumsiness of `(?:…)`.
 * Under the hood: Standardize inline comments, allowing auto-generated API docs.
 * Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
 
@@ -82,4 +82,4 @@ Not yet sure whether these are good ideas:
 
 ## Got a great idea?
 
-Open a [new issue](https://github.com/slevithan/XRegExp/issues/new), [tweet me](http://twitter.com/slevithan), or [email me](mailto:steves_list@hotmail.com).
+Open a [new issue](https://github.com/slevithan/XRegExp/issues/new) here on GitHub, [tweet](http://twitter.com/slevithan) me, or [email](mailto:steves_list@hotmail.com) me.
