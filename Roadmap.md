@@ -1,7 +1,7 @@
 Items marked as **DONE** are changes since the last official release ([XRegExp 1.5.1](http://xregexp.com/xregexp.js)), and are available via the [HEAD revision](http://git.io/xregexp).
 
 ## XRegExp v2.0.0 planned changes
-* **DONE.** New feature: Add support for .NET's "ExplicitCapture" `n` flag (also include support via `(?n)`), which specifies that the only valid captures are explicitly named or numbered groups of the form `(?<name>…)`. This allows unnamed parentheses to act as noncapturing groups without the syntactic clumsiness of `(?:…)`.
+* **DONE.** New feature: Add support for .NET's "ExplicitCapture" `n` flag (also supported via a leading `(?n)`), which specifies that the only valid captures are explicitly named groups of the form `(?<name>…)`. This allows unnamed parentheses to act as noncapturing groups without the syntactic clumsiness of `(?:…)`.
 * **DONE.** Fine tuning: Continue to prevent running twice, but don't throw an error when it occurs.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 * **DONE.** Under the hood: Move the (commented out) backward compatibility layer to a separate file (`backcompat.js`).
@@ -20,6 +20,7 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** New feature: Add function `XRegExp.replace`. Via the fixed `String.prototype.replace`, this supports named backreferences in replacement strings and functions, and includes various browser fixes compared to the native `replace`. It additionally includes a `replaceAll` argument that overrides `/g` and works with nonregex searches. Available without having to run `XRegExp.install('natives')`.
 * **DONE.** New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split`. Available without having to run `XRegExp.install('natives')`.
 * **DONE.** Fix: Core functionality is no longer affected by modifying `XRegExp.INSIDE_CLASS` or `XRegExp.OUTSIDE_CLASS`.
+* **DONE.** Fix: Throw a `SyntaxError` if using an integer as a capture name (e.g., `(?<1>…)`), to avoid incorrect lookups since named backreferences are added as properties of match arrays.
 * **DONE.** Distribution: Add `package.json` and NPM support.
 * Under the hood: Standardize inline comments, allowing auto-generated API docs.
 * Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
