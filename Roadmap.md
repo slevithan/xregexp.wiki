@@ -21,6 +21,7 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split`. Available without having to run `XRegExp.install('natives')`.
 * **DONE.** Fix: Core functionality is no longer affected by modifying `XRegExp.INSIDE_CLASS` or `XRegExp.OUTSIDE_CLASS`.
 * **DONE.** Fix: Throw a `SyntaxError` if using an integer as a capture name (e.g., `(?<1>…)`), to avoid incorrect lookups since named backreferences are added as properties of match arrays.
+* **DONE.** Fix: Corrected handling of `split` limit for very large numbers (e.g., `Infinity` or `Math.pow(2,32)+1`), per the spec rules.
 * **DONE.** Distribution: Add `package.json` and NPM support.
 * Under the hood: Standardize inline comments, allowing auto-generated API docs.
 * Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
