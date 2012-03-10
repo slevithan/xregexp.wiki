@@ -43,12 +43,12 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * New feature: Let any native/custom flags except `g` or `y` be added using a leading mode modifier, not just `[imnsx]+`.
 * Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as modern browsers do for `RegExp`. This will require handling in the internal `copy` function to prevent `XRegExp('', 'g').globalize()` from throwing. (`<token handler context>.setFlag` would also need handling for, e.g., `XRegExp('(?i)', 'i')`, if `setFlag` wasn't scheduled for removal.)
 * New feature: Add an optional `name` argument to `XRegExp.addToken`/`addFlagToken`. Overload `XRegExp.isInstalled` to allow checking whether a particular token is active, using `XRegExp.isInstalled('token:name')`. Overload `XRegExp.uninstall` to allow removing specific tokens, using `XRegExp.uninstall('token:name')`. (No special handling for unnamed tokens or name conflicts.)
-* New feature: Add a function to merge multiple regexes. This will basically `join` them using `|` while accurately rewriting backreferences (including `_xregexp.captureNames`). Existing flags and leading mode modifiers will be ignored; a new set of flags must be provided at merge time. (Note: This will allow XRegExp Match Recursive to support backreferences in delimiter patterns when using `escapeChar`.)
 
 ## Questionable XRegExp ideas
 
-* New feature: Consider adding support for `(?>…)` atomic groups. Because atomic groups would be translated into backreferences to captures within lookahead, they could be supported only when using explicit capture mode (flag `n`). (This would require the ability for token handlers to modify the full dynamic pattern under construction. Recursive parsing could be avoided by tracking the number of open subgroups and their positions on the token handler context object.)
-* New feature: Consider throwing a `SyntaxError` on any use of octals in an XRegExp pattern.
+* New feature: Add a function to merge multiple regexes. This would basically `join` them using `|` while accurately rewriting backreferences (including `_xregexp.captureNames`). Existing flags and leading mode modifiers would be ignored; a new set of flags would need to be provided at merge time. (Note: This would allow XRegExp Match Recursive to support backreferences in delimiter patterns when using `escapeChar`.)
+* New feature: Add support for atomic groups: `(?>…)`. Because atomic groups would be translated into backreferences to captures within lookahead, they could be supported only when using explicit capture mode (flag `n`). (This would require the ability for token handlers to modify the full dynamic pattern under construction. Recursive parsing could be avoided by tracking the number of open subgroups and their positions on the token handler context object.)
+* New feature: Throw a `SyntaxError` on any use of octals in an XRegExp pattern. (ES3 removed all octals except `\0` from regex syntax, but browsers still support them.) This would help avoid unintended use of octals via backreferences to as yet undefined captures.
 
 ## XRegExp Unicode Base v1.0.0 planned changes
 
