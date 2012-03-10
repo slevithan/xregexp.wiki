@@ -21,6 +21,7 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** Fine tuning: Make `XRegExp(regexp)` and `XRegExp.globalize` copy regexes using the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't look for special tokens or add special properties).
 * **DONE.** Fine tuning: Allow `XRegExp()`, equivalent to `XRegExp('')` (following `RegExp`).
 * **DONE.** Fine tuning: Continue to prevent running the XRegExp source script twice, but don't throw an error when it occurs.
+* **DONE.** Fine tuning: If trying to match Unicode tokens without first loading the XRegExp Unicode Base addon, throw a descriptive error.
 * **DONE.** Fine tuning: Move the (commented out) backward compatibility layer to a separate file (`backcompat.js`).
 * **DONE.** Fix: Don't let core functionality be affected by modifying `XRegExp.INSIDE_CLASS` or `XRegExp.OUTSIDE_CLASS`.
 * **DONE.** Fix: Throw a `SyntaxError` if an integer is used as a capture name (e.g., `(?<1>…)`), to avoid incorrect lookups since named backreferences are added as properties of match arrays.
