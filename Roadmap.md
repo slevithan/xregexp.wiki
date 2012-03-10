@@ -46,6 +46,8 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 
 ## Questionable XRegExp ideas
 
+Not yet sure whether these are good ideas:
+
 * New feature: Add a function to merge multiple regexes. This would basically `join` them using `|` while accurately rewriting backreferences (including `_xregexp.captureNames`). Existing flags and leading mode modifiers would be ignored; a new set of flags would need to be provided at merge time. (Note: This would allow XRegExp Match Recursive to support backreferences in delimiter patterns when using `escapeChar`.)
 * New feature: Add support for atomic groups: `(?>…)`. Because atomic groups would be translated into backreferences to captures within lookahead, they could be supported only when using explicit capture mode (flag `n`). (This would require the ability for token handlers to modify the full dynamic pattern under construction. Recursive parsing could be avoided by tracking the number of open subgroups and their positions on the token handler context object.)
 * New feature: Throw a `SyntaxError` on any use of octals in an XRegExp pattern. (ES3 removed all octals except `\0` from regex syntax, but browsers still support them.) This would help avoid unintended use of octals via backreferences to as yet undefined captures.
@@ -59,7 +61,7 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 * **DONE.** Tools: Add Unicode category and script range generators, to allow more easily updating when new versions of Unicode are released.
 
-### Questionable XRegExp Unicode Base ideas
+## Questionable XRegExp Unicode Base ideas
 
 Not yet sure whether these are good ideas:
 
