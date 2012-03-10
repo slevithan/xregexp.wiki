@@ -45,6 +45,10 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * New feature: Add an optional `name` argument to `XRegExp.addToken`/`addFlagToken`. Overload `XRegExp.isInstalled` to allow checking whether a particular token is active, using `XRegExp.isInstalled('token:name')`. Overload `XRegExp.uninstall` to allow removing specific tokens, using `XRegExp.uninstall('token:name')`. (No special handling for unnamed tokens or name conflicts.)
 * New feature: Add a function to merge multiple regexes. This will basically `join` them using `|` while accurately rewriting backreferences (including `_xregexp.captureNames`). Existing flags and leading mode modifiers will be ignored; a new set of flags must be provided at merge time. (Note: This will allow XRegExp Match Recursive to support backreferences in delimiter patterns when using `escapeChar`.)
 
+## XRegExp v2.3.0 planned changes
+
+* New feature: Consider adding support for `(?>…)` atomic groups. Because atomic groups would be translated into backreferences to captures within lookahead, they could be supported only when using explicit capture mode (flag `n`). (This would require the ability for token handlers to modify the full dynamic pattern under construction. Recursive parsing could be avoided by tracking the number of open subgroups and their positions on the token handler context object.)
+
 ## XRegExp Unicode Base v1.0.0 planned changes
 
 * **DONE.** New feature: Add scripted range inversion to allow negated Unicode tokens in character classes.
