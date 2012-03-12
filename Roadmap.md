@@ -12,6 +12,7 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** New feature: Add function `XRegExp.replace`. Like the fixed `String.prototype.replace` (which is available only after running `XRegExp.install('natives')`), this supports named backreferences in replacement strings and functions, and includes various browser fixes compared to the native `replace`. `XRegExp.replace` additionally includes an optional Boolean fourth argument (`replaceAll`) that overrides `/g` and allows global replacements with nonregex searches.
 * **DONE.** New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split` (which is available only after running `XRegExp.install('natives')`).
 * **DONE.** New feature: Make `XRegExp.forEach` return `context` (allows simplified usage).
+* **DONE.** New feature: Let any native and custom flags except `g` or `y` be added using a leading mode modifier, not just `[imsx]+`.
 * **DONE.** Fine tuning: Rename `XRegExp.iterate` as `XRegExp.forEach`. Move the alias `iterate` to `backcompat.js`.
 * **DONE.** Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`. Move the alias `execAt` to `backcompat.js`.
 * **DONE.** Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`. Move the alias `copyAsGlobal` to `backcompat.js`.
@@ -40,7 +41,6 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 ## XRegExp v2.2.0 planned changes
 
 * New feature: Add function `XRegExp.addFlagToken`, and internally track any added custom flags. This will allow throwing an error when a regex is compiled with an unknown flag. To go with this, remove `<token handler context>.hasFlag`/`setFlag` and `XRegExp.addToken`'s (fourth) `trigger` argument (its major use case is checking for custom flags). With `setFlag` gone, handling for leading mode modifiers (`'(?imnsx)…'`) will need to be baked into the `XRegExp` constructor. `XRegExp.addFlagToken` will be handled the same as `XRegExp.addToken` by `XRegExp.install('extensibility')`.
-* New feature: Let any native/custom flags except `g` or `y` be added using a leading mode modifier, not just `[imnsx]+`.
 * Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as modern browsers do for `RegExp`. This will require handling in the internal `copy` function to prevent `XRegExp('', 'g').globalize()` from throwing. (`<token handler context>.setFlag` would also need handling for, e.g., `XRegExp('(?i)', 'i')`, if `setFlag` wasn't scheduled for removal.)
 * New feature: Add an optional `name` argument to `XRegExp.addToken`/`addFlagToken`. Overload `XRegExp.isInstalled` to allow checking whether a particular token is active, using `XRegExp.isInstalled('token:name')`. Overload `XRegExp.uninstall` to allow removing specific tokens, using `XRegExp.uninstall('token:name')`. (No special handling for unnamed tokens or name conflicts.)
 
