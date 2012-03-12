@@ -28,7 +28,7 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** Fix: Throw a `SyntaxError` if an integer is used as a capture name (e.g., `(?<1>…)`), to avoid incorrect lookups since named backreferences are added as properties of match arrays.
 * **DONE.** Fix: Correct the handling of `split` when it's provided a very large number as its `limit` argument (e.g., `Infinity` or `Math.pow(2,32)+1`), converting to a very small number per the spec rules.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
-* Under the hood: Standardize and flesh out inline comments, allowing auto-generated API docs.
+* **DONE.** Under the hood: Standardize and flesh out inline comments.
 * Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
 
 ## XRegExp v2.1.0 planned changes
