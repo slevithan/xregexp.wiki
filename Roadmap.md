@@ -38,6 +38,14 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * New feature: Add function `XRegExp.matchAll` (same as `String.prototype.match` with `/g` except it returns an empty array if no match is found, doesn't require `/g`, implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, includes optional `pos` and `sticky` arguments, and fixes browser bugs for setting of `lastIndex` compared to the native `match`). Available without having to run `XRegExp.install('natives')`. There will be no `XRegExp.match` ([rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)).
 * New feature: Add function `XRegExp.search` (same as `String.prototype.search` except it includes optional `pos` and `sticky` arguments, and implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`). Available without having to run `XRegExp.install('natives')`.
 * New feature: Round out support for optional `pos` and `sticky` arguments by adding them to `XRegExp.forEach`, `XRegExp.replace`, and `XRegExp.split`. (`XRegExp.exec` already includes them.)
+* New feature: With `XRegExp.exec`/`test`/`replace`/`search`/`split`/`matchAll`/`forEach`, allow the optional `pos` and `sticky` arguments to be specified via an options object. Also include the optional `scope` argument for `XRegExp.replace`, and the optional `context` argument for `XRegExp.forEach`. E.g.:
+```js
+XRegExp.replace(str, search, replacement, {
+	scope: 'all',
+	pos: 0,
+	sticky: true
+});
+```
 
 ## XRegExp v2.2.0 planned changes
 
@@ -51,7 +59,7 @@ Not yet sure whether these are good ideas:
 
 * New feature: Add a function to merge multiple regexes. This would basically `join` them using `|` while accurately rewriting backreferences (including `_xregexp.captureNames`). Existing flags and leading mode modifiers would be ignored; a new set of flags would need to be provided at merge time. (Note: This would allow XRegExp Match Recursive to support backreferences in delimiter patterns when using `escapeChar`.)
 * New feature: Add support for atomic groups: `(?>…)`. Because atomic groups would be translated into backreferences to captures within lookahead, they could be supported only when using explicit capture mode (flag `n`). (This would require the ability for token handlers to modify the full dynamic pattern under construction. Recursive parsing could be avoided by tracking the number of open subgroups and their positions on the token handler context object.)
-* New feature: Throw a `SyntaxError` on any use of octals in an XRegExp pattern. (ES3 removed all octals except `\0` from regex syntax, but browsers still support them.) This would help avoid unintended use of octals via backreferences to as yet undefined captures.
+* New feature: Throw a `SyntaxError` on any use of octals in an XRegExp pattern. (ES3 removed all octals except `\0` from regex syntax, but browsers still support them.) This would help avoid unintended use of octals via backreferences to as-yet-undefined captures.
 
 ## XRegExp Unicode Base v1.0.0 planned changes
 
