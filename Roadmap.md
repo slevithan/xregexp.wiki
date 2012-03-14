@@ -22,6 +22,7 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 * **DONE.** Fine tuning: Continue to prevent running the XRegExp source script twice, but don't throw an error when it occurs.
 * **DONE.** Fine tuning: If trying to match Unicode tokens without first loading the XRegExp Unicode Base addon, throw a descriptive error.
 * **DONE.** Fine tuning: Make `XRegExp(regexp)` and `XRegExp.globalize` copy regexes using the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't look for special tokens).
+* **DONE.** Fine tuning: Make `XRegExp.exec`'s fourth argument (`sticky`) officially support the string `'sticky'` as a way to enable sticky mode, as a more readable alternative to Boolean `true`. (Already works in previous versions since nonempty strings are truthy.)
 * **DONE.** Fine tuning: Allow `XRegExp()`, equivalent to `XRegExp('')` (following `RegExp`).
 * **DONE.** Fine tuning: Move the (commented out) backward compatibility layer to a separate file (`backcompat.js`).
 * **DONE.** Fix: Don't let core functionality be affected by modifying `XRegExp.INSIDE_CLASS` or `XRegExp.OUTSIDE_CLASS`.
