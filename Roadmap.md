@@ -19,6 +19,8 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`. Move the alias `execAt` to `backcompat.js`.
 * **DONE.** Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`. Move the alias `copyAsGlobal` to `backcompat.js`.
 * **DONE.** Fine tuning: Move `XRegExp.freezeTokens` to `backcompat.js`. Calling it will run `XRegExp.uninstall('extensibility')`. (If you still want it to be irreversible, you'll need to `delete XRegExp.install` afterward.)
+* **DONE.** Fine tuning: Change `XRegExp.addToken` to accept the optional `scope` and `trigger` arguments via an options object.
+* **DONE.** Fine tuning: Remove bitflags `XRegExp.INSIDE_CLASS` and `XRegExp.OUTSIDE_CLASS`. Change token scopes to `'default'`, `'class'`, and `'all'`.
 * **DONE.** Fine tuning: Add `XRegExp.prototype.apply`/`call` methods (moved from `RegExp.prototype`). `RegExp` objects copied via `XRegExp(regexp)` or `XRegExp.globalize` will also automatically get these methods. (`XRegExp.install('methods')` will copy `apply`/`call` to `RegExp.prototype`; `backcompat.js` will run this automatically.)
 * **DONE.** Fine tuning: Make the `apply` and `call` methods run `test` rather than `exec`.
 * **DONE.** Fine tuning: Continue to prevent running the XRegExp source script twice, but don't throw an error when it occurs.
@@ -26,8 +28,8 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Fine tuning: Make `XRegExp(regexp)` and `XRegExp.globalize` copy regexes using the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't look for special tokens).
 * **DONE.** Fine tuning: Make `XRegExp.exec`'s fourth argument (`sticky`) officially support the string `'sticky'` as a way to enable sticky mode, as a more readable alternative to Boolean `true`. (Already works in previous versions since nonempty strings are truthy.)
 * **DONE.** Fine tuning: Allow `XRegExp()`, equivalent to `XRegExp('')` (following `RegExp`).
+* **DONE.** Fine tuning: Let XRegExp be renamed easily, simply by editing the variable definition at the top of the file.
 * **DONE.** Fine tuning: Move the (commented out) backward compatibility layer to a separate file (`backcompat.js`).
-* **DONE.** Fix: Don't let core functionality be affected by modifying `XRegExp.INSIDE_CLASS` or `XRegExp.OUTSIDE_CLASS`.
 * **DONE.** Fix: Throw a `SyntaxError` if an integer is used as a capture name (e.g., `(?<1>…)`), to avoid incorrect lookups since named backreferences are added as properties of match arrays.
 * **DONE.** Fix: Correct the handling of `split` when it's provided a very large number as its `limit` argument (e.g., `Infinity` or `Math.pow(2,32)+1`), converting to a very small number per the spec rules.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
@@ -53,9 +55,9 @@ XRegExp.replace(str, search, replacement, {
 XRegExp v2.2.0 planned changes
 ------------------------------
 
-* New feature: Add function `XRegExp.addFlagToken`, and internally track any added custom flags. This will allow throwing an error when a regex is compiled with an unknown flag. To go with this, remove `<token handler context>.hasFlag`/`setFlag` and `XRegExp.addToken`'s (fourth) `trigger` argument (its major use case is checking for custom flags). With `setFlag` gone, handling for leading mode modifiers (`'(?imnsx)…'`) will need to be baked into the `XRegExp` constructor. `XRegExp.addFlagToken` will be handled the same as `XRegExp.addToken` by `XRegExp.install('extensibility')`.
+* New feature: Add function `XRegExp.addFlagToken`, and internally track any added custom flags. This will allow throwing an error when a regex is compiled with an unknown flag. To go with this, remove `<token handler context>.hasFlag`/`setFlag` and `XRegExp.addToken`'s `trigger` option (its major use case is checking for custom flags). With `setFlag` gone, handling for leading mode modifiers (`'(?imnsx)…'`) will need to be baked into the `XRegExp` constructor. `XRegExp.addFlagToken` will be handled the same as `XRegExp.addToken` by `XRegExp.install('extensibility')`.
 * Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as modern browsers do for `RegExp`. This will require handling in the internal `copy` function to prevent `XRegExp('', 'g').globalize()` from throwing. (`<token handler context>.setFlag` would also need handling for, e.g., `XRegExp('(?i)', 'i')`, if `setFlag` wasn't scheduled for removal.)
-* New feature: Add an optional `name` argument to `XRegExp.addToken`/`addFlagToken`. Overload `XRegExp.isInstalled` to allow checking whether a particular token is active, using `XRegExp.isInstalled('token:name')`. Overload `XRegExp.uninstall` to allow removing specific tokens, using `XRegExp.uninstall('token:name')`. (No special handling for unnamed tokens or name conflicts.)
+* New feature: Add an optional `name` option to `XRegExp.addToken`/`addFlagToken`. Overload `XRegExp.isInstalled` to allow checking whether a particular token is active via `XRegExp.isInstalled('token:name')`. Overload `XRegExp.uninstall` to allow removing specific tokens via `XRegExp.uninstall('token:name')`. (No special handling for unnamed tokens or name conflicts.)
 
 Questionable XRegExp ideas
 --------------------------
