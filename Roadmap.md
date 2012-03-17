@@ -31,7 +31,7 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Fine tuning: Move the (commented out) backward compatibility layer to a separate file (`backcompat.js`).
 * **DONE.** Fix: Throw a `SyntaxError` if an integer is used as a capture name (e.g., `(?<1>…)`), to avoid incorrect lookups since named backreferences are added as properties of match arrays.
 * **DONE.** Fix: Correct the handling of `split` when it's provided a very large number as its `limit` argument (e.g., `Infinity` or `Math.pow(2,32)+1`), converting to a very small number per the spec rules.
-* **DONE.** Under the hood: Make it easy for XRegExp to be renamed, simply by editing the variable definition at the top of the file.
+* **DONE.** Under the hood: Make it easy for XRegExp to be renamed, by simply editing the variable definition at the top of the file.
 * **DONE.** Under the hood: Standardize and flesh out inline comments.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 * New feature: Throw a `SyntaxError` on any use of octals (except `\0` not followed by 0-9) or as-yet-undefined backreferences in an XRegExp pattern, to avoid developer pain. (ES3 removed octals except `\0` from regex syntax.) (Keep XRegExp's existing support for octals and implement this using a new token, so that it can be disabled easily.)
@@ -63,7 +63,7 @@ Not yet sure whether these are good ideas:
 
 * New feature: Add a function to merge multiple regexes. This would basically `join` them using `|` while accurately rewriting backreferences (including `<xregexp>.xregexp.captureNames`). Existing flags and leading mode modifiers would be ignored in favor of a new set of flags provided at merge time. (Note: This would allow XRegExp Match Recursive to support backreferences in delimiter patterns when using `escapeChar`.)
 * New feature: Add support for atomic groups: `(?>…)`. Because atomic groups would be translated into backreferences to captures within lookahead, they could be supported only when using explicit capture mode (flag `n`). (This would require the ability for token handlers to modify the full dynamic pattern under construction. Recursive parsing could be avoided by tracking the number of open subgroups and their positions on the token handler context object.)
-* New feature: Add a `name` option to the `XRegExp.addToken` options object. Overload `XRegExp.isInstalled` to allow checking whether a particular token is active via `XRegExp.isInstalled('token:name')`. Overload `XRegExp.uninstall` to allow removing specific tokens via `XRegExp.uninstall('token:name')`. (No special handling for unnamed tokens or name conflicts.)
+* New feature: Add a `name` option to the `XRegExp.addToken` options object. Overload `XRegExp.isInstalled` to allow checking whether a particular token is active via `XRegExp.isInstalled('token:name')`. Overload `XRegExp.uninstall` to allow removing specific tokens via `XRegExp.uninstall('token:name')`. Overload `XRegExp.install` to allow re-adding built-in tokens via `XRegExp.install('token:name')`. (No special handling for unnamed tokens or name conflicts.)
 
 XRegExp Unicode Base v1.0.0 planned changes
 -------------------------------------------
@@ -72,7 +72,7 @@ XRegExp Unicode Base v1.0.0 planned changes
 * **DONE.** New feature: Add support for Unicode token aliases, and use this to add `\p{Letter}` as an alias of `\p{L}`.
 * **DONE.** Fine tuning: Make `XRegExp.addUnicodePackage` throw an error if extensibility is not installed.
 * **DONE.** Under the hood: Add support for XRegExp v2.0.0 making extensibility an optional feature.
-* **DONE.** Under the hood: Make it easy to augment XRegExp even if it's been renamed, simply by editing the variable passed into the main function.
+* **DONE.** Under the hood: Make it easy to augment XRegExp when it's been renamed, by simply editing the variable passed in.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 * **DONE.** Tools: Add Unicode category and script range generators, to allow more easily updating when new versions of Unicode are released.
 
@@ -90,7 +90,7 @@ XRegExp Unicode Categories/Scripts/Blocks v1.2.0 planned changes
 
 * **DONE.** New feature: Add (official) aliases for all Unicode categories (e.g., `\p{Uppercase Letter}` for `\p{Lu}`).
 * **DONE.** Under the hood: Add support for XRegExp v2.0.0 making extensibility an optional feature.
-* **DONE.** Under the hood: Make it easy to augment XRegExp even if it's been renamed, simply by editing the variable passed into the main function.
+* **DONE.** Under the hood: Make it easy to augment XRegExp when it's been renamed, by simply editing the variable passed in.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 
 XRegExp Match Recursive v0.2.0 planned changes
@@ -100,7 +100,7 @@ XRegExp Match Recursive v0.2.0 planned changes
 * **DONE.** Fine tuning: Remove the (never officially supported) ability to provide delimiters as regex objects.
 * **DONE.** Fix: Throw a descriptive error if using `escapeChar` and the right delimiter uses backreferences.
 * **DONE.** Under the hood: Use `XRegExp.exec` with `pos` and `sticky`, rather than relying on the fixed/extended `RegExp.prototype.exec`, `lastIndex`, and string slicing.
-* **DONE.** Under the hood: Make it easy to augment XRegExp even if it's been renamed, simply by editing the variable passed into the main function.
+* **DONE.** Under the hood: Make it easy to augment XRegExp when it's been renamed, by simply editing the variable passed in.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 
 XRegExp tests and docs planned changes
