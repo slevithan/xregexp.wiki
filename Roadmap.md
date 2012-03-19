@@ -93,6 +93,7 @@ XRegExp Unicode Categories/Scripts/Blocks v1.2.0 planned changes
 * **DONE.** Under the hood: Add support for XRegExp v2.0.0 making extensibility an optional feature.
 * **DONE.** Under the hood: Make it easy to augment XRegExp when it's been renamed, by simply editing the variable passed in.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
+* New package: Add file `unicode-level1properties.js` that includes the properties apart from `General_Category` (provided via `unicode-categories.js`) and `Script` (provided via `unicode-scripts.js`) that are necessary to meet Level 1 Unicode support (detailed in UTS#18 RL1.2): `Alphabetic`, `Uppercase`, `Lowercase`, `White_Space`, `Noncharacter_Code_Point`, `Default_Ignorable_Code_Point`, `ANY`, `ASCII`, and `ASSIGNED`.
 
 XRegExp Match Recursive v0.2.0 planned changes
 ----------------------------------------------
