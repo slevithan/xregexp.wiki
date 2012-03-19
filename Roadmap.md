@@ -86,14 +86,14 @@ Not yet sure whether these are good ideas:
 * Fine tuning: If the character preceding or following a Unicode token is contextually a range-creating hyphen in a character class, throw a `SyntaxError`. The check would require XRegExp to add `pattern`/`pos` or `leftContext`/`rightContext` properties (based on the dynamic rather than original pattern) to token handler context.
 * Under the hood: Build and cache all token/alias ranges on first use, not just inverted ranges.
 
-XRegExp Unicode Categories/Scripts/Blocks v1.2.0 planned changes
-----------------------------------------------------------------
+XRegExp Unicode addon packages planned changes
+----------------------------------------------
 
+* **DONE.** New package: Add file `unicode-properties.js` that includes the remaining properties necessary to meet Level 1 Unicode support (detailed in UTS#18 RL1.2): `Alphabetic`, `Uppercase`, `Lowercase`, `White_Space`, `Noncharacter_Code_Point`, `Default_Ignorable_Code_Point`, `ANY`, `ASCII`, and `ASSIGNED`.
 * **DONE.** New feature: Add (official) aliases for all Unicode categories (e.g., `\p{Uppercase Letter}` for `\p{Lu}`).
 * **DONE.** Under the hood: Add support for XRegExp v2.0.0 making extensibility an optional feature.
 * **DONE.** Under the hood: Make it easy to augment XRegExp when it's been renamed, by simply editing the variable passed in.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
-* New package: Add file `unicode-level1properties.js` that includes the properties apart from `General_Category` (provided via `unicode-categories.js`) and `Script` (provided via `unicode-scripts.js`) that are necessary to meet Level 1 Unicode support (detailed in UTS#18 RL1.2): `Alphabetic`, `Uppercase`, `Lowercase`, `White_Space`, `Noncharacter_Code_Point`, `Default_Ignorable_Code_Point`, `ANY`, `ASCII`, and `ASSIGNED`.
 
 XRegExp Match Recursive v0.2.0 planned changes
 ----------------------------------------------
