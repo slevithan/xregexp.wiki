@@ -45,7 +45,7 @@ XRegExp v2.1.0 planned changes
 
 * New feature: Add function `XRegExp.test` (same as `RegExp.prototype.test` except it includes optional `pos` and `sticky` arguments, doesn't use `lastIndex` for its own handling, and fixes browser bugs for setting of `lastIndex` compared to the native `test`). Available without having to run `XRegExp.install('natives')`.
 * New feature: Add function `XRegExp.matchAll` (same as `String.prototype.match` with `/g` except it returns an empty array if no match is found, doesn't require `/g`, implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, includes optional `pos` and `sticky` arguments, and fixes browser bugs for setting of `lastIndex` compared to the native `match`). Available without having to run `XRegExp.install('natives')`. There will be no `XRegExp.match` ([rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)).
-* New feature: Add function `XRegExp.search` (same as `String.prototype.search` except it includes optional `pos` and `sticky` arguments, and implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`). Available without having to run `XRegExp.install('natives')`.
+* New feature: Add function `XRegExp.search` (same as `String.prototype.search` except it includes optional `pos` and `sticky` arguments, implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, and fixes any `lastIndex` browser bugs). Available without having to run `XRegExp.install('natives')`.
 * New feature: Round out support for optional `pos` and `sticky` arguments by adding them to `XRegExp.forEach`, `XRegExp.replace`, and `XRegExp.split`. (`XRegExp.exec` already includes them.)
 * New feature: Optionally allow specifying the optional `pos` and `sticky` arguments for `XRegExp.exec`/ `test`/ `replace`/ `search`/ `split`/ `matchAll`/ `forEach` using an options object. `XRegExp.replace` will additionally use this for its optional `scope` argument, and `XRegExp.forEach` for its optional `context` argument. E.g.:
 ```js
@@ -55,7 +55,7 @@ XRegExp.replace(str, search, replacement, {
 	sticky: true
 });
 ```
-* New feature: Add flag `y` from Firefox 3+ and ES6 proposals. Will only work with browsers that support it natively, when used with native methods. XRegExp methods will include built-in support, basically by using it to set the `sticky` argument to `true` (although the argument will still override when explicitly specified).
+* New feature: Add flag `y` from Firefox 3+ and ES6 proposals. By default, this will work only via XRegExp functions for browsers that don't support it natively. Using `XRegExp.install('natives')` will bring `y` flag support to native methods in all browsers (though the `<regexp>.sticky` property will be present only when supported natively). Flag `y` will work by implicitly setting the `sticky` argument built into XRegExp functions to `true` (though the argument will override when explicitly specified).
 
 Questionable XRegExp ideas
 --------------------------
