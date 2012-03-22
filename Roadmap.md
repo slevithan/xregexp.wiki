@@ -55,6 +55,7 @@ XRegExp.replace(str, search, replacement, {
 	sticky: true
 });
 ```
+* New feature: Add flag `y` from Firefox 3+ and ES6 proposals. Will only work with browsers that support it natively, when used with native methods. XRegExp methods will include built-in support, basically by using it to set the `sticky` argument to `true` (although the argument will still override when explicitly specified).
 
 Questionable XRegExp ideas
 --------------------------
