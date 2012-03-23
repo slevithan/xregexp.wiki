@@ -35,8 +35,7 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Under the hood: Standardize and flesh out inline comments.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 * New feature: Throw a `SyntaxError` on any use of octals (except `\0` not followed by 0-9) or as-yet-undefined backreferences in an XRegExp pattern, to avoid developer pain. (ES3 removed octals except `\0` from regex syntax.) (Keep XRegExp's existing support for octals and implement this using a new token, so that it can be disabled easily.)
-* Fine tuning: Add a `flag` option to the `XRegExp.addToken` options object, which specifies a flag that triggers the token. To go with this, remove `<token handler context>.hasFlag`/`setFlag` and the `trigger` option from the options object (its major use case is checking for custom flags).
-* Fine tuning: Use the new `flag` option for `XRegExp.addToken` as a hook to internally track any added custom flags, and use this to throw a `SyntaxError` when a regex is compiled with an unknown flag.
+* Fine tuning: Add a `customFlags` option to the `XRegExp.addToken` options object, which registers any custom flags used by the token. Use this as a hook to internally track any added custom flags, and throw a `SyntaxError` when a regex is compiled with an unknown flag.
 * Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as recent browsers do for `RegExp`.
 * Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
 
