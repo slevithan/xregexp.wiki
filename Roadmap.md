@@ -67,12 +67,13 @@ Not yet sure whether these are good ideas:
 * New feature: Add support for atomic groups: `(?>…)`. Because atomic groups would be translated into backreferences to captures within lookahead, they could be supported only when using explicit capture mode (flag `n`). (This would require the ability for token handlers to modify the full dynamic pattern under construction. Recursive parsing could be avoided by tracking the number of open subgroups and their positions on the token handler context object.)
 * New feature: Add a `name` option to the `XRegExp.addToken` options object. Overload `XRegExp.isInstalled` to allow checking whether a particular token is active via `XRegExp.isInstalled('token:name')`. Overload `XRegExp.uninstall` to allow removing specific tokens via `XRegExp.uninstall('token:name')`. Overload `XRegExp.install` to allow re-adding built-in tokens via `XRegExp.install('token:name')`. (No special handling for unnamed tokens or name conflicts.)
 * New feature: Add new replacement text tokens for `XRegExp.replace`: `$#` (auto-incrementing number with index `1`; also `${##}`, `${###}`, etc. for `0`-padded incrementing numbers), `$u` (uppercase the next character), `$U` (uppercase until `$E`), `$l` (lowercase the next character), `$L` (lowercase until `$E`), `$E` (end `$U` and `$L`), and `$+` (highest-numbered participating group). Case-changing metasequences are useful with backreferences.
+* New feature: Add function(s) that simplify working with astral code points and surrogate pairs.
 
 XRegExp Unicode Base v1.0.0 planned changes
 -------------------------------------------
 
 * **DONE.** New feature: Add scripted range inversion to allow negated Unicode tokens in character classes.
-* **DONE.** New feature: Add support for Unicode token aliases, and use this to add `\p{Letter}` as an alias of `\p{L}`.
+* **DONE.** New feature: Add support for Unicode token aliases, and use this to allow `\p{Letter}` in addition to `\p{L}`.
 * **DONE.** Fine tuning: Make `XRegExp.addUnicodePackage` throw an error if extensibility is not installed.
 * **DONE.** Under the hood: Add support for XRegExp v2.0.0 making extensibility an optional feature.
 * **DONE.** Under the hood: Make it easy to augment XRegExp when it's been renamed, by simply editing the variable passed in.
@@ -84,15 +85,15 @@ Questionable XRegExp Unicode Base ideas
 
 Not yet sure whether these are good ideas:
 
-* New feature: Add support for Unicode astral characters, using surrogate pairs.
 * Fine tuning: If the character preceding or following a Unicode token is contextually a range-creating hyphen in a character class, throw a `SyntaxError`. The check would require XRegExp to add `pattern`/`pos` or `leftContext`/`rightContext` properties (based on the dynamic rather than original pattern) to token handler context.
 * Under the hood: Build and cache all token/alias ranges on first use, not just inverted ranges.
+* Add flag `u` to convert `\w`, `\W`, `\d`, and `\D` to Unicode equivalents (can't support `\b` or `\B` without native lookbehind).
 
 XRegExp Unicode addon packages planned changes
 ----------------------------------------------
 
-* **DONE.** New package: Add file `unicode-properties.js` that includes the remaining properties necessary to meet Level 1 Unicode support (detailed in UTS#18 RL1.2): `Alphabetic`, `Uppercase`, `Lowercase`, `White_Space`, `Noncharacter_Code_Point`, `Default_Ignorable_Code_Point`, `ANY`, `ASCII`, and `ASSIGNED`.
-* **DONE.** New feature: Add (official) aliases for all Unicode categories (e.g., `\p{Uppercase Letter}` for `\p{Lu}`).
+* **DONE.** New package: Add file `unicode-properties.js` that includes the remaining properties required for Level 1 Unicode support (detailed in UTS#18 RL1.2): `Alphabetic`, `Uppercase`, `Lowercase`, `White_Space`, `Noncharacter_Code_Point`, `Default_Ignorable_Code_Point`, `ANY`, `ASCII`, and `ASSIGNED`.
+* **DONE.** New feature: Allow use of official full Unicode category names (e.g., `\p{Uppercase Letter}` instead of `\p{Lu}`).
 * **DONE.** Under the hood: Add support for XRegExp v2.0.0 making extensibility an optional feature.
 * **DONE.** Under the hood: Make it easy to augment XRegExp when it's been renamed, by simply editing the variable passed in.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
