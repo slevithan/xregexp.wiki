@@ -7,7 +7,7 @@ XRegExp v2.0.0 planned changes
 * **DONE.** New feature: Add function `XRegExp.install` with options `'natives'`, `'methods'`, and `'extensibility'` (accepted as an object or string). Allows you to selectively add these optional features on demand. Use the shorthand `'all'` to install all optional features. `XRegExp.install('natives methods extensibility')` will be added to `backcompat.js`.
   * Option `'natives'` overrides native methods `RegExp.prototype.exec`/`test` and `String.prototype.match`/`replace`/`split` with fixed/extended versions that support named backreferences and fix a variety of cross-browser bugs.
   * Option `'methods'` copies the `XRegExp.prototype.apply`/`call` methods to `RegExp.prototype`.
-  * Option `'extensibility'` enables `XRegExp.addToken`/`addReplacementTextToken`, which are used by addons to extend XRegExp syntax and flags.
+  * Option `'extensibility'` enables `XRegExp.addToken`, which is used by addons to extend XRegExp syntax and flags.
 * **DONE.** New feature: Add function `XRegExp.uninstall` with options `'natives'`, `'methods'`, and `'extensibility'` (accepted as an object or string). Use the shorthand `'all'` to uninstall all optional features.
 * **DONE.** New feature: Add function `XRegExp.isInstalled` as a way of checking whether specific optional features are installed.
 * **DONE.** New feature: Add new regex flag `n` (also supported via a leading `(?n)`), based on .NET's `ExplicitCapture`/`(?n)` flag. When regexes are built with flag `n`, only explicitly named groups of the form `(?<name>…)` capture a value. This allows unnamed parentheses to act as noncapturing groups without the syntactic clumsiness of `(?:…)`.
@@ -37,10 +37,9 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Under the hood: Make it easy for XRegExp to be renamed, by simply editing the variable definition at the top of the file.
 * **DONE.** Under the hood: Standardize and flesh out inline comments.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
-* New feature: Add function `XRegExp.addReplacementTextToken`, which makes XRegExp replacement text syntax extensible.
 * Fine tuning: Add a `customFlags` option to the `XRegExp.addToken` options object, which registers any custom flags used by the token. Use as a hook to internally track any added custom flags, and throw a `SyntaxError` when a regex is compiled with an invalid/unknown flag. (Allow flags `y` and `u` when supported natively.)
 * Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as recent browsers do for `RegExp`.
-* Fine tuning: When `\u{…}` for code point matching and `(?<=` or `(?<!` for lookbehind are supported natively in future browsers (both are accepted proposals for ES6), let them be handled correctly in edge cases where their syntax partially overlaps with custom tokens.
+* Fine tuning: When `\u{…}` for code point matching and `(?<=` or `(?<!` for lookbehind are supported natively in future browsers (both are accepted ES6 proposals), let them be handled correctly in edge cases where their syntax partly overlaps with user-provided custom tokens.
 * Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
 
 XRegExp v2.1.0 planned changes
@@ -59,16 +58,16 @@ XRegExp.replace(str, search, replacement, {
 });
 ```
 * New feature: Add flag `y` from Firefox 3+ and ES6 proposals. By default, this will work only via XRegExp functions for browsers that don't support it natively. Using `XRegExp.install('natives')` will bring `y` flag support to native methods in all browsers (though the `<regexp>.sticky` property will be present only when supported natively). Flag `y` will work by implicitly setting the `sticky` argument built into XRegExp functions to `true` (though the argument will override when explicitly specified).
-
-Questionable XRegExp ideas
---------------------------
-
-Not yet sure whether these are good ideas:
-
-* New feature: Add a function to merge multiple regexes. This would basically `join` them using `|` while accurately rewriting backreferences (including `<xregexp>.xregexp.captureNames`). Existing flags and leading mode modifiers would be ignored in favor of a new set of flags provided at merge time. (Note: This would allow XRegExp Match Recursive to support backreferences in delimiter patterns when using `escapeChar`.)
-* New feature: Add support for atomic groups: `(?>…)`. Because atomic groups would be translated into backreferences to captures within lookahead, they could be supported only when using explicit capture mode (flag `n`). (This would require the ability for token handlers to modify the full dynamic pattern under construction. Recursive parsing could be avoided by tracking the number of open subgroups and their positions on the token handler context object.)
-* New feature: Add a `name` option to the `XRegExp.addToken` options object. Overload `XRegExp.isInstalled` to allow checking whether a particular token is active via `XRegExp.isInstalled('token:name')`. Overload `XRegExp.uninstall` to allow removing specific tokens via `XRegExp.uninstall('token:name')`. Overload `XRegExp.install` to allow re-adding built-in tokens via `XRegExp.install('token:name')`. (No special handling for unnamed tokens or name conflicts.)
-* New feature: Add new replacement text tokens for `XRegExp.replace`: `$#` (auto-incrementing number with index `1`; also `${##}`, `${###}`, etc. for `0`-padded incrementing numbers), `$u` (uppercase the next character), `$U` (uppercase until `$E`), `$l` (lowercase the next character), `$L` (lowercase until `$E`), `$E` (end `$U` and `$L`), and `$+` (highest-numbered participating group). Case-changing metasequences are useful with backreferences.
+* New feature: Add function `XRegExp.addReplacementTextToken`, which makes XRegExp replacement text syntax extensible. Looks like [[1](https://github.com/slevithan/XRegExp/commit/e7c3b362cd95355a54a232c38d1e4cdc19aee557#L1L433)]:
+```js
+XRegExp.addReplacementTextToken(
+	/regex/,
+	function (tokenMatch, strMatchArgs) {
+		// can access this.postproc (null; can set as function) and this.captureNames
+	},
+	{trigger: function () {}}
+);
+```
 
 XRegExp Unicode Base v1.0.0 planned changes
 -------------------------------------------
@@ -83,15 +82,6 @@ XRegExp Unicode Base v1.0.0 planned changes
 * New feature: Add function `String.fromCodePoint(cp0, cp1, …)`, if not already present. Comes from accepted ES6 proposals. Accepts integers between `0` and `0x10FFFF`. If the integer is in the surrogate range, it will produce an unpaired surrogate.
 * New feature: Add function `String.prototype.codePointAt(pos)`, if not already present. Comes from accepted ES6 proposals. Here `pos` is the code *unit* position. If it's the second surrogate of a pair or an unpaired starting surrogate, it will return the code unit of the surrogate.
 * New feature: Add XRegExp syntax token `\u{…}` for code point matching (via surrogate pairs for astral characters). Takes a hex number from `0` to `10FFFF`.
-
-Questionable XRegExp Unicode Base ideas
----------------------------------------
-
-Not yet sure whether these are good ideas:
-
-* Fine tuning: If the character preceding or following a Unicode token is contextually a range-creating hyphen in a character class, throw a `SyntaxError`. The check would require XRegExp to add `pattern`/`pos` or `leftContext`/`rightContext` properties (based on the dynamic rather than original pattern) to token handler context.
-* Under the hood: Build and cache all token/alias ranges on first use, not just inverted ranges.
-* Add flag `u` to convert `\w`, `\W`, `\d`, and `\D` to Unicode equivalents (can't support `\b` or `\B` without native lookbehind).
 
 XRegExp Unicode addon packages planned changes
 ----------------------------------------------
@@ -123,6 +113,22 @@ XRegExp tests and docs planned changes
 * Docs: Update documentation on [xregexp.com](http://xregexp.com/) for v2.0.0 (pending release).
 * Docs: Add a changelog for XRegExp Unicode Base, going back to at least v0.2.1.
 * Docs: Add a changelog for XRegExp Match Recursive, going back to at least v0.1.1.
+
+Questionable XRegExp ideas
+--------------------------
+
+Not yet sure whether these are good ideas:
+
+* New feature: Add a function to merge multiple regexes. This would basically `join` them using `|` while accurately rewriting backreferences (including `<xregexp>.xregexp.captureNames`). Existing flags and leading mode modifiers would be ignored in favor of a new set of flags provided at merge time. (Note: This would allow XRegExp Match Recursive to support backreferences in delimiter patterns when using `escapeChar`.)
+* New feature: Add support for atomic groups: `(?>…)`. Because atomic groups would be translated into backreferences to captures within lookahead, they could be supported only when using explicit capture mode (flag `n`). (This would require the ability for token handlers to modify the full dynamic pattern under construction. Recursive parsing could be avoided by tracking the number of open subgroups and their positions on the token handler context object.)
+* New feature: Add a `name` option to the `XRegExp.addToken` options object. Overload `XRegExp.isInstalled` to allow checking whether a particular token is active via `XRegExp.isInstalled('token:name')`. Overload `XRegExp.uninstall` to allow removing specific tokens via `XRegExp.uninstall('token:name')`. Overload `XRegExp.install` to allow re-adding built-in tokens via `XRegExp.install('token:name')`. (No special handling for unnamed tokens or name conflicts.)
+* New feature: Add new replacement text tokens for `XRegExp.replace`: `$#` (auto-incrementing number with index `1`; also `${##}`, `${###}`, etc. for `0`-padded incrementing numbers), `$u` (uppercase the next character), `$U` (uppercase until `$E`), `$l` (lowercase the next character), `$L` (lowercase until `$E`), `$E` (end `$U` and `$L`), and `$+` (highest-numbered participating group). Case-changing tokens are useful with backreferences.
+
+Questionable XRegExp Unicode Base ideas
+---------------------------------------
+
+* Fine tuning: If the character preceding or following a Unicode token is contextually a range-creating hyphen in a character class, throw a `SyntaxError`. The check would require XRegExp to add `pattern`/`pos` or `leftContext`/`rightContext` properties (based on the dynamic rather than original pattern) to token handler context.
+* Under the hood: Build and cache all token/alias ranges on first use, not just inverted ranges.
 
 Have a great idea?
 ------------------
