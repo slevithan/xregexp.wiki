@@ -7,7 +7,7 @@ XRegExp v2.0.0 planned changes
 * **DONE.** New feature: Add function `XRegExp.install` with options `'natives'`, `'methods'`, and `'extensibility'` (accepted as an object or string). Allows you to selectively add these optional features on demand. Use the shorthand `'all'` to install all optional features. `XRegExp.install('natives methods extensibility')` will be added to `backcompat.js`.
   * Option `'natives'` overrides native methods `RegExp.prototype.exec`/`test` and `String.prototype.match`/`replace`/`split` with fixed/extended versions that support named backreferences and fix a variety of cross-browser bugs.
   * Option `'methods'` copies the `XRegExp.prototype.apply`/`call` methods to `RegExp.prototype`.
-  * Option `'extensibility'` enables `XRegExp.addToken` (used by addons to extend XRegExp syntax/flags).
+  * Option `'extensibility'` enables `XRegExp.addToken`/`addReplacementTextToken`, which are used by addons to extend XRegExp syntax and flags.
 * **DONE.** New feature: Add function `XRegExp.uninstall` with options `'natives'`, `'methods'`, and `'extensibility'` (accepted as an object or string). Use the shorthand `'all'` to uninstall all optional features.
 * **DONE.** New feature: Add function `XRegExp.isInstalled` as a way of checking whether specific optional features are installed.
 * **DONE.** New feature: Add new regex flag `n` (also supported via a leading `(?n)`), based on .NET's `ExplicitCapture`/`(?n)` flag. When regexes are built with flag `n`, only explicitly named groups of the form `(?<name>…)` capture a value. This allows unnamed parentheses to act as noncapturing groups without the syntactic clumsiness of `(?:…)`.
@@ -37,7 +37,8 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Under the hood: Make it easy for XRegExp to be renamed, by simply editing the variable definition at the top of the file.
 * **DONE.** Under the hood: Standardize and flesh out inline comments.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
-* Fine tuning: Add a `customFlags` option to the `XRegExp.addToken` options object, which registers any custom flags used by the token. Use this as a hook to internally track any added custom flags, and throw a `SyntaxError` when a regex is compiled with an unknown flag.
+* New feature: Add function `XRegExp.addReplacementTextToken`, which makes XRegExp replacement text syntax extensible.
+* Fine tuning: Add a `customFlags` option to the `XRegExp.addToken` options object, which registers any custom flags used by the token. Use as a hook to internally track any added custom flags, and throw a `SyntaxError` when a regex is compiled with an invalid/unknown flag.
 * Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as recent browsers do for `RegExp`.
 * Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
 
@@ -67,7 +68,6 @@ Not yet sure whether these are good ideas:
 * New feature: Add support for atomic groups: `(?>…)`. Because atomic groups would be translated into backreferences to captures within lookahead, they could be supported only when using explicit capture mode (flag `n`). (This would require the ability for token handlers to modify the full dynamic pattern under construction. Recursive parsing could be avoided by tracking the number of open subgroups and their positions on the token handler context object.)
 * New feature: Add a `name` option to the `XRegExp.addToken` options object. Overload `XRegExp.isInstalled` to allow checking whether a particular token is active via `XRegExp.isInstalled('token:name')`. Overload `XRegExp.uninstall` to allow removing specific tokens via `XRegExp.uninstall('token:name')`. Overload `XRegExp.install` to allow re-adding built-in tokens via `XRegExp.install('token:name')`. (No special handling for unnamed tokens or name conflicts.)
 * New feature: Add new replacement text tokens for `XRegExp.replace`: `$#` (auto-incrementing number with index `1`; also `${##}`, `${###}`, etc. for `0`-padded incrementing numbers), `$u` (uppercase the next character), `$U` (uppercase until `$E`), `$l` (lowercase the next character), `$L` (lowercase until `$E`), `$E` (end `$U` and `$L`), and `$+` (highest-numbered participating group). Case-changing metasequences are useful with backreferences.
-* New feature: Add function(s) that simplify working with astral code points and surrogate pairs.
 
 XRegExp Unicode Base v1.0.0 planned changes
 -------------------------------------------
@@ -79,6 +79,8 @@ XRegExp Unicode Base v1.0.0 planned changes
 * **DONE.** Under the hood: Make it easy to augment XRegExp when it's been renamed, by simply editing the variable passed in.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 * **DONE.** Tools: Add Unicode category and script range generators, to allow more easily updating when new versions of Unicode are released.
+* New feature: Add function `String.fromCodePoint(cp0, cp1, …)`, if not already present. Comes from accepted ES6 proposals. Accepts integers between `0` and `0x10FFFF`. If the integer is in the surrogate range, it will produce an unpaired surrogate.
+* New feature: Add function `String.prototype.codePointAt(pos)`, if not already present. Comes from accepted ES6 proposals. Here `pos` is the code *unit* position. If it's the second surrogate of a pair or an unpaired starting surrogate, it will return the code unit of the surrogate.
 
 Questionable XRegExp Unicode Base ideas
 ---------------------------------------
