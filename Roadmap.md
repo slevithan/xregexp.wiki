@@ -25,7 +25,6 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Fine tuning: Add `XRegExp.prototype.apply`/`call` methods (moved from `RegExp.prototype`). `RegExp` objects copied via `XRegExp(regexp)` or `XRegExp.globalize` will also automatically get these methods. (`XRegExp.install('methods')` will copy `apply`/`call` to `RegExp.prototype`; `backcompat.js` will run this automatically.)
 * **DONE.** Fine tuning: Make the `apply` and `call` methods run `test` rather than `exec`.
 * **DONE.** Fine tuning: Continue to prevent running the XRegExp source script twice, but don't throw an error when it occurs.
-* **DONE.** Fine tuning: If trying to match Unicode tokens without first loading the XRegExp Unicode Base addon, throw a descriptive error.
 * **DONE.** Fine tuning: Make `XRegExp(regexp)` and `XRegExp.globalize` copy regexes using the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't look for special tokens).
 * **DONE.** Fine tuning: Make `XRegExp.exec`'s fourth argument (`sticky`) officially support the string `'sticky'` as a way to enable sticky mode, as a more readable alternative to Boolean `true`. (Already works in previous versions since nonempty strings are truthy.)
 * **DONE.** Fine tuning: Allow `XRegExp()`, equivalent to `XRegExp('')` (following `RegExp`).
@@ -38,6 +37,7 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Under the hood: Standardize and flesh out inline comments.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 * New feature: Add function `XRegExp.addReplacementTextToken`, which makes XRegExp replacement text syntax extensible.
+* New feature: Make identity escapes without native functionality (e.g., `\p`) throw a SyntaxError, unless they are overridden by XRegExp addons.
 * Fine tuning: Add a `customFlags` option to the `XRegExp.addToken` options object, which registers any custom flags used by the token. Use as a hook to internally track any added custom flags, and throw a `SyntaxError` when a regex is compiled with an invalid/unknown flag.
 * Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as recent browsers do for `RegExp`.
 * Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
@@ -81,6 +81,7 @@ XRegExp Unicode Base v1.0.0 planned changes
 * **DONE.** Tools: Add Unicode category and script range generators, to allow more easily updating when new versions of Unicode are released.
 * New feature: Add function `String.fromCodePoint(cp0, cp1, …)`, if not already present. Comes from accepted ES6 proposals. Accepts integers between `0` and `0x10FFFF`. If the integer is in the surrogate range, it will produce an unpaired surrogate.
 * New feature: Add function `String.prototype.codePointAt(pos)`, if not already present. Comes from accepted ES6 proposals. Here `pos` is the code *unit* position. If it's the second surrogate of a pair or an unpaired starting surrogate, it will return the code unit of the surrogate.
+* New feature: Add XRegExp syntax token `\u{…}` for code point matching (via surrogate pairs for astral characters). Takes hex number from `0` to `10FFFF`.
 
 Questionable XRegExp Unicode Base ideas
 ---------------------------------------
