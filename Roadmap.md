@@ -15,6 +15,7 @@ XRegExp v2.0.0 planned changes
 * **DONE.** New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split` (which is available only after running `XRegExp.install('natives')`).
 * **DONE.** New feature: Make `XRegExp.forEach` return `context` (allows simplified usage).
 * **DONE.** New feature: Throw a `SyntaxError` on any use of octals (except `\0` not followed by 0-9) or as-yet-undefined backreferences in an XRegExp pattern, to avoid having the sky fall on your head when you do so. (ES3 removed octals except `\0` from regex syntax, but browsers still support them.)
+* **DONE.** New feature: Make letter identity escapes without native functionality (e.g., `\p`) throw a `SyntaxError`, unless they are overridden by XRegExp addons. Make the same apply for `\u` not followed by four hex numbers, `\x` not followed by two hex numbers, and `\c` not followed by A-Z or a-z. This makes letter escapes safe for future use with new functionality. XRegExp will automatically allow future native handling to take over if an escaped letter does not natively match itself or an escaped version of itself.
 * **DONE.** New feature: Let any native and custom flags except `g` or `y` be added using a leading mode modifier, not just `[imsx]+`.
 * **DONE.** Fine tuning: Rename `XRegExp.iterate` as `XRegExp.forEach`. Move the alias `iterate` to `backcompat.js`.
 * **DONE.** Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`. Move the alias `execAt` to `backcompat.js`.
@@ -37,9 +38,9 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Under the hood: Standardize and flesh out inline comments.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 * New feature: Add function `XRegExp.addReplacementTextToken`, which makes XRegExp replacement text syntax extensible.
-* New feature: Make identity escapes without native functionality (e.g., `\p`) throw a SyntaxError, unless they are overridden by XRegExp addons.
-* Fine tuning: Add a `customFlags` option to the `XRegExp.addToken` options object, which registers any custom flags used by the token. Use as a hook to internally track any added custom flags, and throw a `SyntaxError` when a regex is compiled with an invalid/unknown flag.
+* Fine tuning: Add a `customFlags` option to the `XRegExp.addToken` options object, which registers any custom flags used by the token. Use as a hook to internally track any added custom flags, and throw a `SyntaxError` when a regex is compiled with an invalid/unknown flag. (Allow flags `y` and `u` when supported natively.)
 * Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as recent browsers do for `RegExp`.
+* Fine tuning: When `\u{…}` for code point matching and `(?<=` or `(?<!` for lookbehind are supported natively in future browsers (both are accepted proposals for ES6), let them be handled correctly in edge cases where their syntax partially overlaps with custom tokens.
 * Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
 
 XRegExp v2.1.0 planned changes
@@ -81,7 +82,7 @@ XRegExp Unicode Base v1.0.0 planned changes
 * **DONE.** Tools: Add Unicode category and script range generators, to allow more easily updating when new versions of Unicode are released.
 * New feature: Add function `String.fromCodePoint(cp0, cp1, …)`, if not already present. Comes from accepted ES6 proposals. Accepts integers between `0` and `0x10FFFF`. If the integer is in the surrogate range, it will produce an unpaired surrogate.
 * New feature: Add function `String.prototype.codePointAt(pos)`, if not already present. Comes from accepted ES6 proposals. Here `pos` is the code *unit* position. If it's the second surrogate of a pair or an unpaired starting surrogate, it will return the code unit of the surrogate.
-* New feature: Add XRegExp syntax token `\u{…}` for code point matching (via surrogate pairs for astral characters). Takes hex number from `0` to `10FFFF`.
+* New feature: Add XRegExp syntax token `\u{…}` for code point matching (via surrogate pairs for astral characters). Takes a hex number from `0` to `10FFFF`.
 
 Questionable XRegExp Unicode Base ideas
 ---------------------------------------
@@ -101,7 +102,7 @@ XRegExp Unicode addon packages planned changes
 * **DONE.** Under the hood: Make it easy to augment XRegExp when it's been renamed, by simply editing the variable passed in.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 
-XRegExp Match Recursive v0.2.0 planned changes
+XRegExp.matchRecursive v0.2.0 planned changes
 ----------------------------------------------
 
 * **DONE.** New feature: Allow flag `m` when using `escapeChar` (previous versions throw a descriptive error).
@@ -116,8 +117,9 @@ XRegExp tests and docs planned changes
 
 * Tests: Complete the XRegExp unit test suite. Some aspects don't yet have tests (marked in `tests.js` with `// TODO: Add tests`).
 * Tests: Split XRegExp test modules into separate `.js` files.
-* Tests: Add XRegExp Unicode Base unit tests.
-* Tests: Add XRegExp Match Recursive unit tests.
+* Tests: Add unit tests for the XRegExp Unicode Base addon.
+* Tests: Add unit tests for the XRegExp.matchRecursive addon.
+* Tests: Add unit tests for the XRegExp.build addon.
 * Docs: Update documentation on [xregexp.com](http://xregexp.com/) for v2.0.0 (pending release).
 * Docs: Add a changelog for XRegExp Unicode Base, going back to at least v0.2.1.
 * Docs: Add a changelog for XRegExp Match Recursive, going back to at least v0.1.1.
