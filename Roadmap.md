@@ -37,9 +37,9 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Under the hood: Make it easy for XRegExp to be renamed, by simply editing the variable definition at the top of the file.
 * **DONE.** Under the hood: Standardize and flesh out inline comments.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
-* Fine tuning: Add a `customFlags` option to the `XRegExp.addToken` options object, which registers any custom flags used by the token. Use as a hook to internally track any added custom flags, and throw a `SyntaxError` when a regex is compiled with an invalid/unknown flag. (Allow flags `y` and `u` when supported natively.)
+* Fine tuning: Add a `customFlags` option to the `XRegExp.addToken` options object, which registers any custom flags used by the token. Use as a hook to internally track any added custom flags, and throw a `SyntaxError` when a regex is compiled with an invalid/unknown flag. Continue to allow flags `y` and `u` when supported natively (future-proofing for ES6).
 * Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to `XRegExp`, as recent browsers do for `RegExp`.
-* Fine tuning: When `\u{…}` for code point matching and `(?<=` or `(?<!` for lookbehind are supported natively in future browsers (both are accepted ES6 proposals), let them be handled correctly in edge cases where their syntax partly overlaps with user-provided custom tokens.
+* Fine tuning: If and when `\u{…}` (code point matching) and `(?<=` or `(?<!` (lookbehind) are supported natively in future browsers (both are accepted ES6 proposals), let them be handled correctly in edge cases where their syntax partly overlaps with user-provided custom tokens (future-proofing for ES6).
 * Under the hood: Where possible, consider using `XRegExp.exec` with `pos`, rather than relying on `XRegExp.globalize` and `lastIndex`.
 
 XRegExp v2.1.0 planned changes
@@ -58,14 +58,15 @@ XRegExp.replace(str, search, replacement, {
 });
 ```
 * New feature: Add flag `y` from Firefox 3+ and ES6 proposals. By default, this will work only via XRegExp functions for browsers that don't support it natively. Using `XRegExp.install('natives')` will bring `y` flag support to native methods in all browsers (though the `<regexp>.sticky` property will be present only when supported natively). Flag `y` will work by implicitly setting the `sticky` argument built into XRegExp functions to `true` (though the argument will override when explicitly specified).
-* New feature: Add function `XRegExp.addReplacementTextToken`, which makes XRegExp replacement text syntax extensible. Looks like [[1](https://github.com/slevithan/XRegExp/commit/e7c3b362cd95355a54a232c38d1e4cdc19aee557#L1L433)]:
+* New feature: Add function `XRegExp.addReplacementTextToken` to allow extenting XRegExp replacement text syntax. Will look like ([details](https://github.com/slevithan/XRegExp/commit/e7c3b362cd95355a54a232c38d1e4cdc19aee557#L1L433)):
 ```js
 XRegExp.addReplacementTextToken(
 	/regex/,
 	function (tokenMatch, strMatchArgs) {
-		// can access this.postproc (null; can set as function) and this.captureNames
+		// can access this.postproc (null; can set as func) and this.captureNames
+		return "replacement-str";
 	},
-	{trigger: function () {}}
+	{trigger: function () {return bool;}}
 );
 ```
 
