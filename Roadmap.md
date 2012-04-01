@@ -3,7 +3,7 @@ Items marked as **DONE** are changes since the last official release ([XRegExp 1
 XRegExp v2.0.0 planned changes
 ------------------------------
 
-* **DONE.** New feature: Expose `XRegExp` as `exports.XRegExp` for CommonJS enviroments.
+* **DONE.** Major change: Don't override native methods or allow syntax extensions by default.
 * **DONE.** New feature: Add function `XRegExp.install` with options `'natives'` and `'extensibility'` (accepted as an object or string). Allows you to selectively add these optional features on demand. Use the shorthand `'all'` to install all optional features. `XRegExp.install('natives extensibility')` will be added to `backcompat.js`.
   * Option `'natives'` overrides the native methods `RegExp.prototype.exec`/`test` and `String.prototype.match`/`replace`/`split` with fixed/extended versions that support named backreferences and fix a variety of cross-browser bugs.
   * Option `'extensibility'` enables `XRegExp.addToken`, which is used by addons to extend XRegExp syntax and flags.
@@ -12,9 +12,11 @@ XRegExp v2.0.0 planned changes
 * **DONE.** New feature: Add new regex flag `n` (also supported via a leading `(?n)`), based on .NET's `ExplicitCapture`/`(?n)` flag. When regexes are built with flag `n`, only explicitly named groups of the form `(?<name>…)` capture a value. This allows unnamed parentheses to act as noncapturing groups without the syntactic clumsiness of `(?:…)`.
 * **DONE.** New feature: Add function `XRegExp.replace`. Like the fixed `String.prototype.replace` (which is available only after running `XRegExp.install('natives')`), this supports named backreferences in replacement strings and functions, and includes various browser fixes compared to the native `replace`. `XRegExp.replace` additionally includes an optional fourth `scope` argument (accepts values `'one'` [default] and `'all'`) that overrides `/g` when explicitly specified and allows global replacements with nonregex searches.
 * **DONE.** New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split` (which is available only after running `XRegExp.install('natives')`).
-* **DONE.** New feature: Make `XRegExp.forEach` return `context` (allows simplified usage).
+* **DONE.** New feature: Add function `XRegExp.test`. Like the fixed `RegExp.prototype.test` (which is available only after running `XRegExp.install('natives')`), this fixes browser bugs for the setting of `lastIndex` compared to the native `test`. It additionally includes optional `pos` and `sticky` arguments, and doesn't use `lastIndex` for its own handling.
+* **DONE.** New feature: Make `XRegExp.forEach` return the provided `context` (allows simplified usage).
 * **DONE.** New feature: Throw a `SyntaxError` on any use of octals (except `\0` not followed by 0-9) or as-yet-undefined backreferences in an XRegExp pattern, to avoid having the sky fall on your head when you do so. (ES3 removed octals except `\0` from regex syntax, but browsers still support them.)
 * **DONE.** New feature: Make letter identity escapes without native functionality (e.g., `\p`) throw a `SyntaxError`, unless they are overridden by XRegExp addons. Make the same apply for `\u` not followed by four hex numbers, `\x` not followed by two hex numbers, and `\c` not followed by A-Z or a-z. This makes letter escapes safe for future use with new functionality.
+* **DONE.** New feature: Expose `XRegExp` as `exports.XRegExp` for CommonJS enviroments.
 * **DONE.** Fine tuning: Rename `XRegExp.iterate` as `XRegExp.forEach`. Move the alias `iterate` to `backcompat.js`.
 * **DONE.** Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`. Move the alias `execAt` to `backcompat.js`.
 * **DONE.** Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`. Move the alias `copyAsGlobal` to `backcompat.js`.
@@ -77,8 +79,8 @@ XRegExp new planned addons
 --------------------------
 
 * **DONE.** New addon: Add XRegExp Unicode Properties (`unicode-properties.js`) that includes the remaining properties required for Level 1 Unicode support (detailed in UTS#18 RL1.2): `Alphabetic`, `Uppercase`, `Lowercase`, `White_Space`, `Noncharacter_Code_Point`, `Default_Ignorable_Code_Point`, `ANY`, `ASCII`, and `ASSIGNED`.
-* **DONE.** New addon: Add XRegExp.build (`build.js`, based on Lea Verou's RegExp.create) for building complex regular expressions using named subpatterns.
-* **DONE.** New addon: Add XRegExp Prototype Methods (`prototypes.js`) that includes a variety of methods to be inherited by all XRegExp regexes.
+* **DONE.** New addon: Add XRegExp.build (`build.js`, based on Lea Verou's [RegExp.create](http://lea.verou.me/2011/03/create-complex-regexps-more-easily/)) for building complex regular expressions using named subpatterns.
+* **DONE.** New addon: Add XRegExp Prototype Methods (`prototypes.js`) that includes a collection of methods to be inherited by XRegExp regexes.
 * **DONE.** New addon: Add XRegExp BackCompat (`backcompat.js`) for backward compatibility with XRegExp v1.x.x.
 
 XRegExp tests and docs planned changes
@@ -97,10 +99,9 @@ XRegExp tests and docs planned changes
 XRegExp v2.1.0 planned changes
 ------------------------------
 
-* New feature: Add function `XRegExp.test` (same as `RegExp.prototype.test` except it includes optional `pos` and `sticky` arguments, doesn't use `lastIndex` for its own handling, and fixes browser bugs for setting of `lastIndex` compared to the native `test`). Available without having to run `XRegExp.install('natives')`.
 * New feature: Add function `XRegExp.matchAll` (same as `String.prototype.match` with `/g` except it returns an empty array if no match is found, doesn't require `/g`, implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, includes optional `pos` and `sticky` arguments, and fixes browser bugs for setting of `lastIndex` compared to the native `match`). Available without having to run `XRegExp.install('natives')`. There will be no `XRegExp.match` ([rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)).
 * New feature: Add function `XRegExp.search` (same as `String.prototype.search` except it includes optional `pos` and `sticky` arguments, implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, and fixes any `lastIndex` browser bugs). Available without having to run `XRegExp.install('natives')`.
-* New feature: Round out support for optional `pos` and `sticky` arguments by adding them to `XRegExp.forEach`, `XRegExp.replace`, and `XRegExp.split`. (`XRegExp.exec` already includes them.)
+* New feature: Round out support for optional `pos` and `sticky` arguments by adding them to `XRegExp.forEach`/`replace`/`split`. (`XRegExp.exec`/`test` already includes them.)
 * New feature: Optionally allow specifying the optional `pos` and `sticky` arguments for `XRegExp.exec`/ `test`/ `replace`/ `search`/ `split`/ `matchAll`/ `forEach` using an options object. `XRegExp.replace` will additionally use this for its optional `scope` argument, and `XRegExp.forEach` for its optional `context` argument. E.g.:
 ```js
 XRegExp.replace(str, search, replacement, {
