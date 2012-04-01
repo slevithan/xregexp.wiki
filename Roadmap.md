@@ -37,6 +37,7 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Fix: Throw a `SyntaxError` if a bare integer is used as a capture name (e.g., `(?<1>…)`), to avoid incorrect lookups since named backreferences are added as properties of match arrays.
 * **DONE.** Fix: Make `\k<1>` (where `1` is any integer) reference capturing group number 1 (even if the first capturing group has a defined name). Previously, it could only reference a capturing group explicitly named `1`.
 * **DONE.** Fix: Make `\k<…>` with a number or name that references an as-yet-undefined group an error. Previously, `\k<name>(?<name>…)` was not an error but did not work as expected.
+* **DONE.** Fix: Make the `sticky` argument of `XRegExp.exec` override flag `y` when explicitly specified as `false`.
 * **DONE.** Fix: Correct the handling of `split` when it's provided a very large number as its `limit` argument (e.g., `Infinity` or `Math.pow(2,32)+1`), converting to a very small number per the spec rules.
 * **DONE.** Under the hood: Make it easy for XRegExp to be renamed, by simply editing the variable definition at the top of the file.
 * **DONE.** Under the hood: Standardize and flesh out inline comments.
@@ -88,13 +89,9 @@ XRegExp tests and docs planned changes
 
 * Tests: Complete the XRegExp unit test suite. Some aspects don't yet have tests (marked in `tests.js` with `// TODO: Add tests`).
 * Tests: Split XRegExp test modules into separate `.js` files.
-* Tests: Add unit tests for the XRegExp Unicode Base/Categories/Scripts/Blocks/Properties addons.
-* Tests: Add unit tests for the XRegExp.matchRecursive addon.
-* Tests: Add unit tests for the XRegExp.build addon.
-* Tests: Add unit tests for the XRegExp Prototype Methods addon.
-* Docs: Update documentation on [xregexp.com](http://xregexp.com/) for v2.0.0 (pending release).
-* Docs: Add a changelog for XRegExp Unicode Base, going back to at least v0.2.1.
-* Docs: Add a changelog for XRegExp Match Recursive, going back to at least v0.1.1.
+* Tests: Add unit tests for all XRegExp addons.
+* Docs: Update the documentation on [xregexp.com](http://xregexp.com/) for v2.0.0 (pending release).
+* Docs: Add changelogs for XRegExp Unicode Base and XRegExp.matchRecursive, going back as far as possible.
 
 XRegExp v2.1.0 planned changes
 ------------------------------
