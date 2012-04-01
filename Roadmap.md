@@ -18,11 +18,10 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Fine tuning: Rename `XRegExp.iterate` as `XRegExp.forEach`. Move the alias `iterate` to `backcompat.js`.
 * **DONE.** Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`. Move the alias `execAt` to `backcompat.js`.
 * **DONE.** Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`. Move the alias `copyAsGlobal` to `backcompat.js`.
-* **DONE.** Fine tuning: Move `XRegExp.freezeTokens` to `backcompat.js`. Calling it will run `XRegExp.uninstall('extensibility')`. (If you still want it to be irreversible, you'll need to `delete XRegExp.install` afterward.)
+* **DONE.** Fine tuning: Move `XRegExp.freezeTokens` to `backcompat.js`.
+* **DONE.** Fine tuning: Move `RegExp.prototype.apply`/`call` to `backcompat.js`.
 * **DONE.** Fine tuning: Change `XRegExp.addToken` to accept the optional `scope` and `trigger` arguments via an options object.
 * **DONE.** Fine tuning: Remove bitflags `XRegExp.INSIDE_CLASS` and `XRegExp.OUTSIDE_CLASS`. Change token scopes to `'default'`, `'class'`, and `'all'`.
-* **DONE.** Fine tuning: Add `XRegExp.prototype.apply`/`call` methods (moved from `RegExp.prototype`). `RegExp` objects copied via `XRegExp(regexp)` or `XRegExp.globalize` will also automatically get these methods.
-* **DONE.** Fine tuning: Make the `apply` and `call` methods run `test` rather than `exec`.
 * **DONE.** Fine tuning: Continue to prevent running the XRegExp source script twice, but don't throw an error when it occurs.
 * **DONE.** Fine tuning: Make `XRegExp(regexp)` and `XRegExp.globalize` copy regexes using the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't look for special tokens).
 * **DONE.** Fine tuning: Throw a `SyntaxError` when a regex is compiled with an invalid/unregistered flag.
@@ -31,7 +30,7 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Fine tuning: Make `XRegExp.exec`'s fourth argument (`sticky`) officially support the string `'sticky'` as a way to enable sticky mode, as a more readable alternative to Boolean `true`. (Already works in previous versions since nonempty strings are truthy.)
 * **DONE.** Fine tuning: Allow `XRegExp()`, equivalent to `XRegExp('')` (following `RegExp`).
 * **DONE.** Fine tuning: Move the (commented out) backward compatibility layer to a separate file (`backcompat.js`).
-* **DONE.** Fix: Assign any added `XRegExp.prototype` properties to new XRegExp regexes. (This didn't automatically work before because of JavaScript rules about constructors that return nonprimitive values.)
+* **DONE.** Fix: Assign any added `XRegExp.prototype` properties to new XRegExp regexes. (This didn't automatically work before because of JavaScript rules about constructors that return nonprimitive values.) `RegExp` objects copied via `XRegExp(regexp)` or `XRegExp.globalize` will also automatically get these properties.
 * **DONE.** Fix: Let user-added custom flags be included in a leading mode modifier.
 * **DONE.** Fix: Throw a `SyntaxError` if a bare integer is used as a capture name (e.g., `(?<1>…)`), to avoid incorrect lookups since named backreferences are added as properties of match arrays.
 * **DONE.** Fix: Make `\k<1>` (where `1` is any integer) reference capturing group number 1 (even if the first capturing group has a defined name). Previously, it could only reference a capturing group explicitly named `1`.
@@ -56,10 +55,9 @@ XRegExp Unicode Base v1.0.0 planned changes
 * New feature: Add function `String.prototype.codePointAt(pos)`, if not already present. Comes from accepted ES6 proposals. Here `pos` is the code *unit* position. If it's the second surrogate of a pair or an unpaired starting surrogate, it will return the code unit of the surrogate.
 * New feature: Add XRegExp syntax token `\u{…}` for code point matching (via surrogate pairs for astral characters). Takes a hex number from `0` to `10FFFF`.
 
-XRegExp Unicode addon packages planned changes
-----------------------------------------------
+XRegExp Unicode Categories/Scripts/Blocks v1.2.0 planned changes
+----------------------------------------------------------------
 
-* **DONE.** New package: Add file `unicode-properties.js` that includes the remaining properties required for Level 1 Unicode support (detailed in UTS#18 RL1.2): `Alphabetic`, `Uppercase`, `Lowercase`, `White_Space`, `Noncharacter_Code_Point`, `Default_Ignorable_Code_Point`, `ANY`, `ASCII`, and `ASSIGNED`.
 * **DONE.** New feature: Allow use of official full Unicode category names (e.g., `\p{Uppercase Letter}` instead of `\p{Lu}`).
 * **DONE.** Under the hood: Add support for XRegExp v2.0.0 making extensibility an optional feature.
 * **DONE.** Under the hood: Make it easy to augment XRegExp when it's been renamed, by simply editing the variable passed in.
@@ -74,6 +72,27 @@ XRegExp.matchRecursive v0.2.0 planned changes
 * **DONE.** Under the hood: Use `XRegExp.exec` with `pos` and `sticky`, rather than relying on the fixed/extended `RegExp.prototype.exec`, `lastIndex`, and string slicing.
 * **DONE.** Under the hood: Make it easy to augment XRegExp when it's been renamed, by simply editing the variable passed in.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
+
+XRegExp new planned addons
+--------------------------
+
+* **DONE.** New addon: Add XRegExp Unicode Properties (`unicode-properties.js`) that includes the remaining properties required for Level 1 Unicode support (detailed in UTS#18 RL1.2): `Alphabetic`, `Uppercase`, `Lowercase`, `White_Space`, `Noncharacter_Code_Point`, `Default_Ignorable_Code_Point`, `ANY`, `ASCII`, and `ASSIGNED`.
+* **DONE.** New addon: Add XRegExp.build (`build.js`, based on Lea Verou's RegExp.create) for building complex regular expressions using named subpatterns.
+* **DONE.** New addon: Add XRegExp Prototype Methods (`prototypes.js`) that includes a variety of methods to be inherited by all XRegExp regexes.
+* **DONE.** New addon: Add XRegExp BackCompat (`backcompat.js`) for backward compatibility with XRegExp v1.x.x.
+
+XRegExp tests and docs planned changes
+--------------------------------------
+
+* Tests: Complete the XRegExp unit test suite. Some aspects don't yet have tests (marked in `tests.js` with `// TODO: Add tests`).
+* Tests: Split XRegExp test modules into separate `.js` files.
+* Tests: Add unit tests for the XRegExp Unicode Base/Categories/Scripts/Blocks/Properties addons.
+* Tests: Add unit tests for the XRegExp.matchRecursive addon.
+* Tests: Add unit tests for the XRegExp.build addon.
+* Tests: Add unit tests for the XRegExp Prototype Methods addon.
+* Docs: Update documentation on [xregexp.com](http://xregexp.com/) for v2.0.0 (pending release).
+* Docs: Add a changelog for XRegExp Unicode Base, going back to at least v0.2.1.
+* Docs: Add a changelog for XRegExp Match Recursive, going back to at least v0.1.1.
 
 XRegExp v2.1.0 planned changes
 ------------------------------
@@ -102,18 +121,6 @@ XRegExp.addReplacementTextToken(
 	{trigger: function () {return bool;}}
 );
 ```
-
-XRegExp tests and docs planned changes
---------------------------------------
-
-* Tests: Complete the XRegExp unit test suite. Some aspects don't yet have tests (marked in `tests.js` with `// TODO: Add tests`).
-* Tests: Split XRegExp test modules into separate `.js` files.
-* Tests: Add unit tests for the XRegExp Unicode Base addon.
-* Tests: Add unit tests for the XRegExp.matchRecursive addon.
-* Tests: Add unit tests for the XRegExp.build addon.
-* Docs: Update documentation on [xregexp.com](http://xregexp.com/) for v2.0.0 (pending release).
-* Docs: Add a changelog for XRegExp Unicode Base, going back to at least v0.2.1.
-* Docs: Add a changelog for XRegExp Match Recursive, going back to at least v0.1.1.
 
 Questionable XRegExp ideas
 --------------------------
