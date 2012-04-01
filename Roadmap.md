@@ -4,26 +4,24 @@ XRegExp v2.0.0 planned changes
 ------------------------------
 
 * **DONE.** New feature: Expose `XRegExp` as `exports.XRegExp` for CommonJS enviroments.
-* **DONE.** New feature: Add function `XRegExp.install` with options `'natives'`, `'methods'`, and `'extensibility'` (accepted as an object or string). Allows you to selectively add these optional features on demand. Use the shorthand `'all'` to install all optional features. `XRegExp.install('natives methods extensibility')` will be added to `backcompat.js`.
-  * Option `'natives'` overrides native methods `RegExp.prototype.exec`/`test` and `String.prototype.match`/`replace`/`split` with fixed/extended versions that support named backreferences and fix a variety of cross-browser bugs.
-  * Option `'methods'` copies the `XRegExp.prototype.apply`/`call` methods to `RegExp.prototype`.
+* **DONE.** New feature: Add function `XRegExp.install` with options `'natives'` and `'extensibility'` (accepted as an object or string). Allows you to selectively add these optional features on demand. Use the shorthand `'all'` to install all optional features. `XRegExp.install('natives extensibility')` will be added to `backcompat.js`.
+  * Option `'natives'` overrides the native methods `RegExp.prototype.exec`/`test` and `String.prototype.match`/`replace`/`split` with fixed/extended versions that support named backreferences and fix a variety of cross-browser bugs.
   * Option `'extensibility'` enables `XRegExp.addToken`, which is used by addons to extend XRegExp syntax and flags.
-* **DONE.** New feature: Add function `XRegExp.uninstall` with options `'natives'`, `'methods'`, and `'extensibility'` (accepted as an object or string). Use the shorthand `'all'` to uninstall all optional features.
+* **DONE.** New feature: Add function `XRegExp.uninstall` with options `'natives'` and `'extensibility'` (accepted as an object or string). Use the shorthand `'all'` to uninstall all optional features.
 * **DONE.** New feature: Add function `XRegExp.isInstalled` as a way of checking whether specific optional features are installed.
 * **DONE.** New feature: Add new regex flag `n` (also supported via a leading `(?n)`), based on .NET's `ExplicitCapture`/`(?n)` flag. When regexes are built with flag `n`, only explicitly named groups of the form `(?<name>…)` capture a value. This allows unnamed parentheses to act as noncapturing groups without the syntactic clumsiness of `(?:…)`.
 * **DONE.** New feature: Add function `XRegExp.replace`. Like the fixed `String.prototype.replace` (which is available only after running `XRegExp.install('natives')`), this supports named backreferences in replacement strings and functions, and includes various browser fixes compared to the native `replace`. `XRegExp.replace` additionally includes an optional fourth `scope` argument (accepts values `'one'` [default] and `'all'`) that overrides `/g` when explicitly specified and allows global replacements with nonregex searches.
 * **DONE.** New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split` (which is available only after running `XRegExp.install('natives')`).
 * **DONE.** New feature: Make `XRegExp.forEach` return `context` (allows simplified usage).
 * **DONE.** New feature: Throw a `SyntaxError` on any use of octals (except `\0` not followed by 0-9) or as-yet-undefined backreferences in an XRegExp pattern, to avoid having the sky fall on your head when you do so. (ES3 removed octals except `\0` from regex syntax, but browsers still support them.)
-* **DONE.** New feature: Make letter identity escapes without native functionality (e.g., `\p`) throw a `SyntaxError`, unless they are overridden by XRegExp addons. Make the same apply for `\u` not followed by four hex numbers, `\x` not followed by two hex numbers, and `\c` not followed by A-Z or a-z. This makes letter escapes safe for future use with new functionality. XRegExp will automatically allow future native handling to take over if an escaped letter does not natively match itself or an escaped version of itself.
-* **DONE.** New feature: Let any native and custom flags except `g` or `y` be added using a leading mode modifier, not just `[imsx]+`.
+* **DONE.** New feature: Make letter identity escapes without native functionality (e.g., `\p`) throw a `SyntaxError`, unless they are overridden by XRegExp addons. Make the same apply for `\u` not followed by four hex numbers, `\x` not followed by two hex numbers, and `\c` not followed by A-Z or a-z. This makes letter escapes safe for future use with new functionality.
 * **DONE.** Fine tuning: Rename `XRegExp.iterate` as `XRegExp.forEach`. Move the alias `iterate` to `backcompat.js`.
 * **DONE.** Fine tuning: Rename `XRegExp.execAt` as `XRegExp.exec`. Move the alias `execAt` to `backcompat.js`.
 * **DONE.** Fine tuning: Rename `XRegExp.copyAsGlobal` as `XRegExp.globalize`. Move the alias `copyAsGlobal` to `backcompat.js`.
 * **DONE.** Fine tuning: Move `XRegExp.freezeTokens` to `backcompat.js`. Calling it will run `XRegExp.uninstall('extensibility')`. (If you still want it to be irreversible, you'll need to `delete XRegExp.install` afterward.)
 * **DONE.** Fine tuning: Change `XRegExp.addToken` to accept the optional `scope` and `trigger` arguments via an options object.
 * **DONE.** Fine tuning: Remove bitflags `XRegExp.INSIDE_CLASS` and `XRegExp.OUTSIDE_CLASS`. Change token scopes to `'default'`, `'class'`, and `'all'`.
-* **DONE.** Fine tuning: Add `XRegExp.prototype.apply`/`call` methods (moved from `RegExp.prototype`). `RegExp` objects copied via `XRegExp(regexp)` or `XRegExp.globalize` will also automatically get these methods. (`XRegExp.install('methods')` will copy `apply`/`call` to `RegExp.prototype`; `backcompat.js` will run this automatically.)
+* **DONE.** Fine tuning: Add `XRegExp.prototype.apply`/`call` methods (moved from `RegExp.prototype`). `RegExp` objects copied via `XRegExp(regexp)` or `XRegExp.globalize` will also automatically get these methods.
 * **DONE.** Fine tuning: Make the `apply` and `call` methods run `test` rather than `exec`.
 * **DONE.** Fine tuning: Continue to prevent running the XRegExp source script twice, but don't throw an error when it occurs.
 * **DONE.** Fine tuning: Make `XRegExp(regexp)` and `XRegExp.globalize` copy regexes using the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't look for special tokens).
@@ -33,6 +31,8 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Fine tuning: Make `XRegExp.exec`'s fourth argument (`sticky`) officially support the string `'sticky'` as a way to enable sticky mode, as a more readable alternative to Boolean `true`. (Already works in previous versions since nonempty strings are truthy.)
 * **DONE.** Fine tuning: Allow `XRegExp()`, equivalent to `XRegExp('')` (following `RegExp`).
 * **DONE.** Fine tuning: Move the (commented out) backward compatibility layer to a separate file (`backcompat.js`).
+* **DONE.** Fix: Assign any added `XRegExp.prototype` properties to new XRegExp regexes. (This didn't automatically work before because of JavaScript rules about constructors that return nonprimitive values.)
+* **DONE.** Fix: Let user-added custom flags be included in a leading mode modifier.
 * **DONE.** Fix: Throw a `SyntaxError` if a bare integer is used as a capture name (e.g., `(?<1>…)`), to avoid incorrect lookups since named backreferences are added as properties of match arrays.
 * **DONE.** Fix: Make `\k<1>` (where `1` is any integer) reference capturing group number 1 (even if the first capturing group has a defined name). Previously, it could only reference a capturing group explicitly named `1`.
 * **DONE.** Fix: Make `\k<…>` with a number or name that references an as-yet-undefined group an error. Previously, `\k<name>(?<name>…)` was not an error but did not work as expected.
