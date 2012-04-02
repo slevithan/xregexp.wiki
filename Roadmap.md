@@ -1,4 +1,6 @@
-Items marked as **DONE** are changes since the last official release ([XRegExp 1.5.1](http://xregexp.com/xregexp.js)), and are available via the [HEAD revision](http://git.io/xregexp).
+Items marked as **DONE** are changes since the last official release (XRegExp 1.5.1), and are available via the [HEAD revision](http://git.io/xregexp).
+
+See also the [release details in Issue #11](https://github.com/slevithan/XRegExp/issues/11#issuecomment-4546884).
 
 XRegExp v2.0.0 planned changes
 ------------------------------
@@ -86,10 +88,13 @@ XRegExp new planned addons
 XRegExp tests and docs planned changes
 --------------------------------------
 
-* Tests: Complete the XRegExp unit test suite. Some aspects don't yet have tests (marked in `tests.js` with `// TODO: Add tests`).
+* Docs: Update the documentation on [xregexp.com](http://xregexp.com/) for XRegExp v2.0.0 and the latest addons (pending release).
+
+The rest of these may be delayed until after the release of XRegExp v2.0.0:
+
+* Tests: Complete the XRegExp unit test suite. Some aspects don't yet have tests.
 * Tests: Split XRegExp test modules into separate `.js` files.
 * Tests: Add unit tests for all XRegExp addons.
-* Docs: Update the documentation on [xregexp.com](http://xregexp.com/) for v2.0.0 (pending release).
 * Docs: Add changelogs for XRegExp Unicode Base and XRegExp.matchRecursive, going back as far as possible.
 
 XRegExp v2.1.0 planned changes
@@ -124,10 +129,8 @@ Questionable XRegExp ideas
 
 Not yet sure whether these are good ideas:
 
-* New feature: Add a function to merge multiple regexes. This would basically `join` them using `|` while accurately rewriting backreferences (including `<xregexp>.xregexp.captureNames`). Existing flags and leading mode modifiers would be ignored in favor of a new set of flags provided at merge time. (Note: This would allow XRegExp Match Recursive to support backreferences in delimiter patterns when using `escapeChar`.)
-* New feature: Add support for atomic groups: `(?>…)`. Because atomic groups would be translated into backreferences to captures within lookahead, they could be supported only when using explicit capture mode (flag `n`). (This would require the ability for token handlers to modify the full dynamic pattern under construction. Recursive parsing could be avoided by tracking the number of open subgroups and their positions on the token handler context object.)
-* New feature: Add a `name` option to the `XRegExp.addToken` options object. Overload `XRegExp.isInstalled` to allow checking whether a particular token is active via `XRegExp.isInstalled('token:name')`. Overload `XRegExp.uninstall` to allow removing specific tokens via `XRegExp.uninstall('token:name')`. Overload `XRegExp.install` to allow re-adding built-in tokens via `XRegExp.install('token:name')`. (No special handling for unnamed tokens or name conflicts.)
-* New feature: Add new replacement text tokens for `XRegExp.replace`: `$#` (auto-incrementing number with index `1`; also `${##}`, `${###}`, etc. for `0`-padded incrementing numbers), `$u` (uppercase the next character), `$U` (uppercase until `$E`), `$l` (lowercase the next character), `$L` (lowercase until `$E`), `$E` (end `$U` and `$L`), and `$+` (highest-numbered participating group). Case-changing tokens are useful with backreferences.
+* New feature: Add a function to merge multiple regexes. This would basically `join` them using `|` while accurately rewriting backreferences (including `<xregexp>.xregexp.captureNames`). Existing flags and leading mode modifiers would be ignored in favor of a new set of flags provided at merge time. (Note: This would allow addon XRegExp.matchRecursive to support backreferences in delimiter patterns when using `escapeChar`.)
+* New feature: Add new replacement text tokens for `XRegExp.replace`: `$#` (auto-incrementing number with index `1`; also `${##}`, `${###}`, etc. for `0`-padded incrementing numbers), `$u` (uppercase the next character), `$U` (uppercase until `$E`), `$l` (lowercase the next character), `$L` (lowercase until `$E`), `$E` (end `$U` and `$L`), and `$+` (highest-numbered participating group). Case-changing tokens are useful when combined with backreferences.
 
 Questionable XRegExp Unicode Base ideas
 ---------------------------------------
