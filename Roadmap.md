@@ -48,6 +48,7 @@ XRegExp v2.0.0 planned changes
 XRegExp Unicode Base v1.0.0 planned changes
 -------------------------------------------
 
+* **DONE.** New feature: Add support for new syntax `\u{…}` in XRegExp regexes. Performs Unicode code point matching (via surrogate pairs for astral characters). Takes a hex number from `0` to `10FFFF`. (Comes from accepted ES6 proposals.)
 * **DONE.** New feature: Add scripted range inversion to allow negated Unicode tokens in character classes.
 * **DONE.** New feature: Add support for Unicode token aliases, and use this to allow `\p{Letter}` in addition to `\p{L}`.
 * **DONE.** Fine tuning: Make `XRegExp.addUnicodePackage` throw an error if extensibility is not installed.
@@ -55,9 +56,6 @@ XRegExp Unicode Base v1.0.0 planned changes
 * **DONE.** Under the hood: Make it easy to augment XRegExp when it's been renamed, by simply editing the variable passed in.
 * **DONE.** Under the hood: Use ECMAScript 5 strict mode (`'use strict'`).
 * **DONE.** Tools: Add Unicode category and script range generators, to allow more easily updating when new versions of Unicode are released.
-* New feature: Add function `String.fromCodePoint(cp0, cp1, …)`, if not already present. Comes from accepted ES6 proposals. Accepts integers between `0` and `0x10FFFF`. If the integer is in the surrogate range, it will produce an unpaired surrogate.
-* New feature: Add function `String.prototype.codePointAt(pos)`, if not already present. Comes from accepted ES6 proposals. Here `pos` is the code *unit* position. If it's the second surrogate of a pair or an unpaired starting surrogate, it will return the code unit of the surrogate.
-* New feature: Add XRegExp syntax token `\u{…}` for code point matching (via surrogate pairs for astral characters). Takes a hex number from `0` to `10FFFF`.
 
 XRegExp Unicode Categories/Scripts/Blocks v1.2.0 planned changes
 ----------------------------------------------------------------
