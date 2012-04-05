@@ -27,7 +27,7 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Fine tuning: Remove `XRegExp.freezeTokens` (replaced by `XRegExp.uninstall`).
 * **DONE.** Fine tuning: Remove `RegExp.prototype.apply`/`call` (replaced by `XRegExp.prototype.apply`/`call` in the XRegExp Prototype Methods addon).
 * **DONE.** Fine tuning: Change `XRegExp.addToken` to accept the optional `scope` and `trigger` arguments via an options object.
-* **DONE.** Fine tuning: Remove bitflags `XRegExp.INSIDE_CLASS` and `XRegExp.OUTSIDE_CLASS`. Change token scopes to `'default'`, `'class'`, and `'all'`.
+* **DONE.** Fine tuning: Remove the bitflags `XRegExp.INSIDE_CLASS`/`OUTSIDE_CLASS`. Change token scopes to `'default'`, `'class'`, and `'all'`.
 * **DONE.** Fine tuning: Continue to prevent running the XRegExp source script twice, but don't throw an error when it occurs.
 * **DONE.** Fine tuning: Make `XRegExp(regexp)` and `XRegExp.globalize` copy regexes using the `RegExp` constructor rather than `XRegExp` if the provided regex was not built by `XRegExp` (i.e., don't look for special tokens).
 * **DONE.** Fine tuning: Throw a `SyntaxError` when a regex is compiled with an invalid/unregistered flag. Also applies to flags set via a mode modifier.
@@ -74,10 +74,10 @@ XRegExp.matchRecursive v0.2.0 planned changes
 XRegExp new planned addons
 --------------------------
 
-* **DONE.** New addon: Add *XRegExp Unicode Properties* (`unicode-properties.js`) that includes the remaining nine properties required for Level-1 Unicode support: `Alphabetic`, `Uppercase`, `Lowercase`, `White_Space`, `Noncharacter_Code_Point`, `Default_Ignorable_Code_Point`, `ANY`, `ASCII`, and `ASSIGNED`.
-* **DONE.** New addon: Add *XRegExp.build* (`build.js`, based on Lea Verou's [RegExp.create](http://lea.verou.me/2011/03/create-complex-regexps-more-easily/)) for building regexes using named subpatterns.
-* **DONE.** New addon: Add *XRegExp Prototype Methods* (`prototypes.js`) that adds a collection of methods to be inherited by XRegExp regexes: `apply`, `call`, `forEach`, `globalize`, `xexec`, and `xtest`.
-* **DONE.** New addon: Add *XRegExp BackCompat* (`backcompat.js`) for backward compatibility with XRegExp v1.x.x.
+* **DONE.** New addon: Add *XRegExp Unicode Properties* that includes the remaining nine properties required for Level-1 Unicode support: `Alphabetic`, `Uppercase`, `Lowercase`, `White_Space`, `Noncharacter_Code_Point`, `Default_Ignorable_Code_Point`, `Any`, `ASCII`, and `Assigned`.
+* **DONE.** New addon: Add *XRegExp.build* (based on Lea Verou's [RegExp.create](http://lea.verou.me/2011/03/create-complex-regexps-more-easily/)) for building regexes using named subpatterns.
+* **DONE.** New addon: Add *XRegExp Prototype Methods* that adds a collection of methods to be inherited by XRegExp regexes: `apply`, `call`, `forEach`, `globalize`, `xexec`, and `xtest`.
+* **DONE.** New addon: Add *XRegExp BackCompat* for backward compatibility with XRegExp v1.x.x.
 
 XRegExp tests and docs planned changes
 --------------------------------------
@@ -97,24 +97,9 @@ XRegExp v2.1.0 planned changes
 * New feature: Add function `XRegExp.matchAll` (same as `String.prototype.match` with `/g` except it returns an empty array if no match is found, doesn't require `/g`, implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, includes optional `pos` and `sticky` arguments, and fixes browser bugs for setting of `lastIndex` compared to the native `match`). Available without having to run `XRegExp.install('natives')`. There will be no `XRegExp.match` ([rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)).
 * New feature: Add function `XRegExp.search` (same as `String.prototype.search` except it includes optional `pos` and `sticky` arguments, implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, and fixes any `lastIndex` browser bugs). Available without having to run `XRegExp.install('natives')`.
 * New feature: Round out support for optional `pos` and `sticky` arguments by adding them to `XRegExp.forEach`/`replace`/`split`. (`XRegExp.exec`/`test` already include them.)
-* New feature: Optionally allow specifying the optional `pos` and `sticky` arguments for `XRegExp.exec`/ `test`/ `replace`/ `search`/ `split`/ `matchAll`/ `forEach` using an options object. `XRegExp.replace` will additionally use this for its optional `scope` argument, and `XRegExp.forEach` for its optional `context` argument. E.g.:
-```js
-XRegExp.replace(str, search, replacement, {
-	scope: 'all',
-	pos: 0,
-	sticky: true
-});
-```
+* New feature: Optionally allow specifying the optional `pos` and `sticky` arguments for `XRegExp.exec`/ `test`/ `replace`/ `search`/ `split`/ `matchAll`/ `forEach` using an options object. `XRegExp.replace` will additionally use this for its optional `scope` argument, and `XRegExp.forEach` for its optional `context` argument. E.g.: `XRegExp.replace(str, search, replacement, {scope:'all', pos:0, sticky:true});`
 * New feature: Add flag `y` from Firefox 3+ and ES6 proposals. By default, this will work only via XRegExp functions for browsers that don't support it natively. Using `XRegExp.install('natives')` will bring `y` flag support to native methods in all browsers (though the `<regexp>.sticky` property will be present only when supported natively). Flag `y` will work by implicitly setting the `sticky` argument built into XRegExp functions to `true` (though the argument will override when explicitly specified).
-* New feature: Add function `XRegExp.addReplacementTextToken` to allow extenting XRegExp replacement text syntax. Will look like ([details](https://github.com/slevithan/XRegExp/commit/e7c3b362cd95355a54a232c38d1e4cdc19aee557#L1L433)):
-```js
-XRegExp.addReplacementTextToken(/regex/,
-		function (tokenMatch, strMatchArgs) {
-			// can access this.postproc (null; can set as func) and this.captureNames
-			return "replacement-str";
-		},
-		{trigger: function () {return bool;}});
-```
+* New feature: Add function `XRegExp.addReplacementTextToken` ([details](https://github.com/slevithan/XRegExp/commit/e7c3b362cd95355a54a232c38d1e4cdc19aee557#L1L433)) to allow extenting XRegExp replacement text syntax. Use this internally to handle XRegExp's existing syntax.
 
 &c
 ---
@@ -128,6 +113,11 @@ Questionable XRegExp Unicode Base ideas:
 
 * Under the hood: Build and cache all token/alias ranges on first use, not just inverted ranges.
 
-Have some ideas of your own?
+Questionable XRegExp.matchRecursive ideas:
+
+* New feature/change: Allow unbalanced delimiters in the target string, and add an option called e.g. `requireBalance` to the options argument that lets you revert to the handling where passing an unbalanced delimiter throws an error.
+
+Share your ideas
+----------------
 
 Open a [new issue](https://github.com/slevithan/XRegExp/issues/new) here on GitHub, [tweet](http://twitter.com/slevithan) me, [email](mailto:steves_list@hotmail.com) me, or fork the repo and start hacking. :)
