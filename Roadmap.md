@@ -106,14 +106,15 @@ XRegExp v2.1.0 planned changes
 
 Questionable XRegExp ideas:
 
+* New feature: Add an option to the `XRegExp.addToken` options object (perhaps bool `reparseOutput`) that lets a token's output be reprocessed. This would allow more complex/robust chaining of new syntax tokens. E.g., `[:alnum:]` could return `\p{L}\p{M}\p{Nd}`, and the actual range generation could thus be deferred to the Unicode Categories addon.
 * New feature: Add a function to merge multiple regexes. This would basically `join` them using `|` while accurately rewriting backreferences (including `<xregexp>.xregexp.captureNames`). Existing flags and leading mode modifiers would be ignored in favor of a new set of flags provided at merge time. (Note: This would allow addon XRegExp.matchRecursive to support backreferences in delimiter patterns when using `escapeChar`.)
-* New feature: Add new replacement text tokens for `XRegExp.replace`: `$#` (auto-incrementing number with index `1`; also `${##}`, `${###}`, etc. for `0`-padded incrementing numbers), `$u` (uppercase the next character), `$U` (uppercase until `$E`), `$l` (lowercase the next character), `$L` (lowercase until `$E`), `$E` (end `$U` and `$L`), and `$+` (highest-numbered participating group). Case-changing tokens are useful when combined with backreferences.
 
-Questionable XRegExp Unicode Base ideas:
+Questionable XRegExp Unicode addon ideas:
 
+* New feature: Add support for reparsing tokens, so e.g. `\p{N}` could be implemented to simply return `\p{Nd}\p{Nl}\p{No}`. This could lead to major file-size savings in `unicode-categories.js`. However, it would require new processing to merge code point ranges so that overlapping ranges continue to work correctly when inverted. I.e., ranges `\x01-\x10` and `\x05-\x15` should become `\x00\x16-\x20`, not `\x00\x11-\x20\x00-\x04\x16-\x20`.
 * Under the hood: Build and cache all token/alias ranges on first use, not just inverted ranges.
 
-Questionable XRegExp.matchRecursive ideas:
+Questionable XRegExp.matchRecursive addon ideas:
 
 * New feature/change: Allow unbalanced delimiters in the target string, and add an option called e.g. `requireBalance` to the options argument that lets you revert to the handling where passing an unbalanced delimiter throws an error.
 
