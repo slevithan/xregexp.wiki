@@ -14,7 +14,7 @@ XRegExp v2.0.0 planned changes
 * **DONE.** New feature: Add function `XRegExp.uninstall` with options `'natives'` and `'extensibility'` (accepted as an object or string). Use the shorthand `'all'` to uninstall all optional features.
 * **DONE.** New feature: Add function `XRegExp.isInstalled` as a way of checking whether specific optional features are installed.
 * **DONE.** New feature: Add new regex flag `n` (also supported via a leading `(?n)`), based on .NET's `ExplicitCapture`/`(?n)` flag. When regexes are built with flag `n`, only explicitly named groups of the form `(?<name>…)` capture a value. This makes unnamed `(…)` parentheses act as noncapturing groups without the syntactic clumsiness of `(?:…)`.
-* **DONE.** New feature: Add function `XRegExp.union`, for safely merging strings and regexes into a single pattern. Comes from Ruby. Unlike Ruby, XRegExp officially supports rewriting backreferences in merged patterns.
+* **DONE.** New feature: Add function `XRegExp.union`, for safely merging strings and regexes into a single pattern. Comes from Ruby. One-up Ruby by making XRegExp officially support backreference rewriting for merged patterns.
 * **DONE.** New feature: Add function `XRegExp.replace`. Like the fixed `String.prototype.replace` (which is available only after running `XRegExp.install('natives')`), this supports named backreferences in replacement strings and functions, and includes various browser fixes compared to the native `replace`. `XRegExp.replace` additionally includes an optional fourth `scope` argument (accepts values `'one'` [default] and `'all'`) that overrides `/g` when explicitly specified and allows global replacements with nonregex searches.
 * **DONE.** New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split` (which is available only after running `XRegExp.install('natives')`).
 * **DONE.** New feature: Add function `XRegExp.test`. Like the fixed `RegExp.prototype.test` (which is available only after running `XRegExp.install('natives')`), this fixes browser bugs for the setting of `lastIndex`. It additionally includes optional `pos` and `sticky` arguments, and doesn't use `lastIndex` for its own handling of regexes with `/g`.
@@ -111,11 +111,10 @@ XRegExp v2.1.0 planned changes
 Questionable XRegExp ideas:
 
 * New feature: Add an option to the `XRegExp.addToken` options object (perhaps bool `reparseOutput`) that lets a token's output be reprocessed. This would allow more complex/robust chaining of new syntax tokens. E.g., `[:alnum:]` could return `\p{L}\p{M}\p{Nd}`, and the actual range generation could thus be deferred to the Unicode Categories addon.
-* New feature: Add a function to merge multiple regexes. This would basically `join` them using `|` while accurately rewriting backreferences (including `<xregexp>.xregexp.captureNames`). Existing flags and leading mode modifiers would be ignored in favor of a new set of flags provided at merge time. (Note: This would allow addon XRegExp.matchRecursive to support backreferences in delimiter patterns when using `escapeChar`.)
 
 Questionable XRegExp Unicode addon ideas:
 
-* New feature: Add support for reparsing tokens, so e.g. `\p{N}` could be implemented to simply return `\p{Nd}\p{Nl}\p{No}`. This could lead to major file-size savings in `unicode-categories.js`. However, it would require new processing to merge code point ranges so that overlapping ranges continue to work correctly when inverted. I.e., ranges `\x01-\x10` and `\x05-\x15` should become `\x00\x16-\x20`, not `\x00\x11-\x20\x00-\x04\x16-\x20`.
+* New feature: Add support for reparsing tokens, so e.g. `\p{N}` could be implemented to simply return `\p{Nd}\p{Nl}\p{No}`. This could lead to major file-size savings in `unicode-categories.js`. However, it would require new processing to merge code point ranges so that overlapping ranges continue to work correctly when inverted. (I.e., merging ranges `\x01-\x10` and `\x05-\x15` should result in `\x00\x16-\x20` for max 0x20, not `\x00\x11-\x20\x00-\x04\x16-\x20`.)
 * Under the hood: Build and cache all token/alias ranges on first use, not just inverted ranges.
 
 Questionable XRegExp.matchRecursive addon ideas:
