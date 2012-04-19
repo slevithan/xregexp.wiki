@@ -14,7 +14,7 @@ XRegExp v2.0.0 planned changes
 * **DONE.** New feature: Add function `XRegExp.uninstall` with options `'natives'` and `'extensibility'` (accepted as an object or string). Use the shorthand `'all'` to uninstall all optional features.
 * **DONE.** New feature: Add function `XRegExp.isInstalled` as a way of checking whether specific optional features are installed.
 * **DONE.** New feature: Add new regex flag `n` (also supported via a leading `(?n)`), based on .NET's `ExplicitCapture`/`(?n)` flag. When regexes are built with flag `n`, only explicitly named groups of the form `(?<name>…)` capture a value. This makes unnamed `(…)` parentheses act as noncapturing groups without the syntactic clumsiness of `(?:…)`.
-* **DONE.** New feature: Add function `XRegExp.union`, for safely merging strings and regexes into a single pattern. Comes from Ruby. One-up Ruby by making XRegExp officially support backreference rewriting for merged patterns.
+* **DONE.** New feature: Add function `XRegExp.union`, for safely merging strings and regexes into a single pattern. (Comes from Ruby, but one-ups Ruby by officially supporting backreference rewriting for merged patterns.)
 * **DONE.** New feature: Add function `XRegExp.replace`. Like the fixed `String.prototype.replace` (which is available only after running `XRegExp.install('natives')`), this supports named backreferences in replacement strings and functions, and includes various browser fixes compared to the native `replace`. `XRegExp.replace` additionally includes an optional fourth `scope` argument (accepts values `'one'` [default] and `'all'`) that overrides `/g` when explicitly specified and allows global replacements with nonregex searches.
 * **DONE.** New feature: Add function `XRegExp.split` as an alias of the fixed `String.prototype.split` (which is available only after running `XRegExp.install('natives')`).
 * **DONE.** New feature: Add function `XRegExp.test`. Like the fixed `RegExp.prototype.test` (which is available only after running `XRegExp.install('natives')`), this fixes browser bugs for the setting of `lastIndex`. It additionally includes optional `pos` and `sticky` arguments, and doesn't use `lastIndex` for its own handling of regexes with `/g`.
@@ -29,7 +29,7 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Fine tuning: Throw a `SyntaxError` on any use of octals (except `\0` not followed by 0-9) or as-yet-undefined backreferences in an XRegExp pattern, to avoid having the sky fall on your head when you do so. (ES3 removed octals except `\0` from regex syntax, but browsers still support them.)
 * **DONE.** Fine tuning: Make escaped letters without native functionality throw a `SyntaxError` (e.g., `\z` throws rather than matching `'z'`), unless they are overridden by XRegExp addons. Make the same apply for `\u` not followed by four hex digits, `\x` not followed by two hex digits, and `\c` not followed by A-Z or a-z. This makes letter escapes safe for future use with new functionality.
 * **DONE.** Fine tuning: Make e.g. `$10` in replacement text throw a `SyntaxError` unless there are at least 10 capturing groups. Use e.g. `${1}0` for backreference 1 followed by a literal `0`.
-* **DONE.** Fine tuning: Make `$` folllowed by anything that does not make a valid replacement token (e.g., `$!` or `${undefined_name}`) throw a `SyntaxError`, rather than being handled as literal text.
+* **DONE.** Fine tuning: Make `$` in replacement text throw a `SyntaxError` when followed by anything that does not make a valid replacement token (e.g., `$?` or `${undefinedName}`), rather than being handled as literal text.
 * **DONE.** Fine tuning: Change `XRegExp.addToken` to accept the optional `scope` and `trigger` arguments via an options object.
 * **DONE.** Fine tuning: Remove the bitflags `XRegExp.INSIDE_CLASS`/`OUTSIDE_CLASS`. Change token scopes to `'default'`, `'class'`, and `'all'`.
 * **DONE.** Fine tuning: Continue to prevent running the XRegExp source script twice, but don't throw an error when it occurs.
@@ -39,9 +39,8 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Fine tuning: Throw a `SyntaxError` when duplicate flags are provided to the `XRegExp` constructor, as recent browsers do for `RegExp`.
 * **DONE.** Fine tuning: Make `XRegExp.exec`'s fourth argument (`sticky`) officially support the string `'sticky'` as a way to enable sticky mode, as a more readable alternative to Boolean `true`. (Already works in previous versions since nonempty strings are truthy.)
 * **DONE.** Fine tuning: Allow `XRegExp()`, equivalent to `XRegExp('')` (following `RegExp`).
-* **DONE.** Fine tuning: Move the (commented out) backward compatibility layer for v1.x.x to the new script `backcompat.js`.
 * **DONE.** Fix: Assign any added `XRegExp.prototype` properties to new XRegExp regex instances. (This didn't automatically work before because of JavaScript's rules about constructors that return nonprimitive values.) `RegExp` objects copied via `XRegExp(regexp)` or `XRegExp.globalize` will also automatically get these properties.
-* **DONE.** Fix: Make named backreferences consistently refer to the last group with a given name, if more than one named capture uses the same name. `XRegExp("(?<n>a)(?<n>b)\\k<n>").test("abb") == true`, `result.n` is `'b'`, etc.
+* **DONE.** Fix: Make named backreferences consistently refer to the last group with a given name, if more than one named capture uses the same name. (`XRegExp("(?<n>a)(?<n>b)\\k<n>").test("abb") == true`, `result.n` is `'b'`, etc.)
 * **DONE.** Fix: Let user-added custom flags be included in a leading mode modifier.
 * **DONE.** Fix: Throw a `SyntaxError` if a bare integer is used as a capture name (e.g., `(?<1>…)`), to avoid incorrect lookups since named backreferences are added as properties of match arrays.
 * **DONE.** Fix: Make `\k<1>` (where `1` is any integer) reference capturing group number 1 (even if the first capturing group has a defined name). Previously, it could only reference a capturing group explicitly named `1`.
@@ -49,7 +48,8 @@ XRegExp v2.0.0 planned changes
 * **DONE.** Fix: Make backreferences in replacement text that use the curly brace syntax and refer to nonparticipating capturing groups return an empty string rather than `'undefined'`.
 * **DONE.** Fix: Make the `sticky` argument of `XRegExp.exec` override flag `y` when explicitly specified as `false`.
 * **DONE.** Fix: Correct the handling of `split` when it's provided a very large number as its `limit` argument (e.g., `Infinity` or `Math.pow(2,32)+1`), converting to a very small number per the spec rules.
-* **DONE.** Under the hood: Make it easy for XRegExp to be renamed, by simply editing the variable definition at the top of the file.
+* **DONE.** Under the hood: Make it easy for XRegExp to be renamed, by simply editing the variable definition at the top of the file. (Browser addons, etc. should do this, to avoid conflicting with differing versions of XRegExp on a webpage.)
+* **DONE.** Under the hood: Move the (commented out) backward compatibility layer for v1.x.x to the new script `backcompat.js`.
 
 XRegExp Unicode Base v1.0.0 planned changes
 -------------------------------------------
@@ -102,19 +102,19 @@ XRegExp v2.1.0 planned changes
 * New feature: Add function `XRegExp.search` (same as `String.prototype.search` except it includes optional `pos` and `sticky` arguments, implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, and fixes any `lastIndex` browser bugs). Available without having to run `XRegExp.install('natives')`.
 * New feature: Round out support for optional `pos` and `sticky` arguments by adding them to `XRegExp.forEach`/`replace`/`split`. (`XRegExp.exec`/`test` already include them.)
 * New feature: Optionally allow specifying the optional `pos` and `sticky` arguments for `XRegExp.exec`/ `test`/ `replace`/ `search`/ `split`/ `matchAll`/ `forEach` using an options object. `XRegExp.replace` will additionally use this for its optional `scope` argument, and `XRegExp.forEach` for its optional `context` argument. E.g.: `XRegExp.replace(str, search, replacement, {scope:'all', pos:0, sticky:true});`
-* New feature: Add flag `y` from Firefox 3+ and ES6 proposals. By default, this will work only via XRegExp functions for browsers that don't support it natively. Using `XRegExp.install('natives')` will bring `y` flag support to native methods in all browsers (though the `<regexp>.sticky` property will be present only when supported natively). Flag `y` will work by implicitly setting the `sticky` argument built into XRegExp functions to `true` (though the argument will override when explicitly specified).
-* New feature: Add function `XRegExp.addReplacementTextToken` ([details](https://github.com/slevithan/XRegExp/commit/e7c3b362cd95355a54a232c38d1e4cdc19aee557#L1L433)) to allow extenting XRegExp replacement text syntax. Use this internally to handle XRegExp's existing syntax.
 
 &c
 ---
 
 Questionable XRegExp ideas:
 
+* New feature: Add flag `y` from Firefox 3+ and ES6 proposals. By default, this would work only via XRegExp functions for browsers that don't support it natively. Using `XRegExp.install('natives')` would bring `y` flag support to native methods in all browsers (though the `<regexp>.sticky` property would be present only when supported natively). Flag `y` would work by implicitly setting the `sticky` argument built into XRegExp functions to `true` (though the argument would override when explicitly specified).
+* New feature: Add function `XRegExp.addReplacementTextToken` ([details](https://github.com/slevithan/XRegExp/commit/e7c3b362cd95355a54a232c38d1e4cdc19aee557#L1L433)) to allow extenting XRegExp replacement text syntax. Use this internally to handle XRegExp's existing syntax.
 * New feature: Add an option to the `XRegExp.addToken` options object (perhaps bool `reparseOutput`) that lets a token's output be reprocessed. This would allow more complex/robust chaining of new syntax tokens. E.g., `[:alnum:]` could return `\p{L}\p{M}\p{Nd}`, and the actual range generation could thus be deferred to the Unicode Categories addon.
 
 Questionable XRegExp Unicode addon ideas:
 
-* New feature: Add support for reparsing tokens, so e.g. `\p{N}` could be implemented to simply return `\p{Nd}\p{Nl}\p{No}`. This could lead to major file-size savings in `unicode-categories.js`. However, it would require new processing to merge code point ranges so that overlapping ranges continue to work correctly when inverted. (I.e., merging ranges `\x01-\x10` and `\x05-\x15` should result in `\x00\x16-\x20` for max 0x20, not `\x00\x11-\x20\x00-\x04\x16-\x20`.)
+* New feature: Add support for reparsing tokens, so e.g. `\p{N}` could be implemented to simply return `\p{Nd}\p{Nl}\p{No}`. This could lead to major file-size savings in `unicode-categories.js`. However, it would require new processing to merge code point ranges so that overlapping ranges continue to work correctly when inverted. (E.g., merging inverted ranges of `\x01-\x10` and `\x05-\x15` should result in `\x00\x16-\x20` for max 0x20, not `\x00\x11-\x20\x00-\x04\x16-\x20`.)
 * Under the hood: Build and cache all token/alias ranges on first use, not just inverted ranges.
 
 Questionable XRegExp.matchRecursive addon ideas:
