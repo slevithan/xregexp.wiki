@@ -54,7 +54,6 @@ XRegExp v2.0.0 planned changes
 XRegExp Unicode Base v1.0.0 planned changes
 -------------------------------------------
 
-* **DONE.** New feature: Add support for `\u{…}` in XRegExp regexes. Performs Unicode code point matching (via surrogate pairs for astral characters). Takes a 1-6 digit hex number from `0` to `10FFFF`. (Comes from accepted ES6 proposals.)
 * **DONE.** New feature: Add support for Unicode property aliases, and use this to allow `\p{Letter}` in addition to `\p{L}`.
 * **DONE.** Fine tuning: Make `XRegExp.addUnicodePackage` throw an error if extensibility is not installed.
 * **DONE.** Fix: Add scripted range inversion to allow negated Unicode properties in character classes. No more need to use `[^\p{L}\p{N}]` instead of `[\P{L}\P{N}]`.
