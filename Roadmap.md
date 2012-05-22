@@ -3,7 +3,7 @@ See the [changelog](http://xregexp.com/history/) for released versions.
 XRegExp v2.1.0 planned changes
 ------------------------------
 
-* New feature: Add function `XRegExp.matchAll` (same as `String.prototype.match` with `/g` except it returns an empty array if no match is found, doesn't require `/g`, implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, and fixes browser bugs for setting of `lastIndex` compared to the native `match`).
+* New feature: Add function `XRegExp.matchAll` (same as `String.prototype.match` with `/g` except it returns an empty array if no match is found, doesn't require `/g`, implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, and fixes browser bugs for setting of `lastIndex` compared to the native `match`). Map/alias it as `XRegExp.prototype.matchAll` in the XRegExp Prototype Methods addon.
 
 XRegExp tests and docs planned changes
 --------------------------------------
