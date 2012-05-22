@@ -1,12 +1,9 @@
-See the [changelog](http://xregexp.com/history/) for previous versions.
+See the [changelog](http://xregexp.com/history/) for released versions.
 
 XRegExp v2.1.0 planned changes
 ------------------------------
 
-* New feature: Add function `XRegExp.matchAll` (same as `String.prototype.match` with `/g` except it returns an empty array if no match is found, doesn't require `/g`, implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, includes optional `pos` and `sticky` arguments, and fixes browser bugs for setting of `lastIndex` compared to the native `match`). Available without having to run `XRegExp.install('natives')`. There will be no `XRegExp.match` ([rationale](http://blog.stevenlevithan.com/archives/fixing-javascript-regexp)).
-* New feature: Add function `XRegExp.search` (same as `String.prototype.search` except it includes optional `pos` and `sticky` arguments, implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, and fixes any `lastIndex` browser bugs). Available without having to run `XRegExp.install('natives')`.
-* New feature: Round out support for optional `pos` and `sticky` arguments by adding them to `XRegExp.forEach`/`replace`/`split`. (`XRegExp.exec`/`test` already include them.)
-* New feature: Optionally allow specifying the optional `pos` and `sticky` arguments for `XRegExp.exec`/ `test`/ `replace`/ `search`/ `split`/ `matchAll`/ `forEach` using an options object. `XRegExp.replace` will additionally use this for its optional `scope` argument, and `XRegExp.forEach` for its optional `context` argument. E.g.: `XRegExp.replace(str, search, replacement, {scope:'all', pos:0, sticky:true});`
+* New feature: Add function `XRegExp.matchAll` (same as `String.prototype.match` with `/g` except it returns an empty array if no match is found, doesn't require `/g`, implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, and fixes browser bugs for setting of `lastIndex` compared to the native `match`).
 
 XRegExp tests and docs planned changes
 --------------------------------------
@@ -20,7 +17,10 @@ XRegExp tests and docs planned changes
 
 Questionable XRegExp ideas:
 
-* New feature: Add flag `y` from Firefox 3+ and ES6 proposals. By default, this would work only via XRegExp functions for browsers that don't support it natively. Using `XRegExp.install('natives')` would bring `y` flag support to native methods in all browsers (though the `<regexp>.sticky` property would be present only when supported natively). Flag `y` would work by implicitly setting the `sticky` argument built into XRegExp functions to `true` (though the argument would override when explicitly specified).
+* New feature: Add function `XRegExp.search` (same as `String.prototype.search` except it implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, and fixes any `lastIndex` browser bugs).
+* New feature: Add support for optional `pos` and `sticky` arguments to `XRegExp.forEach`/`matchAll`/`replace`/`split`/`search`. (`XRegExp.exec`/`test` already include them.)
+* New feature: Optionally allow specifying the optional `pos` and `sticky` arguments for `XRegExp.exec`/ `test`/ `replace`/ `search`/ `split`/ `matchAll`/ `forEach` using an options object. `XRegExp.replace` would additionally use this for its optional `scope` argument, and `XRegExp.forEach` for its optional `context` argument. E.g., `XRegExp.replace(str, search, repl, {scope: 'all', pos: 0, sticky: true});`
+* New feature: Add flag `y` from Firefox 3+ and ES6 proposals. By default, this would work only via XRegExp functions for browsers that don't support it natively. Using `XRegExp.install('natives')` would bring `y` flag support to native methods in all browsers (though the `<regexp>.sticky` property would be present only when supported natively). Flag `y` would work by implicitly setting the `sticky` argument built into XRegExp functions (though the argument would override when explicitly set).
 * New feature: Add function `XRegExp.addReplacementTextToken` ([details](https://github.com/slevithan/XRegExp/commit/e7c3b362cd95355a54a232c38d1e4cdc19aee557#L1L433)) to allow extenting XRegExp replacement text syntax. Use this internally to handle XRegExp's existing syntax.
 * New feature: Add an option to the `XRegExp.addToken` options object (perhaps bool `reparseOutput`) that lets a token's output be reprocessed. This would allow more complex/robust chaining of new syntax tokens. E.g., `[:alnum:]` could return `\p{L}\p{M}\p{Nd}`, and the actual range generation could thus be deferred to the Unicode Categories addon.
 
@@ -31,7 +31,7 @@ Questionable XRegExp Unicode addon ideas:
 
 Questionable XRegExp.matchRecursive addon ideas:
 
-* New feature/change: Allow unbalanced delimiters in the target string, and add an option called e.g. `requireBalance` to the options argument that lets you revert to the handling where passing an unbalanced delimiter throws an error.
+* New feature/change: Allow unbalanced delimiters in the target string, and add an option called, e.g., `requireBalance` to the options argument that lets you revert to the handling where scanning past an unbalanced delimiter throws an error.
 
 Share your ideas
 ----------------
