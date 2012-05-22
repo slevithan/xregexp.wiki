@@ -4,6 +4,7 @@ XRegExp v2.1.0 planned changes
 ------------------------------
 
 * New feature: Add function `XRegExp.matchAll` (same as `String.prototype.match` with `/g` except it returns an empty array if no match is found, doesn't require `/g`, implicitly converts passed non-`RegExp` objects to `XRegExp` rather than `RegExp`, and fixes browser bugs for setting of `lastIndex` compared to the native `match`). Map/alias it as `XRegExp.prototype.matchAll` in the XRegExp Prototype Methods addon.
+* Fine tuning: Stop guarding against running twice. It can't prevent all edge cases of broken behavior anyway, and v2.0.0 already made it easier to avoid issues (since native methods aren't overridden by default, and it's easy to rename XRegExp for browser plugins, etc.). Ensure that XRegExp still works if you do load the script a second time after overriding natives (although natives might remain overridden and this might not be undoable).
 
 XRegExp tests and docs planned changes
 --------------------------------------
