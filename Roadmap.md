@@ -1,8 +1,10 @@
+**Uncompleted planned changes for XRegExp and addons have moved to the [issue tracker](https://github.com/slevithan/XRegExp/issues).**
+
 See the [changelog](http://xregexp.com/history/) for released versions.
 
-**Uncompleted changes have moved to the [issue tracker](https://github.com/slevithan/XRegExp/issues).**
+---
 
-## XRegExp tests and docs TODO
+## XRegExp tests and docs
 
 * Complete the XRegExp unit test suite. Some aspects don't yet have tests.
 * Split XRegExp test modules into separate `.js` files.
