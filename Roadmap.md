@@ -6,7 +6,7 @@ See the [changelog](http://xregexp.com/history/) for released versions.
 
 ## XRegExp v2.1.0-dev completed changes
 
-* Fine tuning: `XRegExp.exec` and `XRegExp.test` are now 2x-5x faster for common uses.
+* Fine tuning: Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`.
 * Fine tuning: Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`.
 
 ## XRegExp tests and docs planned changes
