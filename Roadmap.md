@@ -6,8 +6,10 @@ See the [changelog](http://xregexp.com/history/) for released versions.
 
 ## XRegExp v2.1.0-dev completed changes
 
-* Fine tuning: Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`.
-* Fine tuning: Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`.
+* New feature: Added function `XRegExp.replaceEach` for batch replacements. (#20)
+* Fine tuning: Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`. (#23)
+* Fine tuning: Performance optimization for creating and copying regexes in browsers that support `__proto__`. (#24)
+* Fine tuning: Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`. (#22)
 
 ## XRegExp tests and docs planned changes
 
