@@ -6,10 +6,13 @@ See the [changelog](http://xregexp.com/history/) for released versions.
 
 ## XRegExp v2.1.0-dev completed changes
 
+* **New addon:** *XRegExp Unicode Categories Astral* supports full 21-bit Unicode categories, thanks to [Mathias Bynens](http://mathiasbynens.be/). (#25)
 * **New feature:** Added function `XRegExp.replaceEach` for batch replacements. (#20)
+* **New feature:** Added the optional/installable feature `'astral'`. (#28)
 * **Fine tuning:** Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`. (#23)
 * **Fine tuning:** Performance optimization for creating and copying regexes in browsers that support `__proto__`. (#24)
 * **Fine tuning:** Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`. (#22)
+* **Fine tuning:** Removed the `'all'` shortcut used by `XRegExp.install`/`uninstall`. (#27)
 * **Fix:** *XRegExp.matchRecursive* addon: When providing a `valueNames` array, the `value` and `name` properties of the result objects were reversed (v0.2.0 only). (#26)
 
 ## XRegExp tests and docs planned changes
