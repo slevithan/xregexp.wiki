@@ -6,7 +6,6 @@ See the [changelog](http://xregexp.com/history/) for released versions.
 
 ## XRegExp v2.1.0-dev completed changes
 
-* **New addon:** *XRegExp Unicode Categories Astral* supports full 21-bit Unicode categories, thanks to [Mathias Bynens](http://mathiasbynens.be/). (#25)
 * **New feature:** Added function `XRegExp.replaceEach` for batch replacements. (#20)
 * **New feature:** Added function `XRegExp.matchAll`, which works similar to `String.prototype.match` with flag `/g`. The main differences are that the provided regex does not require flag `/g`, and an empty array is returned if no matches are found. Browser bugs with the setting of `lastIndex` are also fixed. This was the last place where flag `/g` and `lastIndex` were relevant when working with XRegExp; now you can write programs that never deal with such issues. (#16)
 * **New feature:** Added the optional/installable feature `'astral'`. (#28)
@@ -15,7 +14,12 @@ See the [changelog](http://xregexp.com/history/) for released versions.
 * **Fine tuning:** Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`. (#22)
 * **Fine tuning:** Removed the `'all'` shortcut used by `XRegExp.install`/`uninstall`. (#27)
 * **Fine tuning:** XRegExp now overwrites itself when loaded twice, rather than silently skipping the script. (#17)
-* **Fix:** *XRegExp.matchRecursive* addon: When providing a `valueNames` array, the `value` and `name` properties of the result objects were reversed (v0.2.0 only). (#26)
+
+### Addons
+
+* **New addon:** *XRegExp Unicode Categories Astral* supports full 21-bit Unicode categories, thanks to [Mathias Bynens](http://mathiasbynens.be/). (#25)
+* **New feature:** *XRegExp Prototype Methods*: Added method `XRegExp.prototype.matchAll`. (#16)
+* **Fix:** *XRegExp.matchRecursive*: When providing a `valueNames` array, the `value` and `name` properties of the result objects were reversed (v0.2.0 only). (#26)
 
 ## XRegExp tests and docs planned changes
 
