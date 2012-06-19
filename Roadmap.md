@@ -8,11 +8,13 @@ See the [changelog](http://xregexp.com/history/) for released versions.
 
 * **New addon:** *XRegExp Unicode Categories Astral* supports full 21-bit Unicode categories, thanks to [Mathias Bynens](http://mathiasbynens.be/). (#25)
 * **New feature:** Added function `XRegExp.replaceEach` for batch replacements. (#20)
+* **New feature:** Added function `XRegExp.matchAll`, which works similar to `String.prototype.match` with flag `/g`. The main differences are that the provided regex does not require flag `/g`, and an empty array is returned if no matches are found. Browser bugs with the setting of `lastIndex` are also fixed. This was the last place where flag `/g` and `lastIndex` were relevant when working with XRegExp; now you can write programs that never deal with such issues. (#16)
 * **New feature:** Added the optional/installable feature `'astral'`. (#28)
 * **Fine tuning:** Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`. (#23)
 * **Fine tuning:** Performance optimization for creating and copying regexes in browsers that support `__proto__`. (#24)
 * **Fine tuning:** Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`. (#22)
 * **Fine tuning:** Removed the `'all'` shortcut used by `XRegExp.install`/`uninstall`. (#27)
+* **Fine tuning:** XRegExp now overwrites itself when loaded twice, rather than silently skipping the script. (#17)
 * **Fix:** *XRegExp.matchRecursive* addon: When providing a `valueNames` array, the `value` and `name` properties of the result objects were reversed (v0.2.0 only). (#26)
 
 ## XRegExp tests and docs planned changes
@@ -42,10 +44,8 @@ I haven't yet decided whether the following are good ideas for future versions:
 
 ### XRegExp Unicode Base
 
-* New feature: Add support for reparsing Unicode token output (related: #18), so e.g. `\p{N}` could be implemented to simply return `\p{Nd}\p{Nl}\p{No}`. This could lead to major file-size savings in `unicode-categories.js`. However, it would require new processing to merge code point ranges so that overlapping ranges continue to work correctly when inverted. E.g., merging inverted ranges of `\x01-\x10` and `\x05-\x15` should result in `\x00\x16-\x20` for max 0x20, not `\x00\x11-\x20\x00-\x04\x16-\x20`.
-  * I don't see any downside to this. I just don't consider it important enough to work on right now. Pull requests welcome.
-* Under the hood: Build and cache all token/alias ranges on first use, not just inverted ranges.
-  * I don't see any downside to this. I just don't consider it important enough to work on right now. Pull requests welcome.
+* New feature: Add support for reparsing Unicode token output (related: #18), so e.g. `\p{N}` could be implemented to simply return `\p{Nd}\p{Nl}\p{No}`. This could lead to major file-size savings in `unicode-categories.js`. However, it would require new processing to merge code point ranges so that overlapping ranges continue to work correctly when inverted. E.g., merging inverted ranges of `\x01-\x10` and `\x05-\x15` should result in `\x00\x16-\uFFFF`, not `\x00\x11-\uFFFF\x00-\x04\x16-\uFFFF`. This would work in BMP mode only.
+  * I don't see any downside to this. However, it would be nontrivial to implement the `merge`/`union` function efficiently, and I don't consider this important enough to work on right now. Pull requests welcome.
 
 ### XRegExp.matchRecursive
 
