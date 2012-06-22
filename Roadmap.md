@@ -4,11 +4,11 @@ See the [changelog](http://xregexp.com/history/) for released versions.
 
 ---
 
-## XRegExp v2.1.0-dev completed changes
+## XRegExp 2.1.0-dev completed changes
 
 * **New feature:** Added function `XRegExp.replaceEach` for batch replacements. (#20)
 * **New feature:** Added function `XRegExp.match`, as a re-implementation of `String.prototype.match` that gives you the result types you actually want, lets you override flag `g` and ignore `lastIndex`, and fixes browser bugs. (#32)
-* **New feature:** Added the `install`-able and `uninstall`-able feature `'astral'`, which implicitly sets flag `A` for all regexes. (#28)
+* **New feature:** Added the `'astral'` feature to `XRegExp.install`/`uninstall`, which implicitly sets flag `A` for all regexes. (#28)
 * **Fine tuning:** Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`. (#23)
 * **Fine tuning:** Performance optimization for creating and copying regexes in browsers that support `__proto__`. (#24)
 * **Fine tuning:** Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`. (#22)
@@ -17,9 +17,9 @@ See the [changelog](http://xregexp.com/history/) for released versions.
 
 ### Addons
 
-* **New feature:** *Unicode Base* et al.: Added opt-in support for full 21-bit Unicode categories, scripts, blocks, and properties, thanks to [Mathias Bynens](http://mathiasbynens.be/). (#25, #29)
+* **New feature:** *Unicode Base* et al.: Added opt-in support for full 21-bit Unicode categories, scripts, blocks, and properties. Data provided by [Mathias Bynens](http://mathiasbynens.be/). (#25, #29)
 * **New feature:** *Unicode Base*: Added flag `A`, which opts in to astral support for `\p{..}` and `\P{..}` Unicode tokens. (#33)
-* **New feature:** *Prototypes*: Added method `XRegExp.prototype.match`. (#32)
+* **New feature:** *Prototypes*: Added method `XRegExp.prototype.match`, which implicitly calls `XRegExp.match`. (#32)
 * **Fix:** *XRegExp.matchRecursive*: When providing a `valueNames` array, the `value` and `name` properties of the result objects were reversed (v0.2.0 only). (#26)
 
 ## XRegExp tests and docs planned changes
