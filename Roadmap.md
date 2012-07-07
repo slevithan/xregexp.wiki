@@ -8,20 +8,19 @@ See the [changelog](http://xregexp.com/history/) for released versions.
 
 ### xregexp.js
 
+* **New feature:** *Unicode Base* et al.: Added support for full 21-bit Unicode categories, scripts, blocks, and properties. Thanks to [Mathias Bynens](http://mathiasbynens.be/) for generating the supporting data. (#25, #29)
+* **New feature:** *Unicode Base*: Added flag `A`, which opts in to astral support for `\p` and `\P` Unicode tokens. (#33)
+* **New feature:** Added the `'astral'` feature to `XRegExp.install`/`uninstall`, which implicitly sets the new flag `A` for all regexes. (#28)
+* **New feature:** *XRegExp All*: The `xregexp-all.js` file, which bundles XRegExp and its addons, now supports RequireJS. (#38)
 * **New feature:** Added function `XRegExp.replaceEach` for batch replacements. (#20)
 * **New feature:** Added function `XRegExp.match`, as a re-implementation of `String.prototype.match` that gives you the result types you actually want, lets you override flag `g` and ignore `lastIndex`, and fixes browser bugs. (#32)
-* **New feature:** Added the `'astral'` feature to `XRegExp.install`/`uninstall`, which implicitly sets the new flag `A` for all regexes. (#28)
-* **Fine tuning:** Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`. (#23)
+* **New feature:** *Prototypes*: Added method `XRegExp.prototype.match`, which implicitly calls `XRegExp.match`. (#32)
+* **Fine tuning:** Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`/`split`. (#23)
 * **Fine tuning:** Performance optimization for creating and copying regexes in browsers that support `__proto__`. (#24)
 * **Fine tuning:** Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`. (#22)
+* **Fine tuning:** *Unicode Properties*: Removed `\p{Assigned}`. Use the equivalent `\P{Cn}` or `\P{Unassigned}` from *Unicode Categories*, instead. (#37)
 * **Fine tuning:** Removed the `'all'` shortcut used by `XRegExp.install`/`uninstall`. (#27)
 * **Fine tuning:** XRegExp now overwrites itself when loaded twice, rather than silently skipping the script. (#17)
-
-### Addons
-
-* **New feature:** *Unicode Base* et al.: Added support for full 21-bit Unicode categories, scripts, blocks, and properties. Thanks to [Mathias Bynens](http://mathiasbynens.be/) for generating the supporting data. (#25, #29)
-* **New feature:** *Unicode Base*: Added flag `A`, which opts in to astral support for `\p{..}` and `\P{..}` Unicode tokens. (#33)
-* **New feature:** *Prototypes*: Added method `XRegExp.prototype.match`, which implicitly calls `XRegExp.match`. (#32)
 * **Fine tuning:** *Unicode Base* et al.: Changed the format for providing Unicode data, via `XRegExp.addUnicodeData`. (#29)
 * **Fix:** *XRegExp.matchRecursive*: When providing a `valueNames` array, the `value` and `name` properties of the result objects were reversed. (#26)
 * **Fix:** *XRegExp.build*: A trailing unescaped `$` in named subpatterns was stripped even when a leading `^` wasn't present. (#35)
@@ -41,9 +40,9 @@ I haven't yet decided whether the following are good ideas for future versions:
 
 * New feature: Add function `XRegExp.search`. This would work the same as `String.prototype.search`, except it wouldn't implicitly convert passed non-`RegExp` objects, and it would fix any global or nonglobal `lastIndex` browser bugs that might exist.
   * This doesn't offer a lot of differentiation from the native `String.prototype.search`, not to mention that the `search` method is rarely used, compared to all other regex methods. The main reason to add this would be if it also included `pos` and `sticky` arguments (see below).
-* New feature: Add support for optional `pos` and `sticky` arguments to `XRegExp.forEach`/ `match`/ `replace`/ `replaceEach`/ `search`. `XRegExp.replaceEach` would support the `pos` and `sticky` arguments for each replacement array. The `pos` and `sticky` arguments are already supported by `XRegExp.exec`/ `test`.
+* New feature: Add support for optional `pos` and `sticky` arguments to `XRegExp.forEach`/ `match`/ `replace`/ `replaceEach`/ `search`/ `matchRecursive`. `XRegExp.replaceEach` would support the `pos` and `sticky` arguments for each replacement array. The `pos` and `sticky` arguments are already supported by `XRegExp.exec`/ `test`.
   * If flag `y` is added (see below), it would make sense to also add the `pos` and `sticky` arguments to `XRegExp.split`. It would not make sense to add the arguments to `XRegExp.matchChain`.
-* New feature: Optionally allow specifying the optional `pos` and `sticky` arguments for `XRegExp.exec`/ `test`/ `replace`/ `replaceEach`/ `search`/ `split`/ `match`/ `forEach` using an options object. `XRegExp.replace`/`match` would additionally use this for their optional `scope` argument, and `XRegExp.forEach` for its optional `context` argument. Usage example: `XRegExp.replace(str, search, repl, {scope:'all', pos:0, sticky:true});`
+* New feature: Optionally allow specifying the optional `pos` and `sticky` arguments for `XRegExp.exec`/ `test`/ `replace`/ `replaceEach`/ `search`/ `split`/ `match`/ `forEach`/ `matchRecursive` using an options object. `XRegExp.replace`/`match` would additionally use this for their optional `scope` argument, and `XRegExp.forEach` for its optional `context` argument. Usage example: `XRegExp.replace(str, search, repl, {scope:'all', pos:0, sticky:true});`
   * It might make sense to allow `XRegExp.exec`/ `test`/ `match`/ `replace`/ `replaceEach`/ `forEach` to accept their existing optional arguments via an options object, even if `pos` and `sticky` are not added to any additional functions.
 * New feature: Add flag `y` from Firefox 3+ and ES6 proposals. By default, this would work only via XRegExp functions, for browsers that don't support it natively. Using `XRegExp.install('natives')` would bring `y` flag support to native methods in all browsers. The `<regexp>.sticky` property would be present only when supported natively. Flag `y` would work by implicitly setting the `sticky` argument built into XRegExp functions (the argument would override when explicitly set).
   * Downsides of this are that it might be a footgun, and might make the distinction between XRegExp and native regexes more confusing.
