@@ -13,7 +13,6 @@ Uncompleted planned changes for XRegExp and addons have moved to the [issue trac
 * **Fine tuning:** Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`/`split`. (#23)
 * **Fine tuning:** Performance optimization for creating and copying regexes in browsers that support `__proto__`. (#24)
 * **Fine tuning:** Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`. (#22)
-* **Fine tuning:** *Unicode Properties*: Removed `\p{Assigned}`. Use the equivalent `\P{Cn}` or `\P{Unassigned}` from *Unicode Categories*. (#37)
 * **Fine tuning:** Removed the `'all'` shortcut used by `XRegExp.install`/`uninstall`. (#27)
 * **Fine tuning:** XRegExp now overwrites itself when loaded twice, rather than silently skipping the script. (#17)
 * **Fine tuning:** All Unicode addons: Changed the format for providing Unicode data, via `XRegExp.addUnicodeData`. (#29)
