@@ -2,20 +2,21 @@ Uncompleted planned changes for XRegExp and addons have moved to the [issue trac
 
 ---
 
-## XRegExp 2.1.0-rc completed changes
+## XRegExp 3.0.0-pre completed changes
 
-* **New feature:** All Unicode addons: Added opt-in support via the new flag `A` (A for astral) for full 21-bit (up to `U+10FFFF`) code points via `\p` and `\P`. This applies to all Unicode categories, scripts, blocks, and properties. Thanks to [Mathias Bynens](http://mathiasbynens.be/) for generating the supporting data. Previously, `\p` and `\P` supported only 16-bit Unicode code units (up to `U+FFFF`). Flag `A` also enables support for astral-only script and block names, and disables the use of `\p` and `\P` within character classes. (JavaScript character classes can match only code units and not code points. In astral mode, use e.g. `(?:\p{L}|\p{M}|[0-9])`.) (#25, #29, #33)
+* **New feature:** *Unicode*: Added opt-in support via the new flag `A` (A for astral) for full 21-bit (up to `U+10FFFF`) code points via `\p` and `\P`. This applies to all Unicode categories, scripts, blocks, and properties. Thanks to [Mathias Bynens](http://mathiasbynens.be/) for generating the supporting data. Previously, `\p` and `\P` supported only 16-bit Unicode code units (up to `U+FFFF`). Flag `A` also enables support for astral-only script and block names, and disables the use of `\p` and `\P` within character classes. (JavaScript character classes can match only code units and not code points. In astral mode, use e.g. `(?:\p{L}|\p{M}|[0-9])`.) (#25, #29, #33)
 * **New feature:** Added the `'astral'` feature to `XRegExp.install`/`uninstall`, which implicitly sets the new flag `A` for all regexes. (#28)
 * **New feature:** Added function `XRegExp.replaceEach` for batch replacements. (#20)
 * **New feature:** Added function `XRegExp.match`, as a re-implementation of `String.prototype.match` that gives you the result types you actually want, lets you override flag `g` and ignore `lastIndex`, and fixes browser bugs. (#32)
 * **New feature:** *Prototypes*: Added method `XRegExp.prototype.match`, which implicitly calls `XRegExp.match`. (#32)
-* **New feature:** *XRegExp All*: Now supports RequireJS, and can be loaded as a module that creates no globals. (#38)
+* **New feature:** *XRegExp All*: Can now be loaded as a RequireJS AMD module that creates no globals. (#38)
+* **New feature:** *Unicode*: Single letter Unicode tokens can now be referenced without curly brackets, e.g., `\pL` or `\PL`. (#15)
 * **Fine tuning:** Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`/`split`. (#23)
 * **Fine tuning:** Performance optimization for creating and copying regexes in browsers that support `__proto__`. (#24)
 * **Fine tuning:** Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`. (#22)
 * **Fine tuning:** Removed the `'all'` shortcut used by `XRegExp.install`/`uninstall`. (#27)
 * **Fine tuning:** XRegExp now overwrites itself when loaded twice, rather than silently skipping the script. (#17)
-* **Fine tuning:** All Unicode addons: Changed the format for providing Unicode data, via `XRegExp.addUnicodeData`. (#29)
+* **Fine tuning:** *Unicode*: Changed the format for providing Unicode data, via `XRegExp.addUnicodeData`. (#29)
 * **Fix:** *XRegExp.matchRecursive*: When providing a `valueNames` array, the `value` and `name` properties of the result objects were reversed. (#26)
 * **Fix:** *XRegExp.build*: A trailing unescaped `$` in named subpatterns was stripped even when a leading `^` wasn't present. (#35)
 * **Under the hood:** Harmonized the version numbers for XRegExp and all addons.
