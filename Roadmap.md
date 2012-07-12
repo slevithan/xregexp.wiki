@@ -10,6 +10,7 @@ Uncompleted planned changes for XRegExp and addons have moved to the [issue trac
 * **New feature:** Added function `XRegExp.match`, as a re-implementation of `String.prototype.match` that gives you the result types you actually want, lets you override flag `g` and ignore `lastIndex`, and fixes browser bugs. (#32)
 * **New feature:** *Prototypes*: Added method `XRegExp.prototype.match`, which implicitly calls `XRegExp.match`. (#32)
 * **New feature:** *XRegExp All*: Can now be loaded as a RequireJS AMD module that creates no globals. (#38)
+* **New feature:** *XRegExp All*: Can now be imported in Node.js using `require('xregexp')`, as an alternative to the CommonJS-compatible `require('xregexp').XRegExp`.
 * **New feature:** *Unicode*: Single-letter Unicode tokens can now be referenced without curly brackets, e.g., `\pL` or `\PL`. (#15)
 * **New feature:** Added the `reparse` option to the `XRegExp.addToken` options object, which allows simplified syntax and flag tokens. (#18)
 * **Fine tuning:** Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`/`split`. (#23)
@@ -17,7 +18,7 @@ Uncompleted planned changes for XRegExp and addons have moved to the [issue trac
 * **Fine tuning:** Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`. (#22)
 * **Fine tuning:** Removed the `'all'` shortcut used by `XRegExp.install`/`uninstall`. (#27)
 * **Fine tuning:** XRegExp now overwrites itself when loaded twice, rather than silently skipping the script. (#17)
-* **Fine tuning:** *Unicode*: Updated data from Unicode 6.1.0 to 6.2.0. (#39)
+* **Fine tuning:** *Unicode*: Updated Unicode data from version 6.1.0 to 6.2.0. (#39)
 * **Fine tuning:** *Unicode*: Changed the format for providing Unicode data, via `XRegExp.addUnicodeData`. (#29)
 * **Fix:** *XRegExp.matchRecursive*: When providing a `valueNames` array, the `value` and `name` properties in results were reversed. (#26)
 * **Fix:** *XRegExp.build*: A trailing unescaped `$` in named subpatterns was stripped even when a leading `^` wasn't present. (#35)
