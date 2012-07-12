@@ -21,6 +21,7 @@ Uncompleted planned changes for XRegExp and addons have moved to the [issue trac
 * **Fine tuning:** *Unicode*: Changed the format for providing Unicode data, via `XRegExp.addUnicodeData`. (#29)
 * **Fix:** *XRegExp.matchRecursive*: When providing a `valueNames` array, the `value` and `name` properties in results were reversed. (#26)
 * **Fix:** *XRegExp.build*: A trailing unescaped `$` in named subpatterns was stripped even when a leading `^` wasn't present. (#35)
+* **Fix:** Changed the `this` value passed to replacement functions from `null` to `undefined`, per ES spec bug 154.
 * **Under the hood:** Harmonized the version numbers for XRegExp and all addons.
 
 ## XRegExp tests and docs planned changes
