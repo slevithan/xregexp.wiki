@@ -13,6 +13,7 @@ Uncompleted planned changes for XRegExp and addons have moved to the [issue trac
 * **New feature:** *XRegExp All*: Can now be imported in Node.js using `require('xregexp')`, as an alternative to the CommonJS-compatible `require('xregexp').XRegExp`.
 * **New feature:** *Unicode*: Single-letter Unicode tokens can now be referenced without curly brackets, e.g., `\pL` or `\PL`. (#15)
 * **New feature:** Added the `reparse` option to the `XRegExp.addToken` options object, which allows simplified syntax and flag tokens. (#18)
+* **New feature:** Added function `XRegExp.cache.flush`. Generally, it should not be necessary to use this.
 * **Fine tuning:** Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`/`split`. (#23)
 * **Fine tuning:** Performance optimization for creating and copying regexes in browsers that support `__proto__`. (#24)
 * **Fine tuning:** Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`. (#22)
@@ -22,14 +23,12 @@ Uncompleted planned changes for XRegExp and addons have moved to the [issue trac
 * **Fine tuning:** *Unicode*: Changed the format for providing Unicode data, via `XRegExp.addUnicodeData`. (#29)
 * **Fix:** *XRegExp.matchRecursive*: When providing a `valueNames` array, the `value` and `name` properties in results were reversed. (#26)
 * **Fix:** *XRegExp.build*: A trailing unescaped `$` in named subpatterns was stripped even when a leading `^` wasn't present. (#35)
-* **Fix:** Changed the `this` value passed to replacement functions from `null` to `undefined`, per ES spec bug 154.
-* **Under the hood:** Harmonized the version numbers for XRegExp and all addons.
-
-## XRegExp tests and docs planned changes
-
-* Complete the XRegExp unit test suite. Some aspects don't yet have tests.
-* Split XRegExp test modules into separate `.js` files.
-* Fill out the changelogs for Unicode Base and XRegExp.matchRecursive, going back as far as possible. The [version history](http://xregexp.com/history/) page currently tracks changes starting from Unicode Base 1.0.0 and XRegExp.matchRecursive 0.2.0.
+* **Fix:** A `ReferenceError` is now thrown when accessing an unknown backreference via `XRegExp.matchChain`.
+* **Fix:** A `TypeError` is now thrown when given a `null` or `undefined` subject string for `XRegExp.replace`/`split`, and for `null` or `undefined` context for `String.prototype.replace`/`split`/`match` when overridden and in ES5 strict mode.
+* **Fix:** A `SyntaxError` is now thrown if the reserved words `length` or `__proto__` are used as capture names.
+* **Fix:** Changed the `this` value passed to replacement functions from `null` to `undefined`, per [ES spec bug #154](https://bugs.ecmascript.org/show_bug.cgi?id=154).
+* **Other:** Harmonized the version numbers for XRegExp and all addons.
+* **Other:** Converted QUnit tests to Jasmine, and added several thousand new tests.
 
 ## Questionable ideas
 
