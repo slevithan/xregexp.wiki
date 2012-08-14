@@ -30,7 +30,6 @@ Uncompleted planned changes for XRegExp and addons have moved to the [issue trac
 * **Fix:** A `ReferenceError` is now thrown when accessing an unknown backreference via `XRegExp.matchChain`.
 * **Fix:** A `TypeError` is now thrown when given a `null` or `undefined` subject string for `XRegExp.replace`/`split`, and for `null` or `undefined` context for `String.prototype.replace`/`split`/`match` when overridden and in ES5 strict mode.
 * **Fix:** A `SyntaxError` is now thrown if the reserved words `length` or `__proto__` are used as capture names.
-* **Fix:** Changed the `this` value passed to replacement functions from `null` to `undefined`, per [ES spec bug #154](https://bugs.ecmascript.org/show_bug.cgi?id=154).
 * **Other:** Harmonized the version numbers for XRegExp and all addons.
 * **Other:** Converted QUnit tests to Jasmine, and added several thousand new tests.
 
