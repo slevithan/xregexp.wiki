@@ -19,7 +19,7 @@ Uncompleted planned changes for XRegExp and addons have moved to the [issue trac
 * **Fine tuning:** Performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`/`split`. (#23)
 * **Fine tuning:** Performance optimization for creating and copying regexes in browsers that support `__proto__`. (#24)
 * **Fine tuning:** Removed the `trigger` and `customFlags` options accepted by `XRegExp.addToken`. The new `flag` option replaces their common functionality of registering a new flag that is then linked to the token.
-* **Fine tuning:** Removed the `this.hasFlag` function previously available within token definition functions. Its use cases are now handled by `XRegExp.addFlagInitializer`.
+* **Fine tuning:** Removed the `this.hasFlag` function previously available within token definition functions. Its use cases are now handled by the `flag` option of `XRegExp.addToken`, and by `XRegExp.addFlagInitializer`.
 * **Fine tuning:** Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`. (#22)
 * **Fine tuning:** Removed the `'all'` shortcut used by `XRegExp.install`/`uninstall`. (#27)
 * **Fine tuning:** XRegExp now overwrites itself when loaded twice, rather than silently skipping the script. (#17)
