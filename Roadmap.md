@@ -24,6 +24,7 @@ Uncompleted planned changes for XRegExp and addons have moved to the [issue trac
 * **Fine tuning:** XRegExp now overwrites itself when loaded twice, rather than silently skipping the script. (#17)
 * **Fine tuning:** *Unicode*: Updated Unicode data from version 6.1.0 to 6.2.0. (#39)
 * **Fine tuning:** *Unicode*: Changed the format for providing Unicode data, via `XRegExp.addUnicodeData`. (#29)
+* **Fine tuning:** Removed `extensibility` as an installable/uninstallable option, since it did little more than add hassle for addons. The functionality it provided is now always installed.
 * **Fix:** *XRegExp.matchRecursive*: When providing a `valueNames` array, the `value` and `name` properties in results were reversed. (#26)
 * **Fix:** *XRegExp.build*: A trailing unescaped `$` in named subpatterns was stripped even when a leading `^` wasn't present. (#35)
 * **Fix:** A `ReferenceError` is now thrown when accessing an unknown backreference via `XRegExp.matchChain`.
