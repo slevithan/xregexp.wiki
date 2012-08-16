@@ -32,6 +32,7 @@ Uncompleted planned changes for XRegExp and addons have moved to the [issue trac
 * **Fix:** A `SyntaxError` is now thrown if the reserved words `length` or `__proto__` are used as capture names.
 * **Other:** Harmonized the version numbers for XRegExp and all addons.
 * **Other:** Converted QUnit tests to Jasmine, and added several thousand new tests.
+* **Other:** Added performance tests in `tests/perf/`.
 
 ## Questionable ideas
 
