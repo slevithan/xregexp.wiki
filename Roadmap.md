@@ -24,7 +24,7 @@ Uncompleted planned changes for XRegExp and addons have moved to the [issue trac
 * **Fine tuning:** XRegExp now overwrites itself when loaded twice, rather than silently skipping the script. (#17)
 * **Fine tuning:** *Unicode*: Updated Unicode data from version 6.1.0 to 6.2.0. (#39)
 * **Fine tuning:** *Unicode*: Changed the format for providing Unicode data, via `XRegExp.addUnicodeData`. (#29)
-* **Fine tuning:** Removed `extensibility` as an installable/uninstallable option, since it did little more than add hassle for addons. The functionality it provided is now always installed.
+* **Fine tuning:** Removed `extensibility` as an installable/uninstallable option, since it did little more than add hassle for addons. The functionality it provided is now always available.
 * **Fix:** *XRegExp.matchRecursive*: When providing a `valueNames` array, the `value` and `name` properties in results were reversed. (#26)
 * **Fix:** *XRegExp.build*: A trailing unescaped `$` in named subpatterns was stripped even when a leading `^` wasn't present. (#35)
 * **Fix:** A `ReferenceError` is now thrown when accessing an unknown backreference via `XRegExp.matchChain`.
@@ -34,12 +34,13 @@ Uncompleted planned changes for XRegExp and addons have moved to the [issue trac
 * **Other:** Converted QUnit tests to Jasmine, and added several thousand new tests.
 * **Other:** Added performance tests in `tests/perf/`.
 
-## Potential, incubating features
+## Potential changes
+I'm incubating the following ideas, and haven't yet determined whether to include them in v3.0.0.
 
 * Change `XRegExp.matchRecursive` to allow unbalanced delimiters in the target string. Add an option called `requireBalance` to the options object that lets you revert to the handling where scanning past an unbalanced delimiter throws an error. In `backcompat.js`, add an `XRegExp.matchRecursive` wrapper that applies the `requireBalance` option by default, but still lets it be explicitly set.
-* Optionally support an options object as the first non-required argument for `XRegExp.exec`/`test`/`replace`/`match`/`forEach`. Allow an options object for each `XRegExp.replaceEach` replacement array. This will supersede the following optional arguments: `pos` and `sticky` of `XRegExp.exec`/`test`, `scope` of `XRegExp.replace`/`replaceEach`/`match`, and `context` of `XRegExp.forEach`. `XRegExp.forEach`'s `context` argument can be a plain object; in such cases backward compatibility cannot be maintained.
-* Add support for `pos` and `sticky` via the options objects of `XRegExp.match`/`matchRecursive`/`forEach`. `XRegExp.matchRecursive`'s `sticky` option can be implicitly set by (but overrides) flag `y`.
-* Stop providing the regex as the fourth argument to `XRegExp.forEach` callback functions.
+* Allow an options object as the first non-required argument for `XRegExp.exec`/`test`/`replace`/`match`/`forEach`, and allow an options object for each `XRegExp.replaceEach` replacement array. This will overload/supersede the following optional arguments: `pos` and `sticky` of `XRegExp.exec`/`test`, `scope` of `XRegExp.replace`/`replaceEach`/`match`, and `context` of `XRegExp.forEach`. `XRegExp.forEach`'s `context` argument can be a plain object; in such cases backward compatibility cannot be maintained.
+* Add support for `pos` and `sticky` to `XRegExp.match`/`matchRecursive`/`forEach`, via their options objects.
+* Stop providing the regex being used to iterate over the string as the fourth argument to `XRegExp.forEach` callback functions.
 
 ## Share your ideas
 
