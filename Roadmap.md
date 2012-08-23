@@ -13,7 +13,8 @@ Uncompleted planned changes for XRegExp and addons have moved to the [issue trac
 * **New feature:** *Unicode*: Single-letter Unicode tokens can now be referenced without curly brackets, e.g., `\pL` or `\PL`. (#15)
 * **New feature:** Added the `reparse` option to the `XRegExp.addToken` options object, which allows simplified syntax and flag tokens. (#18)
 * **New feature:** Added function `XRegExp.cache.flush`. Generally, it should not be necessary to use this.
-* **Fine tuning:** Major performance optimization for creating and copying regexes. (#24, etc.)
+* **Fine tuning:** Major performance optimization for creating regexes. (Pattern caching, #24, etc.)
+* **Fine tuning:** Major performance optimization for copying regexes with `XRegExp` and `XRegExp.globalize`. (Native constructor, #24, etc.)
 * **Fine tuning:** Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`/`split`. (#23, etc.)
 * **Fine tuning:** Replaced `XRegExp.addToken`'s `trigger` and `customFlags` options with new `flag` and `optionalFlags` options that provide easier-to-use replacements for the same functionality.
 * **Fine tuning:** Removed the `this.hasFlag` function previously available within token definition functions. In its place, you can use the new third argument (`flags`) that is passed into token handler functions.
@@ -23,7 +24,6 @@ Uncompleted planned changes for XRegExp and addons have moved to the [issue trac
 * **Fine tuning:** *Unicode*: Updated Unicode data from version 6.1.0 to 6.2.0. (#39)
 * **Fine tuning:** *Unicode*: Changed the format for providing Unicode data, via `XRegExp.addUnicodeData`. (#29)
 * **Fine tuning:** Removed `extensibility` as an installable/uninstallable option, since it did little more than add hassle for addons. The functionality it provided is now always available.
-* **Fine tuning:** Custom syntax tokens that return different results based on factors external to the regex are no longer supported.
 * **Fix:** *XRegExp.matchRecursive*: When providing a `valueNames` array, the `value` and `name` properties in results were reversed. (#26)
 * **Fix:** *XRegExp.build*: A trailing unescaped `$` in named subpatterns was stripped even when a leading `^` wasn't present. (#35)
 * **Fix:** A `ReferenceError` is now thrown when accessing an unknown backreference via `XRegExp.matchChain`.
