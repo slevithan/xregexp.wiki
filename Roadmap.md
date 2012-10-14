@@ -5,14 +5,14 @@ See [version history](http://xregexp.com/history/) for released versions.
 The following changes have been completed and are available via the latest build here on GitHub:
 
 * **New feature:** *Unicode addons*: Added the new flag `A` (A for "astral"), which opts-in to full 21-bit Unicode support for `\p` and `\P` (i.e., code points up to `U+10FFFF`, rather than the default upper limit of `U+FFFF`). This extended support applies to all Unicode categories, scripts, blocks, and properties that include astral code points. Flag `A` also enables support for scripts and blocks that include only astral code points, and disables the use of `\p` and `\P` within character classes (a descriptive error is thrown). This is because JavaScript character classes can match code units only, not code points. In astral mode, use e.g. `(\p{L}|[0-9_])` rather than `[\p{L}0-9_]`. Thanks to [Mathias Bynens](http://mathiasbynens.be/) for generating the supporting data. (#25, #29, #33)
-* **New feature:** Added feature `'astral'` to `XRegExp.install`/`uninstall`. Running `XRegExp.install('astral')` implicitly sets the new flag `A` for all regexes. (#28)
+* **New feature:** Added feature `'astral'` to `XRegExp.install`/`uninstall`/`isInstalled`. Running `XRegExp.install('astral')` implicitly sets the new flag `A` for all regexes. (#28)
 * **New feature:** Added function `XRegExp.replaceEach` for batch replacements. (#20)
 * **New feature:** Added function `XRegExp.match`, as a re-implementation of `String.prototype.match` that gives you the result types you actually want, lets you override flag `g` and ignore `lastIndex`, and fixes browser bugs. (#32)
 * **New feature:** *XRegExp-All*: Can now be loaded as a RequireJS AMD module that creates no globals. (#38)
 * **New feature:** *XRegExp-All*: Can now be imported in Node.js using `require('xregexp')`, as an alternative to the CommonJS-compatible `require('xregexp').XRegExp`.
 * **New feature:** *Unicode addons*: Single-letter Unicode categories can now be referenced without curly brackets, e.g., `\pL` or `\PL`. (#15)
 * **New feature:** Added the `reparse` option to the `XRegExp.addToken` options object, which allows simplified syntax and flag tokens. (#18)
-* **New feature:** Added function `XRegExp.cache.flush`. Generally, it should not be necessary to use this.
+* **New feature:** Added function `XRegExp.cache.flush` for improved control during performance testing.
 * **Fine tuning:** Major performance optimization for creating regexes. (Pattern caching, #24, etc.)
 * **Fine tuning:** Major performance optimization for copying regexes with `XRegExp` and `XRegExp.globalize`. (Native constructor, #24, etc.)
 * **Fine tuning:** Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`/`split`. (#23, etc.)
@@ -21,18 +21,18 @@ The following changes have been completed and are available via the latest build
 * **Fine tuning:** Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`. (#22)
 * **Fine tuning:** Removed the `'all'` shortcut used by `XRegExp.install`/`uninstall`. (#27)
 * **Fine tuning:** XRegExp now overwrites itself when loaded twice, rather than silently skipping the script. (#17)
-* **Fine tuning:** *Unicode addons*: Updated Unicode data from version 6.1.0 to 6.2.0, released 2012-09-26. (#39)
+* **Fine tuning:** *Unicode addons*: Updated Unicode data from version 6.1.0 to 6.2.0 (released 2012-09-26). (#39)
 * **Fine tuning:** *Unicode addons*: Changed the format for providing Unicode data, via `XRegExp.addUnicodeData`. (#29)
-* **Fine tuning:** Removed `extensibility` as an installable/uninstallable option, since it did little more than add hassle for addons. The functionality it provided is now always available.
-* **Fix:** *XRegExp.matchRecursive*: When providing a `valueNames` array, the `value` and `name` properties in results were reversed. (#26)
-* **Fix:** *XRegExp.build*: A trailing unescaped `$` in named subpatterns was stripped even when a leading `^` wasn't present. (#35)
+* **Fine tuning:** Removed `'extensibility'` as an installable/uninstallable option, since it did little more than add hassle for addons. The functionality it provided is now always available.
+* **Fix:** *XRegExp.matchRecursive addon*: When providing a `valueNames` array, the `value` and `name` properties in results were reversed. (#26)
+* **Fix:** *XRegExp.build addon*: A trailing unescaped `$` in named subpattern definitions was stripped even when a leading `^` wasn't present. (#35)
 * **Fix:** A `ReferenceError` is now thrown when accessing an unknown backreference via `XRegExp.matchChain`.
 * **Fix:** A `TypeError` is now thrown when `XRegExp.replace`/`split` are given a `null` or `undefined` subject string, and when `String.prototype.replace`/`split`/`match` are called on `null` or `undefined` context when overridden by `XRegExp.install('natives')` and in ES5 strict mode.
 * **Fix:** A `SyntaxError` is now thrown if the reserved words `length` or `__proto__` are used as capture names.
 * **Fix:** A quantifier now applies to the preceding nonignorable token when separated by a combination of both inline comments and free-spacing.
-* **Other:** Harmonized the version numbers for XRegExp and all of its official addons.
+* **Other:** Harmonized the version numbers for XRegExp and its official addons.
 * **Other:** Removed the *BackCompat* and *Prototypes* addons.
-* **Other:** Converted QUnit tests to Jasmine, and added several thousand new tests.
+* **Other:** Converted all QUnit unit tests to Jasmine, and added several thousand new tests.
 * **Other:** Added performance tests in `tests/perf/`.
 
 ## Potential changes
@@ -50,7 +50,7 @@ The following changes are being considered for v3.0.0, but I haven't had time to
   * The current syntax can be maintained for backward compatibility, if users of this addon provide feedback in favor of doing so.
   * Note that the current `XRegExp.build` allows `{{1}}` but not `({{1}})`. The latter is blocked by the base library because it doesn't allow bare integers as capture names. When implementing the new syntax, `%{1}` should become illegal, both because of syntax ambiguity with things like `%{1}{2}`, and because `%(1)` wouldn't be allowed anyway.
 * Consider letting the `XRegExp.build` addon use `/[\s\S]*/` (which matches anything and everything) as the default value for named subpatterns when definitions are not provided. This would allow, e.g., `XRegExp.build('%(year)/%(month)/%(day)').exec(str)`.
-* Consider adding `$<n>` and `$<name>` as alternative backreference syntax for `${n}` and `${name}` in replacement text, so they can be used in ES6 template strings. This would be backward compatible, since `$<` in XRegExp replacement text is currently an error.
+* Consider adding `$<n>` and `$<name>` as alternative backreference syntax for `${n}` and `${name}` in replacement text, so they can be used in ES6 template strings. This would be backward compatible, since `$<` is currently an error in XRegExp replacement text.
 
 Uncompleted planned changes might also be listed in the [issue tracker](https://github.com/slevithan/xregexp/issues).
 
