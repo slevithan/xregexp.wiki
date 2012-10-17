@@ -30,7 +30,7 @@ The following changes have been completed and are available via the latest build
 * **Fix:** A `TypeError` is now thrown when `XRegExp.replace`/`split` are given a `null` or `undefined` subject string, and when `String.prototype.replace`/`split`/`match` are called on `null` or `undefined` context when overridden by `XRegExp.install('natives')` and in ES5 strict mode.
 * **Fix:** A `SyntaxError` is now thrown if the reserved words `length` or `__proto__` are used as capture names.
 * **Fix:** A quantifier now applies to the preceding token when separated by a combination of both inline comments and free-spacing.
-* **Fix:** In edge cases, cache lookup did not treat the use of a forward slash in the list of flags as an error.
+* **Fix:** In edge cases, `XRegExp.cache` didn't treat a forward slash in the list of flags as an error.
 * **Other:** Harmonized the version numbers for XRegExp and its official addons.
 * **Other:** Removed the *BackCompat* and *Prototypes* addons.
 * **Other:** Converted all QUnit unit tests to Jasmine, and added several thousand new tests.
@@ -42,7 +42,7 @@ The following changes are being considered for v3.0.0, but I haven't had time to
 * Change the `XRegExp.matchRecursive` addon to allow unbalanced delimiters in the target string. Add an option called `requireBalance` to its options object, that when set to `true` lets you revert to the handling where scanning past an unbalanced delimiter throws an error.
 * Add a way to make `XRegExp.union` use an empty string joiner/separator. See #43.
 * Allow an options object as the first nonrequired argument for `XRegExp.exec`/`test`/`replace`/`match`/`forEach`, and allow an options object for each `XRegExp.replaceEach` replacement array. This will replace or overload/supersede the following optional arguments: `pos` and `sticky` of `XRegExp.exec`/`test`, `scope` of `XRegExp.replace`/`replaceEach`/`match`, and `context` of `XRegExp.forEach`.
-  * Since `XRegExp.forEach`'s current `context` argument can be a plain object, a fully backward compatible argument overload cannot be achieved. However, the common case of using an array as the `context` argument can be supported.
+  * Since `XRegExp.forEach`'s current `context` argument is currently allowed to be a plain object, a fully backward compatible argument overload cannot be achieved. However, the common case of using an array as the `context` argument can be supported. Alternatively, the options object could be the fifth argument and not overload `context`.
   * Since `XRegExp.replace`'s current `scope` argument is infrequently used (it's more common to perform the same mode switching via flag `g` on the provided regex), it might make sense to not overload the `scope` argument but instead just replace it (`scope` will still be settable as a property of the the options object). Since `XRegExp.replaceEach`/`match` are new in v3.0.0, there is no backward compatibility concern if they support `scope` via an options object only.
 * Add support for `pos` and `sticky` to `XRegExp.match`/`forEach`, via their options objects.
 * Add support for `pos`, `sticky`, and `scope` to the `XRegExp.matchRecursive` addon, via its options object. (`XRegExp.matchRecursive` already supports `scope` via flag `g`, and `sticky` via flag `y`.)
