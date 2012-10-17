@@ -24,12 +24,13 @@ The following changes have been completed and are available via the latest build
 * **Fine tuning:** *Unicode addons*: Updated Unicode data from version 6.1.0 to 6.2.0 (released 2012-09-26). (#39)
 * **Fine tuning:** *Unicode addons*: Changed the format for providing Unicode data, via `XRegExp.addUnicodeData`. (#29)
 * **Fine tuning:** Removed `'extensibility'` as an installable/uninstallable option, since it did little more than add hassle for addons. The functionality it provided is now always available.
-* **Fix:** *XRegExp.matchRecursive addon*: When providing a `valueNames` array, the `value` and `name` properties in results were reversed. (#26)
-* **Fix:** *XRegExp.build addon*: A trailing unescaped `$` in named subpattern definitions was stripped even when a leading `^` wasn't present. (#35)
+* **Fix:** *XRegExp.matchRecursive addon*: When given `valueNames`, the `value` and `name` properties in results were reversed. (#26)
+* **Fix:** *XRegExp.build addon*: A trailing unescaped `$` in subpattern definitions was stripped even when a leading `^` wasn't present. (#35)
 * **Fix:** A `ReferenceError` is now thrown when accessing an unknown backreference via `XRegExp.matchChain`.
 * **Fix:** A `TypeError` is now thrown when `XRegExp.replace`/`split` are given a `null` or `undefined` subject string, and when `String.prototype.replace`/`split`/`match` are called on `null` or `undefined` context when overridden by `XRegExp.install('natives')` and in ES5 strict mode.
 * **Fix:** A `SyntaxError` is now thrown if the reserved words `length` or `__proto__` are used as capture names.
-* **Fix:** A quantifier now applies to the preceding nonignorable token when separated by a combination of both inline comments and free-spacing.
+* **Fix:** A quantifier now applies to the preceding token when separated by a combination of both inline comments and free-spacing.
+* **Fix:** In edge cases, cache lookup did not treat the use of a forward slash in the list of flags as an error.
 * **Other:** Harmonized the version numbers for XRegExp and its official addons.
 * **Other:** Removed the *BackCompat* and *Prototypes* addons.
 * **Other:** Converted all QUnit unit tests to Jasmine, and added several thousand new tests.
