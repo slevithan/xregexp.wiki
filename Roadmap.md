@@ -52,6 +52,7 @@ The following changes are being considered for v3.0.0, but I haven't had time to
   * Note that the current `XRegExp.build` allows `{{1}}` but not `({{1}})`. The latter is blocked by the base library because it doesn't allow bare integers as capture names. When implementing the new syntax, `%{1}` should become illegal, both because of syntax ambiguity with things like `%{1}{2}`, and because `%(1)` wouldn't be allowed anyway.
 * Consider letting the `XRegExp.build` addon use `/[\s\S]*/` (which matches anything and everything) as the default value for named subpatterns when definitions are not provided. This would allow, e.g., `XRegExp.build('%(year)/%(month)/%(day)').exec(str)`.
 * Consider adding `$<n>` and `$<name>` as alternative backreference syntax for `${n}` and `${name}` in replacement text, so they can be used in ES6 template strings. This would be backward compatible, since `$<` is currently an error in XRegExp replacement text.
+* Add a `names` property to regexes built or copied by XRegExp, but possibly only if they actually use named capture. `<xregexp>.names` will be an array of strings holding the names of named capturing groups used by the regex. See #45.
 
 Uncompleted planned changes might also be listed in the [issue tracker](https://github.com/slevithan/xregexp/issues).
 
