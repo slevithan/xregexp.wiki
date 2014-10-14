@@ -24,6 +24,7 @@ The following changes have been completed and are available via the latest build
 * **Fine tuning:** Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`. (#22)
 * **Fine tuning:** Removed the `'all'` shortcut used by `XRegExp.install`/`uninstall`. (#27)
 * **Fine tuning:** XRegExp now overwrites itself when loaded twice, rather than silently skipping the script. (#17)
+* **Fine tuning:** Explicitly define a global `XRegExp` object to allow usage in Meteor 0.6.5 and higher. (#55)
 * **Fine tuning:** Removed `'extensibility'` as an installable/uninstallable option, since it did little more than add hassle for addons. The functionality it provided is now always available.
 * **Fix:** *XRegExp.matchRecursive addon*: When given `valueNames`, the `value` and `name` properties in results were reversed. (#26)
 * **Fix:** *XRegExp.build addon*: A trailing unescaped `$` in subpattern definitions was stripped even when a leading `^` wasn't present. (#35)
