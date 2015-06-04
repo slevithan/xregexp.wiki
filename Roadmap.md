@@ -12,8 +12,10 @@ The following changes have been completed and are available via the latest build
 * **New feature:** *XRegExp-All*: Can now be imported in Node.js using `require('xregexp')`, as an alternative to the CommonJS-compatible `require('xregexp').XRegExp`.
 * **New feature:** *Unicode addons*: Single-letter Unicode categories can now be referenced without curly brackets, e.g., `\pL` or `\PL`. (#15)
 * **New feature:** Added the `reparse` option to the `XRegExp.addToken` options object, which allows simplified syntax and flag tokens. (#18)
+* **New feature:** Added the `leadChar` option to the `XRegExp.addToken` options object, which can provide a significant performance improvement when applicable.
 * **New feature:** Added function `XRegExp.cache.flush` for improved control during performance testing.
-* **Fine tuning:** Major performance optimization for creating regexes. (Pattern caching, #24, etc.)
+* **Fine tuning:** Major performance optimization for creating regexes. (Pattern caching, token `leadChar` checks, #24, etc.)
+* **Fine tuning:** Major performance optimization for `XRegExp.cache`. (No string concat)
 * **Fine tuning:** Major performance optimization for copying regexes with `XRegExp` and `XRegExp.globalize`. (Native constructor, #24, etc.)
 * **Fine tuning:** Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`/`split`. (#23, etc.)
 * **Fine tuning:** *Unicode addons*: Updated Unicode data from version 6.1.0 to 7.0.0. \[Mathias Bynens] (#39, #73)
