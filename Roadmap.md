@@ -41,26 +41,6 @@ The following changes have been completed and are available via the latest build
 * **Other:** Added performance tests in `tests/perf/`.
 * **Other:** Added a `.editorconfig` file for consistent coding styles between different editors. \[Mathias Bynens]
 
-## Potential changes
-The following changes are being considered for v3.0.0, but I haven't had time to work on them yet. Feedback or help is welcome. Some of these ideas might end up being dropped, pushed back to later versions, or significantly adapted prior to release.
-
-* Change the `XRegExp.matchRecursive` addon to allow unbalanced delimiters in the target string. Add an option called `requireBalance` to its options object, that when set to `true` lets you revert to the handling where scanning past an unbalanced delimiter throws an error.
-* Add a way to make `XRegExp.union` use an empty string joiner/separator. See #43.
-* Allow an options object as the first nonrequired argument for `XRegExp.exec`/`test`/`replace`/`match`/`forEach`, and allow an options object for each `XRegExp.replaceEach` replacement array. This will replace or overload/supersede the following optional arguments: `pos` and `sticky` of `XRegExp.exec`/`test`, `scope` of `XRegExp.replace`/`replaceEach`/`match`, and `context` of `XRegExp.forEach`.
-  * Since `XRegExp.forEach`'s current `context` argument is currently allowed to be a plain object, a fully backward compatible argument overload cannot be achieved. However, the common case of using an array as the `context` argument can be supported. Alternatively, the options object could be the fifth argument and not overload `context`.
-  * Since `XRegExp.replace`'s current `scope` argument is infrequently used (it's more common to perform the same mode switching via flag `g` on the provided regex), it might make sense to not overload the `scope` argument but instead just replace it (`scope` will still be settable as a property of the the options object). Since `XRegExp.replaceEach`/`match` are new in v3.0.0, there is no backward compatibility concern if they support `scope` via an options object only.
-* Add support for `pos` and `sticky` to `XRegExp.match`/`forEach`, via their options objects.
-* Add support for `pos`, `sticky`, and `scope` to the `XRegExp.matchRecursive` addon, via its options object. (`XRegExp.matchRecursive` already supports `scope` via flag `g`, and `sticky` via flag `y`.)
-* Stop providing the regex being used to iterate over the string as the fourth argument to `XRegExp.forEach` callback functions. This is rarely useful, and feels a bit dirty/risky (even though `XRegExp.forEach` avoids letting any mutation of the regex alter its operation).
-* Change the `{{name}}` syntax used by the `XRegExp.build` addon to `%{name}`, and change `({{name}})` to `%(name)`.
-  * The current syntax can be maintained for backward compatibility, if users of this addon provide feedback in favor of doing so.
-  * Note that the current `XRegExp.build` allows `{{1}}` but not `({{1}})`. The latter is blocked by the base library because it doesn't allow bare integers as capture names. When implementing the new syntax, `%{1}` should become illegal, both because of syntax ambiguity with things like `%{1}{2}`, and because `%(1)` wouldn't be allowed anyway.
-* Consider letting the `XRegExp.build` addon use `/[\s\S]*/` (which matches anything and everything) as the default value for named subpatterns when definitions are not provided. This would allow, e.g., `XRegExp.build('%(year)/%(month)/%(day)').exec(str)`.
-* Consider adding `$<n>` and `$<name>` as alternative backreference syntax for `${n}` and `${name}` in replacement text, so they can be used in ES6 template strings. This would be backward compatible, since `$<` is currently an error in XRegExp replacement text.
-* Add a `names` property to regexes built or copied by XRegExp, but possibly only if they actually use named capture. `<xregexp>.names` will be an array of strings holding the names of named capturing groups used by the regex. See #45.
-
-Uncompleted planned changes might also be listed in the [issue tracker](https://github.com/slevithan/xregexp/issues).
-
 ## Share your ideas
 
 Open a [new issue](https://github.com/slevithan/XRegExp/issues/new) here on GitHub, or fork the repo and start hacking.
