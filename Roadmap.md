@@ -14,6 +14,7 @@ The following changes have been completed and are available via the latest build
 * **New feature:** Added the `reparse` option to the `XRegExp.addToken` options object, which allows simplified syntax and flag tokens. (#18)
 * **New feature:** Added the `leadChar` option to the `XRegExp.addToken` options object, which can provide a significant performance improvement when applicable.
 * **New feature:** Added function `XRegExp.cache.flush` for improved control during performance testing.
+* **Fine tuning:** BREAKING CHANGE: `XRegExp.forEach` no longer accepts or returns its context. Can now use binding instead, for the provided callback.
 * **Fine tuning:** Major performance optimization for creating regexes. (Pattern caching, token `leadChar` checks, #24, etc.)
 * **Fine tuning:** Major performance optimization for `XRegExp.cache`. (No string concat)
 * **Fine tuning:** Major performance optimization for copying regexes with `XRegExp` and `XRegExp.globalize`. (Native constructor, #24, etc.)
