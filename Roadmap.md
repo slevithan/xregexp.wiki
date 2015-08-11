@@ -14,14 +14,14 @@ The following changes have been completed and are available via the latest build
 * **New feature:** Added the `reparse` option to the `XRegExp.addToken` options object, which allows simplified syntax and flag tokens. (#18)
 * **New feature:** Added the `leadChar` option to the `XRegExp.addToken` options object, which can provide a significant performance improvement when applicable.
 * **New feature:** Added function `XRegExp.cache.flush` for improved control during performance testing.
-* **Fine tuning:** BREAKING CHANGE: `XRegExp.forEach` no longer accepts or returns its context. Can now use binding instead, for the provided callback.
 * **Fine tuning:** Major performance optimization for creating regexes. (Pattern caching, token `leadChar` checks, #24, etc.)
 * **Fine tuning:** Major performance optimization for `XRegExp.cache`. (No string concat)
 * **Fine tuning:** Major performance optimization for copying regexes with `XRegExp` and `XRegExp.globalize`. (Native constructor, #24, etc.)
 * **Fine tuning:** Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`/`split`. (#23, etc.)
 * **Fine tuning:** *Unicode addons*: Updated Unicode data from version 6.1.0 to 7.0.0. \[Mathias Bynens] (#39, #73)
-* **Fine tuning:** *Unicode addons*: Moved character data for Unicode category `L` (aka `Letter`) from Unicode Base to Unicode Categories.
+* **Fine tuning:** *Unicode addons*: Moved character data for Unicode category `L` (aka `Letter`) from *Unicode Base* to *Unicode Categories*.
 * **Fine tuning:** *Unicode addons*: Changed the format for providing Unicode data, via `XRegExp.addUnicodeData`. (#29)
+* **Fine tuning:** `XRegExp.forEach` no longer accepts or returns its context. Can now use binding instead, for the provided callback.
 * **Fine tuning:** Replaced `XRegExp.addToken`'s `trigger` and `customFlags` options with new `flag` and `optionalFlags` options that provide easier-to-use replacements for the same functionality.
 * **Fine tuning:** Removed the `this.hasFlag` function previously available within token definition functions. In its place, you can use the new third argument (`flags`) that is passed into token handler functions.
 * **Fine tuning:** Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`. (#22)
@@ -41,6 +41,17 @@ The following changes have been completed and are available via the latest build
 * **Other:** Converted all QUnit unit tests to Jasmine, and added several thousand new tests.
 * **Other:** Added performance tests in `tests/perf/`.
 * **Other:** Added a `.editorconfig` file for consistent coding styles between different editors. \[Mathias Bynens]
+
+## Breaking changes
+
+These are also included in the complete list of changes above. See the list above for more details.
+
+* `XRegExp.forEach` no longer accepts or returns its context. Use binding with the provided callback instead.
+* Moved character data for Unicode category `L` (aka `Letter`) from *Unicode Base* to *Unicode Categories*. Note that this has no effect if already using *Unicode Categories* or *XRegExp-All*.
+* Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`.
+* Removed the `'all'` shortcut used by `XRegExp.install`/`uninstall`.
+* Removed the *Prototypes* addon, which added methods `apply`, `call`, `forEach`, `globalize`, `xexec`, and `xtest` to `XRegExp.prototype`.
+* Changes for custom addons: Changed the format for providing Unicode data, replaced `XRegExp.addToken`'s `trigger` and `customFlags` options with new `flag` and `optionalFlags` options, and removed the `this.hasFlag` function previously available within token definition functions.
 
 ## Share your ideas
 
