@@ -44,14 +44,14 @@ The following changes have been completed and are available via the latest build
 
 ## Breaking changes
 
-These are also included in the complete list of changes above. See the list above for more details.
+There are a few minor breaking changes that shouldn't affect most people and have easy workarounds. See the full change log above for more details about these changes.
 
 * `XRegExp.forEach` no longer accepts or returns its context. Use binding with the provided callback instead.
-* Moved character data for Unicode category `L` (aka `Letter`) from *Unicode Base* to *Unicode Categories*. Note that this has no effect if already using *Unicode Categories* or *XRegExp-All*.
+* Moved character data for Unicode category `L` (`Letter`) from *Unicode Base* to *Unicode Categories*. This has no effect if you're already using *Unicode Categories* or *XRegExp-All*.
 * Using the same name for multiple named capturing groups in a single regex is now a `SyntaxError`.
 * Removed the `'all'` shortcut used by `XRegExp.install`/`uninstall`.
 * Removed the *Prototypes* addon, which added methods `apply`, `call`, `forEach`, `globalize`, `xexec`, and `xtest` to `XRegExp.prototype`.
-* Changes for custom addons: Changed the format for providing Unicode data, replaced `XRegExp.addToken`'s `trigger` and `customFlags` options with new `flag` and `optionalFlags` options, and removed the `this.hasFlag` function previously available within token definition functions.
+* A few changes affect custom addons only: Changed the format for providing custom Unicode data, replaced `XRegExp.addToken`'s `trigger` and `customFlags` options with new `flag` and `optionalFlags` options, and removed the `this.hasFlag` function previously available within token definition functions.
 
 ## Share your ideas
 
