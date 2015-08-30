@@ -13,6 +13,7 @@ The following changes have been completed and are available via the latest build
 * **New feature:** *Unicode addons*: Single-letter Unicode categories can now be referenced without curly brackets, e.g., `\pL` or `\PL`. (#15)
 * **New feature:** Added the `reparse` option to the `XRegExp.addToken` options object, which allows simplified syntax and flag tokens. (#18)
 * **New feature:** Added the `leadChar` option to the `XRegExp.addToken` options object, which can provide a significant performance improvement when applicable.
+* **New feature:** Added properties `<regexp>.xregexp.source` and `<regexp>.xregexp.flags`, which provide access to the original pre-compilation input pattern and flags of regexes created by XRegExp. (#70)
 * **New feature:** Added function `XRegExp.cache.flush` for improved control during performance testing.
 * **Fine tuning:** Major performance optimization for creating regexes. (Pattern caching, token `leadChar` checks, #24, etc.)
 * **Fine tuning:** Major performance optimization for `XRegExp.cache`. (No string concat)
