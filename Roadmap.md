@@ -11,6 +11,7 @@ The following changes have been completed and are available via the latest build
 * **New feature:** *XRegExp-All*: Can now be loaded as a RequireJS AMD module that creates no globals. (#38)
 * **New feature:** *XRegExp-All*: Can now be imported in Node.js using `require('xregexp')`, as an alternative to the CommonJS-compatible `require('xregexp').XRegExp`.
 * **New feature:** *Unicode addons*: Single-letter Unicode categories can now be referenced without curly brackets, e.g., `\pL` or `\PL`. (#15)
+* **New feature:** New ES6 regex flag `u` (`unicode`) can now be used where it is supported natively. (#98)
 * **New feature:** Added the `reparse` option to the `XRegExp.addToken` options object, which allows simplified syntax and flag tokens. (#18)
 * **New feature:** Added the `leadChar` option to the `XRegExp.addToken` options object, which can provide a significant performance improvement when applicable.
 * **New feature:** Added properties `<regexp>.xregexp.source` and `<regexp>.xregexp.flags`, which provide access to the original pre-compilation input pattern and flags of regexes created by XRegExp. (#70)
