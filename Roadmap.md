@@ -20,7 +20,7 @@ The following changes have been completed and are available via the latest build
 * **Fine tuning:** Major performance optimization for `XRegExp.cache`. (No string concat)
 * **Fine tuning:** Major performance optimization for copying regexes with `XRegExp` and `XRegExp.globalize`. (Native constructor, #24, etc.)
 * **Fine tuning:** Major performance optimization for `XRegExp.exec`/`test`/`replace`/`forEach`/`split`. (#23, etc.)
-* **Fine tuning:** *Unicode addons*: Updated Unicode data from version 6.1.0 to 7.0.0. \[Mathias Bynens] (#39, #73)
+* **Fine tuning:** *Unicode addons*: Updated Unicode data from version 6.1.0 to 8.0.0. \[Mathias Bynens] (#39, #73, #97)
 * **Fine tuning:** *Unicode addons*: Moved character data for Unicode category `L` (aka `Letter`) from *Unicode Base* to *Unicode Categories*.
 * **Fine tuning:** *Unicode addons*: Changed the format for providing Unicode data, via `XRegExp.addUnicodeData`. (#29)
 * **Fine tuning:** `XRegExp.forEach` no longer accepts or returns its context. Can now use binding instead, for the provided callback.
