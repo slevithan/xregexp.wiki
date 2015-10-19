@@ -4,6 +4,7 @@ See [version history](http://xregexp.com/history/) for released versions.
 
 The following changes have been completed and are available via the latest build here on GitHub:
 
+* **Fix:** Fixed AMD detection when used in Firefox addons. \[chocolateboy] (#113)
 * **Other:** Added a `bower.json` config. \[Tomas Cassidy]
 
 ## Share your ideas
