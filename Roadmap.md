@@ -8,6 +8,8 @@ The following changes have been completed and are available via the latest build
 * **Fix:** Fixed AMD detection when used in Firefox addons. \[chocolateboy] (#113)
 * **Fix:** `(?:)*` is no longer a syntax error. \[Johannes Fahrenkrug] (#112)
 * **Fix:** In `XRegExp.build` subpatterns, don't treat `$` as trailing when followed by an escaped symbol.
+* **Fix:** Fixed an edge case `XRegExp.build` bug when used with flag `n`, mixed named and unnamed captures, and named backreferences. (#68)
+* **Other:** Marked use of `XRegExp.install('natives')` as deprecated. Support for overriding native methods will be removed in the next major release.
 * **Other:** Added a `bower.json` config. \[Tomas Cassidy] (#91)
 * **Other:** Updated the package to use CommonJS and Browserify for the build. This makes the XRegExp package a proper citizen on the npm infrastructure while maintaining `xregexp-all.js` compatibility. \[Alex Gorbatchev] (#122)
 
