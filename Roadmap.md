@@ -4,7 +4,7 @@ See [version history](http://xregexp.com/history/) for released versions.
 
 The following changes have been completed and are available via the latest build here on GitHub:
 
-* 
+* Added `XRegExp._getUnicodeProperty` (@GerHobbelt)
 
 ## Share your ideas
 
