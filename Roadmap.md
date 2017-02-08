@@ -4,7 +4,8 @@ See [version history](http://xregexp.com/history/) for released versions.
 
 The following changes have been completed and are available via the latest build here on GitHub:
 
-* Added `XRegExp._getUnicodeProperty` (@GerHobbelt)
+* Added `XRegExp._getUnicodeProperty`. (@GerHobbelt)
+* Improved performance of sticky mode for `XRegExp.exec`/`test` in pre-ES6 environments without native `/y` support. (@pygy)
 
 ## Share your ideas
 
